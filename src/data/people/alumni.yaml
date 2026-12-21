@@ -1,0 +1,52 @@
+# 졸업생 목록 — degree(MS/PhD/BS), year(졸업연도), affiliation(현 소속)은 알게 되면 채워 주세요.
+# 원본 사이트에 소속이 없던 분들은 affiliation 을 비워 두었습니다.
+- { name: 최민지, affiliation: HFR }
+- { name: 박상우, affiliation: LIG넥스원 }
+- { name: 강인석, affiliation: Smart RAN }
+- { name: 한사랑, affiliation: 노키아 }
+- { name: 박진완, affiliation: LIG넥스원 }
+- { name: 임지수, affiliation: 삼성전자 }
+- { name: 김일환, affiliation: 포인트아이 }
+- { name: 김재현, affiliation: 한국철도공사 }
+- { name: 김지현, affiliation: 누리바이오 }
+- { name: 강두진, affiliation: 한국마사회 }
+- { name: 강민선, affiliation: 모다정보통신 }
+- { name: 고수은, affiliation: 컨티넨탈 R&D }
+- { name: 권소은, affiliation: 삼성전자 }
+- { name: 권준, affiliation: 벤처 }
+- { name: 김병철, affiliation: LG전자 }
+- { name: 김아영, affiliation: LS Electric }
+- { name: 김지원, affiliation: 현대오토에버 }
+- { name: 김현우, affiliation: 테스콤 }
+- { name: 김유준, affiliation: 대학원 진학 }
+- { name: 류혜진, affiliation: IBM }
+- { name: 박현구, affiliation: 삼성전자 }
+- { name: 문현우, affiliation: 삼성SDS }
+- { name: 오무학, affiliation: 삼성전자 }
+- { name: 심정선, affiliation: 한화 }
+- { name: 원혁상, affiliation: ASPN }
+- { name: 이민지, affiliation: KTDS }
+- { name: 이소정, affiliation: 딜로이트 안진회계법인 }
+- { name: 남상빈, affiliation: 대학원 진학 }
+- { name: 이원오, affiliation: ASPN }
+- { name: 이은혜, affiliation: 삼성전자 }
+- { name: 이재서, affiliation: 대학원 진학 }
+- { name: 정수안, affiliation: 미라콤아이앤씨 }
+- { name: 최일송, affiliation: 대원제약 }
+- { name: 황혜진, affiliation: Humax }
+- { name: 차재훈, affiliation: 도시바코리아 }
+- { name: 조구민, affiliation: 대학원 진학 }
+- { name: 지순배, affiliation: "" }
+- { name: 배수정, affiliation: "" }   # 원본에서 'SK C&C' 가 지순배/배수정 중 누구의 소속인지 불분명 — 확인 필요
+- { name: 윤소희, affiliation: "" }
+- { name: 정재구, affiliation: "" }
+- { name: 안치욱, affiliation: "" }
+- { name: 서상원, affiliation: "" }
+- { name: 정수지, affiliation: "" }
+- { name: 변상기, affiliation: "" }
+- { name: 김지애, affiliation: "" }
+- { name: 김가빈, affiliation: "" }
+- { name: 김수민, affiliation: "" }
+- { name: 남민식, affiliation: "" }
+- { name: 김정현, affiliation: "" }
+- { name: 김예찬, affiliation: "" }

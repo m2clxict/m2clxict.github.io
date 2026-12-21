@@ -1,0 +1,138 @@
+---
+import Base from '../layouts/Base.astro';
+import HomeHero from '../components/HomeHero.astro';
+import { u } from '../lib/url';
+import { research, news, stats, professor } from '../lib/data';
+const ongoing = research.featured.filter((f) => f.status === 'ongoing');
+const latest = news.slice(0, 4);
+const CAT: Record<string, [string, string]> = { award: ['AWARD', 'red'], grant: ['GRANT', 'blue'], conference: ['CONFERENCE', 'gray'], notice: ['NOTICE', 'gray'], paper: ['PAPER', 'blue'] };
+const fmt = (d: string) => d.replace(/-/g, '.');
+const statement = [['우리는', 8], ['연결의', 12], ['한계를', 16], ['', 0], ['지능으로', 20], ['다시', 24], ['설계합니다.', 28]] as const;
+const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
+---
+<Base overlay>
+  <HomeHero />
+
+  <section class="section" id="about">
+    <div class="wrap about">
+      <p class="label">What we do</p>
+      <div>
+        <h2 class="h-ko statement">
+          {statement.map(([w, s]) => (w ? <><span class="ink" style={`animation-range:cover ${s}% cover ${s + 14}%`}>{w}</span>{' '}</> : <br />))}
+        </h2>
+        <p class="lead" style="margin-top:36px;max-width:760px">xICT Lab(eXtended Intelligence HyperConnecTivity Laboratory)은 명지대학교 이동통신 연구실 M²CL(Myongji Mobile Communications Laboratory)의 새 이름입니다. 이동통신 물리계층과 MAC 설계에서 출발해 AI/ML이 내재된 무선 인터페이스, 저궤도 위성 네트워크, 실감 미디어 전송까지 연구 영역을 넓혀 왔습니다.</p>
+        <div class="stats rv">
+          <div><b>{stats.since}</b><span>Since — as M²CL</span></div>
+          <div><b>{stats.intlJournals}</b><span>International Journals</span></div>
+          <div><b>{stats.projects}</b><span>Funded Projects</span></div>
+          <div><b>{stats.patents}</b><span>Patents</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="head-row">
+        <div><p class="label">Research areas</p><h2 class="h-en">Research Areas</h2></div>
+        <a class="more" href={u('/research')}>All research <Fragment set:html={arrow} /></a>
+      </div>
+      <div class="areas">
+        {research.areas.map((a, i) => (
+          <article class="area rv">
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{a.title}</h3>
+            {a.tags.length > 0 && <div class="chips">{a.tags.map((t) => <span class="chip">{t}</span>)}</div>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head-row">
+        <div><p class="label">Now in progress</p><h2 class="h-ko">진행 중인 연구과제</h2></div>
+        <a class="more" href={u('/projects')}>All {stats.projects} projects <Fragment set:html={arrow} /></a>
+      </div>
+      {ongoing.map((p, i) => (
+        <a class:list={['prow', 'rv', { last: i === ongoing.length - 1 }]} href={u('/research') + '#p' + research.featured.indexOf(p)}>
+          <div class="pmeta"><span class:list={['pill', p.funder.includes('ETRI') ? 'red' : 'blue']}>{p.funder}</span><span class="mono per">{p.period.replace(/\.\d{2}(?= –|$)/g, '')}</span></div>
+          <div class="pbody"><h3>{p.title}</h3><p class="mono">{p.keywords.slice(0, 5).join(' · ')}</p></div>
+          <span class="go" set:html={arrow} />
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="head-row">
+        <div><p class="label">News</p><h2 class="h-en">Latest News</h2></div>
+        <a class="more" href={u('/news')}>View all <Fragment set:html={arrow} /></a>
+      </div>
+      <div class="grid-auto" style="--min:260px">
+        {latest.map((n) => (
+          <article class="card rv">
+            <div class="ctop"><span class:list={['pill', CAT[n.category][1]]}>{CAT[n.category][0]}</span><span class="mono date">{fmt(n.date)}</span></div>
+            <h3>{n.title}</h3>
+            {n.detail && <p>{n.detail}</p>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="join" id="join">
+    <div class="wrap jin">
+      <div class="rv" style="flex:1 1 560px;min-width:0">
+        <p class="jl">JOIN US</p>
+        <h2>We are recruiting<br />students at all levels.</h2>
+        <p class="jp">학부연구생 · 석사과정 · 박사과정 연구원을 모집합니다. 6G, AI/ML, 위성통신, XR 미디어에 관심이 있다면 언제든 연락 주세요.</p>
+      </div>
+      <a class="btn mail" href={`mailto:${professor.email}`}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>{professor.email}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .about { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 40px 72px; }
+  .about > .label { align-self: start; }
+  @media (max-width: 860px) { .about { grid-template-columns: 1fr; } }
+  .statement { font-size: clamp(34px, 4.2vw, 60px); line-height: 1.28; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 28px; margin-top: 56px; }
+  .stats div { padding-top: 18px; border-top: 1px solid var(--line); }
+  .stats b { display: block; font: 600 44px/1 var(--en); letter-spacing: -.03em; }
+  .stats span { display: block; margin-top: 10px; font: 500 13px/1.35 var(--en); letter-spacing: .03em; color: var(--mute); }
+
+  .areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); column-gap: 40px; }
+  .area { display: flex; flex-direction: column; gap: 18px; min-height: 230px; padding: 32px 24px 44px 0; border-top: 1px solid var(--line); }
+  .area .num { font: 600 15px/1 var(--en); color: var(--blue); }
+  .area h3 { margin: 0; font: 500 26px/1.25 var(--en); letter-spacing: -.02em; }
+  .area .chips { margin-top: auto; }
+
+  .prow { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px; padding: 36px 0; border-top: 1px solid var(--line); color: var(--ink); }
+  .prow.last { border-bottom: 1px solid var(--line); }
+  .prow:hover { color: var(--ink); }
+  .prow:hover .go { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .pmeta { flex: 0 0 220px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .per { font-size: 15px; color: var(--mute); }
+  .pbody { flex: 1 1 480px; min-width: 0; }
+  .pbody h3 { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.5; letter-spacing: -.02em; }
+  .pbody p { margin: 10px 0 0; font-size: 14px; line-height: 1.6; color: var(--mute); }
+  .go { flex: none; width: 52px; height: 52px; border-radius: 50%; border: 1px solid #C9CED8; display: flex; align-items: center; justify-content: center; transition: background .2s; }
+
+  .card { display: flex; flex-direction: column; gap: 18px; min-height: 280px; padding: 28px; background: #fff; border: 1px solid var(--line2); border-radius: 8px; }
+  .ctop { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .date { font-size: 14px; color: var(--mute); }
+  .card h3 { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.5; letter-spacing: -.02em; }
+  .card p { margin: auto 0 0; font-size: 14px; line-height: 1.6; color: var(--mute); }
+
+  .join { background: var(--blue); color: #fff; padding: clamp(80px, 9vw, 128px) 0; }
+  .jin { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 40px; }
+  .jl { margin: 0 0 24px; font: 600 13px/1 var(--en); letter-spacing: .16em; color: #DCE2FF; }
+  .join h2 { margin: 0; font: 600 clamp(40px, 5vw, 72px)/1.04 var(--en); letter-spacing: -.04em; }
+  .jp { margin: 28px 0 0; max-width: 620px; font-size: 18px; line-height: 1.75; color: #E8ECFF; }
+  .mail { height: 60px; padding: 0 30px; background: #fff; color: var(--blue); font-size: 17px; }
+  .mail:hover { color: var(--blue); background: #E8ECFF; }
+</style>

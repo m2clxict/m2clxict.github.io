@@ -1,0 +1,363 @@
+# International patents
+# status: granted | filed | pct   /   office: US | EP | CN | GB | PCT
+- title: Mobile edge computing system using adaptive caching algorithm and method of the same
+  number: PCT/KR2025/002022
+  date: 2025.02.12
+  status: pct
+  office: PCT
+  inventors: CHOI, Min Ji, PARK, So Min, AHN, Jin Hyun, YOU, Cheol Woo
+- title: SWITCH FRAME, METHOD OF TRANSMITTING THE SWITCH FRAME AND A QUALITY INDICATOR CHANNEL STRUCTURE INCLUDING THE SWITCH FRAME
+  number: EP1502378
+  date: 2019.07.31
+  status: granted
+  office: EP
+- title: Apparatus and method for allocating channel quality information channel (CQICH) in wireless communication system
+  number: EP1919119
+  date: 2017.08.23
+  status: granted
+  office: EP
+- title: Low density parity check code-based hybrid automatic repeat request
+  number: EP1816777
+  date: 2017.04.05
+  status: granted
+  office: EP
+- title: METHOD AND SYSTEM FOR CONTROLLING DATA RATE IN A COMMUNICATION SYSTEM
+  number: EP1788744
+  date: 2017.03.08
+  status: granted
+  office: EP
+- title: Communication apparatus and method in broadband wireless communication system
+  number: US9521553
+  date: 2016.12.13
+  status: granted
+  office: US
+- title: Method and system for transmitting/receiving data in a communication system
+  number: EP1816760
+  date: 2016.12.07
+  status: granted
+  office: EP
+- title: Method for transferring and/or receiving data in communication system and apparatus thereof
+  number: EP2124352
+  date: 2015.05.13
+  status: granted
+  office: EP
+- title: Apparatus and method for renewal-based resource allocation in a broadband wireless access communication system
+  number: EP1919245
+  date: 2014.01.22
+  status: granted
+  office: EP
+- title: Method for transmitting and receiving data in a mobile communication system
+  number: EP1924115
+  date: 2013.06.19
+  status: granted
+  office: EP
+- title: Method for transferring and/or receiving data in communication system and apparatus thereof
+  number: EP1895684
+  date: 2012.05.16
+  status: granted
+  office: EP
+- title: METHOD FOR TRANSMITTING POWER CONTROL BITS AND DETECTING POWER CONTROL RATE
+  number: EP1476966
+  date: 2012.04.11
+  status: granted
+  office: EP
+- title: METHOD FOR TRANSFERRING AND /OR RECEIVING DATA IN COMMUNICATION SYSTEM AND APPARATUS THEREOF
+  number: EP1438795
+  date: 2012.02.08
+  status: granted
+  office: EP
+- title: Method of transmitting packet data in a communication system
+  number: EP1763183
+  date: 2012.01.18
+  status: granted
+  office: EP
+- title: Method and apparatus for detecting signal in a mimo communication system
+  number: EP1772975
+  date: 2011.08.24
+  status: granted
+  office: EP
+- title: Method for allocating resources in a wireless communication system
+  number: EP1758419
+  date: 2011.07.13
+  status: granted
+  office: EP
+- title: Method of transmitting packet data in a communication system
+  number: CN1992678
+  date: 2010.06.09
+  status: granted
+  office: CN
+- title: Method for determining useable combinations of variables for transmitting a subpacket of an encoder packet
+  number: CN1826743
+  date: 2010.05.05
+  status: granted
+  office: CN
+- title: Method for scrambling packet data using variable slot length and apparatus thereof
+  number: CN100590991
+  date: 2010.02.17
+  status: granted
+  office: CN
+- title: Spatial multiplexing detection apparatus and method in MIMO system
+  number: EP1750402
+  date: 2010.01.27
+  status: granted
+  office: EP
+- title: Method for constructing a parity check matrix of a low density parity check code
+  number: EP1775839
+  date: 2009.12.16
+  status: granted
+  office: EP
+- title: Hand-off processing apparatus and method for telecommunication system
+  number: EP1139689
+  date: 2009.03.04
+  status: granted
+  office: EP
+- title: Switch frame, method of transmitting the switch frame and a quality indicator channel structure including the switch frame
+  number: CN100431313
+  date: 2008.11.05
+  status: granted
+  office: CN
+- title: DETERMINING USEABLE COMBINATIONS OF VARIABLES FOR TRANSMITTING A SUBPACKET OF AN ENCODER PACKET
+  number: EP1588494
+  date: 2008.10.01
+  status: granted
+  office: EP
+- title: METHOD FOR SCRAMBLING PACKET DATA USING VARIABLE SLOT LENGTH AND APPARATUS THEREOF
+  number: EP1470656
+  date: 2008.08.27
+  status: granted
+  office: EP
+- title: Transmission rate matching apparatus and method thereof for a mobile communication system
+  number: EP1130838
+  date: 2008.10.15
+  status: granted
+  office: EP
+- title: Method for allocating physical channel of mobile communication system and communication method using the same
+  number: EP1581020
+  date: 2008.06.18
+  status: granted
+  office: EP
+- title: Apparatus and method for interference cancellation in broadband wireless communication system
+  number: US8447310
+  date: 2013.05.21
+  status: granted
+  office: US
+- title: Method for transmitting and receiving data in a mobile communication system
+  number: US8369306
+  date: 2013.02.05
+  status: granted
+  office: US
+- title: Apparatus and method for controlling reverse-link data transmission rate during handoff
+  number: US8305995
+  date: 2012.11.06
+  status: granted
+  office: US
+- title: Method and apparatus for providing service in a communication system
+  number: US8259667
+  date: 2012.09.04
+  status: granted
+  office: US
+- title: Apparatus and method for renewal-based resource allocation in a broadband wireless access communication system
+  number: US8254941
+  date: 2012.08.28
+  status: granted
+  office: US
+- title: Method and system for transmitting/receiving data in a communication system
+  number: US8243840
+  date: 2012.08.14
+  status: granted
+  office: US
+- title: Method and system for transmitting resource allocation information in a communication system
+  number: US8228841
+  date: 2012.07.24
+  status: granted
+  office: US
+- title: Method and system for selecting relay station in a communication system
+  number: US8199721
+  date: 2012.06.12
+  status: granted
+  office: US
+- title: Apparatus and method for allocating Channel Quality Information (CQI) channel in wireless communication system
+  number: US8140084
+  date: 2012.03.20
+  status: granted
+  office: US
+- title: Apparatus and method for controlling reverse-link data transmission rate
+  number: US8064419
+  date: 2011.11.22
+  status: granted
+  office: US
+- title: Apparatus and method for resource allocation for multicast data in broadband
+  number: US8045495
+  date: 2011.10.25
+  status: granted
+  office: US
+- title: Apparatus and method for space-time coding in multiple-antenna system
+  number: US8036297
+  date: 2011.10.11
+  status: granted
+  office: US
+- title: Relay system and method in a communication system
+  number: US8023445
+  date: 2011.09.20
+  status: granted
+  office: US
+- title: Apparatus and method for removing interference in transmitting end of multi
+  number: US7986750
+  date: 2011.07.26
+  status: granted
+  office: US
+- title: Spatial multiplexing detection apparatus and method in MIMO system
+  number: US7978798
+  date: 2011.07.12
+  status: granted
+  office: US
+- title: Apparatus and method for scheduling multiuser/single user in multiple input
+  number: US7941186
+  date: 2011.05.10
+  status: granted
+  office: US
+- title: Low density parity check code-based hybrid automatic repeat request method
+  number: US7934138
+  date: 2011.04.26
+  status: granted
+  office: US
+- title: Ranging method and apparatus in a communication system with relay station
+  number: US7925207
+  date: 2011.04.12
+  status: granted
+  office: US
+- title: Apparatus and Method for controlling reverse-link data transmission rate during handoff
+  number: US07852875
+  date: 2010.12.14
+  status: granted
+  office: US
+- title: Apparatus and Method for implementation SDMA in multi-user multi-antenna system
+  number: US07830840
+  date: 2010.11.09
+  status: granted
+  office: US
+- title: Method and apparatus for detecting signal in a MIMO communication system
+  number: US7826571
+  date: 2010.11.02
+  status: granted
+  office: US
+- title: Method and system for controlling data rate in a communication system
+  number: US07808954
+  date: 2010.10.05
+  status: granted
+  office: US
+- title: Method for allocating resources in a wireless communication system
+  number: US07796997
+  date: 2010.09.14
+  status: granted
+  office: US
+- title: Apparatus and method for transmitting an uplink signal in a mobile communication system using an OFDMA scheme
+  number: US07706351
+  date: 2010.04.27
+  status: granted
+  office: US
+- title: Method for generating a frame in an orthogonal frequency division multiple access communication
+  number: US07664087
+  date: 2010.02.16
+  status: granted
+  office: US
+- title: Method for scrambling packet data using variable slot length and apparatus thereof
+  number: US07639817
+  date: 2009.12.29
+  status: granted
+  office: US
+- title: Method of transmitting packet data in a communication system
+  number: US07551639
+  date: 2009.06.23
+  status: granted
+  office: US
+- title: Apparatus and method for controlling reverse-link data transmission rate
+  number: US07551584
+  date: 2009.06.23
+  status: granted
+  office: US
+- title: Switch frame, method of transmitting the switch frame and a quality indicator channel structure including the switch frame
+  number: US07499430
+  date: 2009.03.03
+  status: granted
+  office: US
+- title: Method of transferring and/or receiving data in communication system and apparatus thereof
+  number: US07471622
+  date: 2008.12.30
+  status: granted
+  office: US
+- title: Method for transmitting power control bits and detecting power control rate
+  number: US7437173
+  date: 2008.10.14
+  status: granted
+  office: US
+- title: Method of adjusting power of forward link signal
+  number: US7409222
+  date: 2008.08.05
+  status: granted
+  office: US
+- title: Method for transferring and/or receiving data in communication system and apparatus thereof
+  number: US7376076
+  date: 2008.05.20
+  status: granted
+  office: US
+- title: Determining useable combinations of variables for transmitting a subpacket of an encoder packet
+  number: US7324436
+  date: 2008.01.29
+  status: granted
+  office: US
+- title: Method of allocating walsh code resource
+  number: US7272110
+  date: 2007.09.18
+  status: granted
+  office: US
+- title: Method of transmitting packet data in a communication system
+  number: EP1298856
+  date: 2006.12.27
+  status: granted
+  office: EP
+- title: Method and system for transmitting and receiving signal in mobile communication using a 2-dimensional space-time interleaver
+  number: US7116724
+  date: 2006.10.03
+  status: granted
+  office: US
+- title: Error detection code generating method and error detection code generator
+  number: GB2415583B
+  date: 2006.07.26
+  status: granted
+  office: GB
+- title: Hand-off processing apparatus and method for telecommunication system
+  number: US7058003
+  date: 2006.06.06
+  status: granted
+  office: US
+- title: Concatenated convolutional encoder and decoder of mobile communication system
+  number: US7016427
+  date: 2006.03.21
+  status: granted
+  office: US
+- title: Switch frame, method of transmitting the switch frame and a quality indicator channel structure including the switch frame
+  number: GB2389746B
+  date: 2006.01.04
+  status: granted
+  office: GB
+- title: Transmission rate matching apparatus and method for next generation mobile communication system
+  number: US6956909
+  date: 2005.10.18
+  status: granted
+  office: US
+- title: Physical channel allocation method in a mobile communication system and communication method using the same
+  number: EP1146762
+  date: 2005.06.08
+  status: granted
+  office: EP
+- title: Concatenated convolutional encoder and decoder of mobile communication system
+  number: US6829305
+  date: 2004.12.07
+  status: granted
+  office: US
+- title: Method for scrambling packet data using variable slot length and apparatus thereof
+  number: GB2384957B
+  date: 2004.05.05
+  status: granted
+  office: GB

@@ -1,0 +1,74 @@
+# 교수 정보 — 항목을 추가/수정하면 People 페이지에 바로 반영됩니다.
+name: Cheolwoo You
+name_ko: 유철우
+degree: Ph.D.
+title: Professor, Department of Information & Communications Engineering, Myongji University
+email: cwyou@mju.ac.kr
+office: Y5622, 5th Engineering Building
+office_hour: By appointment
+photo: ""   # 예: /images/people/cwyou.jpg (public/images/people/ 에 사진을 넣고 경로를 적으세요)
+
+career:
+  - { period: "2006 – present", org: "Myongji University" }
+  - { period: "2004 – 2006", org: "Samsung Advanced Institute of Technology (SAIT) & Samsung Electronics" }
+  - { period: "2003 – 2004", org: "EoNex Technologies, Inc." }
+  - { period: "1999 – 2003", org: "LG Electronics Institute of Technology (LG ELITE) & LG Electronics" }
+
+education:
+  - { year: "1999.02", degree: "Ph.D. in Electronics Engineering", school: "Yonsei University, Seoul, Korea" }
+  - { year: "1995.02", degree: "M.S. in Electronics Engineering", school: "Yonsei University, Seoul, Korea" }
+  - { year: "1993.02", degree: "B.S. in Electronics Engineering", school: "Yonsei University, Seoul, Korea" }
+
+activity:
+  - { period: "2026.12 – Present", role: "한국정보통신설비학회 학술이사" }
+  - { period: "2025.07 – Present", role: "경기 앵커(구: RISE) 미래기술인재양성센터장" }
+  - { period: "2025.07 – Present", role: "인공지능융합학과(대학원) 주임교수" }
+  - { period: "2024.01 – Present", role: "한국통신학회 부회장" }
+  - { period: "2023.10 – Present", role: "AI·Bigdata·ICT융합교육(ABI-X) 사업단 단장 (명지대)" }
+  - { period: "2023.10 – Present", role: "인공지능ICT융합(융합전공) 주임교수" }
+  - { period: "2015.10 – Present", role: "(주) MPEES CTO" }
+  - { period: "2015.09 – Present", role: "학술연구진흥위원회 상임위원 (명지대)" }
+  - { period: "2010.01 – Present", role: "이동통신연구회 전문위원" }
+  - { period: "2009.01 – Present", role: "대한전자공학회 Editor" }
+  - { period: "2007.01 – Present", role: "한국통신학회 Editor" }
+  - { period: "2019.02 – 2023.01", role: "전산정보원장 (명지대)" }
+  - { period: "2019.01 – 2023.12", role: "한국통신학회 상임이사" }
+  - { period: "2015.03 – 2018.02", role: "선도연구단 단장" }
+  - { period: "2015.01 – 2016.12", role: "한국ITS학회 상임이사" }
+  - { period: "2015.01 – 2015.12", role: "대한전자공학회 이사" }
+  - { period: "2013.03 – 2015.02", role: "지식재산관리위원회 위원 (명지대)" }
+  - { period: "2012.09 – 2013.03", role: "이노와이어리스 자문 교수" }
+  - { period: "2012.01 – 2013.12", role: "한국ITS학회 연구관리위원회 부위원장" }
+  - { period: "2012", role: "미래인터넷 과제 전담반 기획위원" }
+  - { period: "2011", role: "IT산업융합원천기술개발사업 과제기획전담팀 / 디지털TV, 방송분야 기획위원 (KEIT)" }
+  - { period: "2011", role: "IT KOREA 정책포럼 / 인재양성분과 위원" }
+  - { period: "2010.05 – 2016.02", role: "차세대 융합 신기술 연구소 소장" }
+  - { period: "2010.04 – 2011.02", role: "명지대학교 산학협력단 IT 도약 위원회 위원" }
+  - { period: "2010.01 – 2010.12", role: "이동통신연구회 간사" }
+  - { period: "2008.01 – 2011.12", role: "한국통신학회 총무간사" }
+  - { period: "2008", role: "지식경제 통합기술 청사진 기획위원회 / 이동통신분야 기획위원 (지식경제부/한국산업기술재단)" }
+  - { period: "2008", role: "지식경제 6대 IT분야 기술로드맵 위원회 / 이동통신분야 기획위원 (정보통신연구진흥원)" }
+  - { period: "2007.02 – 2008.01", role: "삼성전자 자문교수" }
+  - { period: "2006.12 – 2009.12", role: "기초전력 연구원 / 기획실무 위원" }
+
+awards:
+  - { date: "2026.11", title: "Distinguished Service Award", by: "The Korean Institute of Communications and Information Sciences (KICS)" }
+  - { date: "2024.11", title: "Distinguished Service Award", by: "The Korean Institute of Communications and Information Sciences (KICS)" }
+  - { date: "2015.02", title: "Award for Excellent Professor", by: "Myongji University" }
+  - { date: "2008.12", title: "Excellence Paper Award, 2008 Fall Conference", by: "KICS" }
+  - { date: "2006.05", title: "Outstanding Researcher", by: "Samsung Electronics" }
+  - { date: "2003.01", title: "Distinguished Inventor", by: "LG Electronics" }
+  - { date: "2001.06", title: "Outstanding Researcher", by: "LG Electronics" }
+  - { date: "2001.01", title: "Distinguished Inventor", by: "LG Electronics" }
+  - { date: "1997.03", title: "Bronze Medal, The 3rd Samsung Humantech Paper Awards", by: "Samsung Electronics" }
+  - { date: "1989.03", title: "Yonsei Special Award for freshmen", by: "Yonsei University" }
+  - { date: "1988.02", title: "Honor Graduate, Kungnam High School", by: "Mayor of Seo-gu, Busan" }
+
+membership:
+  - { since: "1993", org: "Institute of Electrical and Electronics Engineers (IEEE)" }
+  - { since: "1993", org: "Institute of Electronics Engineers of Korea (IEEK)" }
+  - { since: "1993", org: "Korean Institute of Communications and Information Sciences (KICS)" }
+  - { since: "2007", org: "Institute of Electronics, Information and Communication Engineers (IEICE)" }
+  - { since: "2007", org: "Korean Society for Internet Information (KSII)" }
+  - { since: "2007", org: "Korea Institute of Information and Communication Engineering (KIICE)" }
+  - { since: "2012", org: "Korea Institute of Intelligent Transport Systems (KITS)" }

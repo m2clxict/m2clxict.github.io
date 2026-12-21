@@ -1,0 +1,457 @@
+# International journals
+# 새 논문은 맨 위에 추가하세요. 필수: title, authors, venue, year  /  선택: month, index(SCI|SCIE|Scopus), status(under-review), doi, url
+- title: Channel-Aware Coordinated Resource Element Mapping of Semantic Tokens and Reserved Tones for LEO Satellite Downlinks
+  authors: Heeju Kwak, Somin Park, Cheolwoo You
+  venue: IEEE Transactions on Vehicular Technology, Under Review
+  year: 2026
+  index: SCIE
+  status: under-review
+- title: "HCA-LLR: A Demapping Scheme for Mitigating LLR Mismatch in LDPC-Coded LEO Satellite Systems"
+  authors: Heeju Kwak, Somin Park, Minji Choi, Cheolwoo You
+  venue: IEEE Wireless Communications Letters, Under Review (Minor Revision Submitted)
+  year: 2026
+  index: SCIE
+  status: under-review
+- title: "SOLAR: A Satellite ML-enabled Onboard Framework for Adaptive Random Access in LEO-IoT"
+  authors: Minji Choi, Somin Park, Heeju Kwak, Cheolwoo You
+  venue: IEEE Internet of Things Journal, Early Access, Nov. 2026
+  year: 2026
+  month: 11
+  index: SCIE
+  doi: 10.1109/JIOT.2026.3754442
+- title: "Proactive Communication, Computing, and Caching (P3C): A Novel Method for MEC-Based 360° Mobile VR Video Streaming"
+  authors: Seoyun Park, Myoungjun Kim, Yeeun Ma, Dong Ho Kim, Cheolwoo You, Jin-Hyun Ahn
+  venue: IEEE Transactions on Multimedia, Vol. 28, pp. 9034-9046, April 2026
+  year: 2026
+  month: 4
+  index: SCIE
+  doi: 10.1109/TMM.2026.3688402
+- title: "ARMC-RL: Adaptive Caching with Reinforcement Learning for Efficient 360° Video Streaming in Edge Networks"
+  authors: Minji Choi, Somin Park, Jin-Hyun Ahn, Dong Ho Kim, Cheolwoo You
+  venue: IEEE Access, Vol. 13, pp. 88030-88046, May 2025
+  year: 2025
+  month: 5
+  index: SCIE
+  doi: 10.1109/ACCESS.2025.3571104
+- title: "AAMS: Application-Aware MCS Selection with Mode Switching for QoE-Driven Large-Scale Media Transmission in 6G Mobile Networks"
+  authors: Somin Park, Minji Choi, Jin-Hyun Ahn, Dong Ho Kim, Cheolwoo You
+  venue: IEEE Access, Vol. 13, pp. 80540-80558, May 2025
+  year: 2025
+  month: 5
+  index: SCIE
+  doi: 10.1109/ACCESS.2025.3566780
+- title: Model Compression by Count-Sketch for Over-the-Air Stateless Federated Learning
+  authors: Jin-Hyun Ahn, Kayeon Kim, Dongho Kim, Cheolwoo You
+  venue: IEEE Internet of Things Journal, Vol. 11(12), pp. 21689-21703, June 2024
+  year: 2024
+  month: 6
+  index: SCIE
+  doi: 10.1109/JIOT.2024.3376771
+- title: "Federated Active Learning (F-AL): an Efficient Annotation Strategy for Federated Learning"
+  authors: Jin-Hyun Ahn, Yeeun Ma, Seoyun Park, Cheolwoo You
+  venue: IEEE Access, Vol. 12, pp 39261-39269, Mar. 2024
+  year: 2024
+  month: 3
+  index: SCIE
+  doi: 10.1109/ACCESS.2024.3376746
+- title: Integrated indoor positioning methods to optimize computations and prediction accuracy enhancement
+  authors: Yongho Kim, Jiha Kim, Cheolwoo You, Hyunhee Park
+  venue: Computational Intelligence, Vol. 40, pp. 1-33, Jan. 2024
+  year: 2024
+  month: 1
+  index: SCIE
+  doi: 10.1111/coin.12620
+- title: Deep Convolutional Generative Adversarial Networks-Based Data Augmentation Method for Classifying Class-Imbalanced Defect Patterns in Wafer Bin Map
+  authors: Sangwoo Park, Cheolwoo You
+  venue: Applied Sciences, 13(9), 5507, April 2023
+  year: 2023
+  month: 4
+  index: SCIE
+  doi: 10.3390/app13095507
+- title: "K-FL: Kalman Filter-based Clustering Federated Learning Method"
+  authors: Hyungbin Kim, Byungchan Kim, Yongho Kim, Cheolwoo You, Hyunhee Park
+  venue: IEEE Access, Vol. 11. pp. 36097-36105, April 2023
+  year: 2023
+  month: 4
+  index: SCIE
+  doi: 10.1109/ACCESS.2023.3264584
+- title: "Fi-Vi: Large-Area Indoor Localization Scheme Combining ML/DL-Based Wireless Fingerprinting and Visual Positioning"
+  authors: Sangwoo Park, Dong Ho Kim, Cheolwoo You
+  venue: IEEE Access, Vol. 10, pp 127094-127116, Dec. 2022
+  year: 2022
+  month: 12
+  index: SCIE
+  doi: 10.1109/ACCESS.2022.3226816
+- title: Fairness-based Multi-AP Coordination using Federated Learning in Wi-Fi 7
+  authors: Gimoon Woo, Hyungbin Kim, Seunghyun Park, Cheolwoo You, Hyunhee Park
+  venue: Sensors, 22(24), 9776, Dec. 2022
+  year: 2022
+  month: 12
+  index: SCIE
+  doi: 10.3390/s22249776
+- title: "CeRA-eSP : Code-expanded Random Access to enhance Success Probability for Massive MTC"
+  authors: Jiseung Youn, Joohan Park, Joohyun Oh, Soohyeong Kim, Seyoung Ahn, Sunghyun Cho, Sangwoo Park and Cheolwoo You
+  venue: Sensors, 22(20), 7959, Oct. 2022
+  year: 2022
+  month: 10
+  index: SCIE
+  doi: 10.3390/s22207959
+- title: Equal Gain Block Decomposition Methods for Multiuser MIMO Networks
+  authors: Insoo Hwang, Inseok Kang, Intae Hwang and Cheolwoo You
+  venue: KSII Transactions on Internet and Information Systems, 15(3), pp 1156–1173, March 2021
+  year: 2021
+  month: 3
+  index: SCIE
+- title: Performance Enhancement of Hybrid TDOA, AOA Using Multipath Delay Estimation
+  authors: Soonho Kwon, ..., Cheolwoo You, ...
+  venue: Wireless Personal Communications, Vol. 115(3), pp 2551–2568, Aug. 2020
+  year: 2020
+  month: 8
+  index: SCIE
+- title: Millimeter Wave Beamforming Receivers Using a Si-Based OBFN for 5G Wireless Communication Systems
+  authors: Sarang Han, Soonbae Ji, Inseok Kang, Sung Chul Kim, and Cheolwoo You
+  venue: Optics Communications, Vol. 430, pp 83-97, Jan. 2019
+  year: 2019
+  month: 1
+  index: SCI
+- title: Novel Interference Cancellation of Channel Estimation Scheme Based on LTE in V2V Communications
+  authors: Jihye Lee, ..., Cheolwoo You, ...
+  venue: Wireless Personal Communications, Vol. 103, Issue 3, pp 2109–2124, Dec. 2018
+  year: 2018
+  month: 12
+  index: SCIE
+- title: Performance Analysis of 3D Localization for a Launch Vehicle Using TOA, AOA, and TDOA
+  authors: Sangmi Moon, ..., Cheolwoo You, ...
+  venue: Wireless Personal Communications, Vol. 103, Issue 2, pp 1443–1464, Nov. 2018
+  year: 2018
+  month: 11
+  index: SCIE
+- title: 3D Localization for Launch Vehicle Using Virtual TOA and AOA of Ground Stations
+  authors: Soonho Kwon, ..., Cheolwoo You, ...
+  venue: Wireless Personal Communications, Vol. 102, Issue 1, pp 507–526, Sep. 2018
+  year: 2018
+  month: 9
+  index: SCIE
+- title: Adaptive Channel Estimation Scheme Based on LTE Uplink in V2V Environments
+  authors: Jihye Lee, ..., Cheolwoo You, ...
+  venue: Wireless Personal Communications, Vol. 102, Issue 1, pp 383–398, Sep. 2018
+  year: 2018
+  month: 9
+  index: SCIE
+- title: Near-Lossless Compression/Decompression Algorithms for Digital Data Transmitted over Fronthaul in C-RAN
+  authors: Cheolwoo You
+  venue: Wireless networks, Vol. 24, Issue 2, pp 533–548, Feb. 2018
+  year: 2018
+  month: 2
+  index: SCI
+- title: DFT-Based Channel Estimation Scheme for Sidelink in D2D Communication
+  authors: Sangmi Moon, Hun Choe, Myeonghun Chu, Cheolwoo You, ...
+  venue: Wireless Personal Communications, Vol. 97, Issue 1, pp 1197-1215, Nov. 2017
+  year: 2017
+  month: 11
+  index: SCIE
+- title: FFT-Based Channel Estimation Scheme in LTE-A Downlink System
+  authors: Sangmi Moon, Hun Choe, Myeonghun Chu, Cheolwoo You, ...
+  venue: Wireless Personal Communications, Vol. 96, Issue 4, pp 5911-5929, Oct. 2017
+  year: 2017
+  month: 10
+  index: SCIE
+- title: Design and Performance Analysis of Soft Decision-Based Network-Assisted Interference Cancellation and Suppression Scheme
+  authors: Sangmi Moon, Hun Choe, Myeonghun Chu, Cheolwoo You, ...
+  venue: Wireless Personal Communications, Vol. 96, Issue 4, pp 5849-5863, Oct. 2017
+  year: 2017
+  month: 10
+  index: SCIE
+- title: Efficient Congestion Control Techniques for Random Access of MTC Devices in OFDMA Systems
+  authors: Jung-Hyun Kim, Soon-Bae Ji, Cheolwoo You
+  venue: Journal of Theoretical and Applied Information Technology, Vol.95, Issue 18, pp. 4463-4471. Sep. 2017
+  year: 2017
+  month: 9
+  index: Scopus
+- title: Novel Detection Scheme for LSAS Using Power Allocation in Multi User Scenario with LTE-A and MMB Channels
+  authors: Saransh Malik, Sangmi Moon, Bora Kim, Cheolwoo You, Huaping Liu, Jeong-Ho Kim, Jihyung Kim, Intae Hwang
+  venue: Wireless Personal Communications, Vol. 95, Issue 4, pp 4425-4440, Aug. 2017
+  year: 2017
+  month: 8
+  index: SCIE
+- title: Advanced Receiver for Interference Suppression and Cancellation in Sidelink System of LTE-Advanced
+  authors: Sangmi Moon, Hun Choe, Myeonghun Chu, Cheolwoo You, Huaping Liu, Jeong-Ho Kim, Jihyung Kim, Dae Jin Kim, Intae Hwang
+  venue: Wireless Personal Communications, Vol. 95, Issue 4, pp 4321-4335, Aug. 2017
+  year: 2017
+  month: 8
+  index: SCIE
+- title: Design and Analysis of Novel Precoding Scheme for LSAS Using Power Allocation
+  authors: Saransh Malik, Sangmi Moon, Bora Kim, Cheolwoo You, Huaping Liu, Jeong-Ho Kim, Jihyung Kim, Intae Hwang
+  venue: Wireless Personal Communications, Vol. 91, Issue 2, pp 811-828, Nov. 2016
+  year: 2016
+  month: 11
+  index: SCIE
+- title: "CADMA: Collision-Avoidance Directional Medium Access for Vehicular Ad hoc Networks"
+  authors: Soonbae Ji, Junghyun Kim, Cheolwoo You
+  venue: Wireless networks, Vol. 22, Issue 4, pp 1181-1197, May 2016
+  year: 2016
+  month: 5
+  index: SCI
+- title: Advanced Receiver Based on Soft Decision for Interference Suppression and Cancellation in a Sidehaul System
+  authors: Sangmi Moon, Hun Choe, Myeonghun Chu, Cheolwoo You, ...
+  venue: Wireless Personal Communications, Vol. 87, Issue 4, pp 1241-1263, April 2016
+  year: 2016
+  month: 4
+  index: SCIE
+- title: Novel Hybrid Receiver for Interference Cancellation and Suppression in Sidehaul System
+  authors: Sangmi Moon, Bora Kim, Saransh Malik, Cheolwoo You, ...
+  venue: Wireless Personal Communications, Vol. 84, Issue 1, pp. 377-393, Sep. 2015
+  year: 2015
+  month: 9
+  index: SCIE
+- title: Cell Selection and Resource Allocation for Interference Management in Macro-Picocell Heterogeneous Network
+  authors: Sangmi Moon, Bora Kim, Saransh Malik, Cheolwoo You, ...
+  venue: Wireless Personal Communications, Vol. 83, Issue 3, pp 1887-1901, Aug. 2015
+  year: 2015
+  month: 8
+  index: SCIE
+- title: Interference Management with Cell Selection using Cell Range Expansion and ABS in the Heterogeneous Network based on LTE-Advanced
+  authors: Sangmi Moon, Bora Kim, Saransh Malik, Cheolwoo You, Huaping Liu, Jeongho Kim, Intae Hwang
+  venue: Wireless Personal Communications, Vol. 81, Issue 1, pp 151-160, Mar. 2015
+  year: 2015
+  month: 3
+  index: SCIE
+- title: A Downlink Beamforming Assisted by Locally-Positioned Communication Devices
+  authors: Cheolwoo You, Young-Ho Jung, Sunghyun Cho
+  venue: International Journal of Communication Systems, Vol. 27, Issue 12, pp. 3971-3979, Dec. 2014
+  year: 2014
+  month: 12
+  index: SCIE
+- title: Obtaining Diversity and Coding Gains for Digital Terrestrial Television by Using a Coded Cooperative MIMO Transmission Scheme
+  authors: Sunghyun Cho, Soonbae Ji, Intae Hwang, Cheolwoo You
+  venue: Wireless Personal Communications, Vol. 78, Issue 1, pp. 561-577, Sep. 2014
+  year: 2014
+  month: 9
+  index: SCIE
+- title: Hybrid Multihop Relay Protocol Using Dynamic Power Allocation for LTE-Advanced System
+  authors: Saransh Malik, Bora Kim, Sangmi Moon, Cheolwoo You, Huaping Liu, Jeong-Ho Kim, Intae Hwang
+  venue: Wireless Personal Communications, Vol. 77, Issue 4, pp. 2945-2958, Aug. 2014
+  year: 2014
+  month: 8
+  index: SCIE
+- title: Performance Analysis of Coordinated Multi-Point with Scheduling and Precoding schemes in the LTE-A System
+  authors: Bora Kim, Saransh Malik, Sangmi Moon, Cheolwoo You, Huaping Liu, Jeong-Ho Kim, Intae Hwang
+  venue: Wireless Personal Communications, Vol. 77, Issue 4, pp. 2615-2630, Aug. 2014
+  year: 2014
+  month: 8
+  index: SCIE
+- title: Decentralized Ranging Method for OFDMA Systems with Amplify-and-Forward Relays
+  authors: Young-Ho Jung, Sunghyun Cho, Cheolwoo You
+  venue: IET Communications, Vol. 8, Issue 9, pp. 1609 – 1615, June 2014
+  year: 2014
+  month: 6
+  index: SCI
+- title: Design and Analysis of an Interference Cancellation Algorithm for AF, DF and DMF Relay Protocol in Multiuser MIMO Scenario based on the LTE-Advanced System
+  authors: Saransh Malik, Sangmi Moon, Bora Kim, Cheolwoo You, Huaping Liu, Intae Hwang
+  venue: Wireless Personal Communications, Vol. 75, Issue 1, pp. 775-797, March 2014
+  year: 2014
+  month: 3
+  index: SCIE
+- title: New Relay Protocols with AMC Scheme for throughput Enhancement in LTEAdvanced System
+  authors: Saransh Malik, Sangmi Moon, Bora Kim, Cheolwoo You, Huaping Liu, Intae Hwang
+  venue: Wireless Personal Communications, Vol. 74, Issue 2, pp. 773-788, Jan. 2014
+  year: 2014
+  month: 1
+  index: SCIE
+- title: Novel Relay Protocol Using AMC Based Throughput Optimization in LTE- Advanced System
+  authors: Saransh Malik, Sangmi Moon, Bora Kim, Huaping Liu, Cheolwoo You, Jeong-Ho Kim, Intae Hwang
+  venue: IEICE Transactions on Fundamentals of Electronics, Communications and Computer Sciences, Vol. E-96, No. 12, pp. 2735-2739, Dec. 2013
+  year: 2013
+  month: 12
+  index: SCIE
+- title: Adaptive Multi-node MIMO Transmission for Mobile Wireless Multimedia Sensor Networks
+  authors: Sunghyun Cho, Ji-Woong Choi, Cheolwoo You
+  venue: Sensors, Vol. 13, Issue 10, pp. 13382-13401, Oct. 2013
+  year: 2013
+  month: 10
+  index: SCIE
+- title: Throughput Performance Analysis of AMC Based on a New SNR Estimation Algorithm Using Preamble
+  authors: Changwoo Seo, Sherlie Portugal, Saransh Malik, Cheolwoo You, Taejin Jung, Huaping Liu, Intae Hwang
+  venue: Wireless Personal Communications, Vol. 68, Issue 4, pp 1225-1240, Feb. 2013
+  year: 2013
+  month: 2
+  index: SCIE
+- title: A Practical Transmit Beamforming Strategy for Closed-Loop MIMO Communication
+  authors: Sunghyun Cho, Insoo Hwang, Vahid Tarokh, and Cheolwoo You
+  venue: International Journal of Communication Systems, Vol. 25, No. 8, pp. 1091-1099, Aug. 2012
+  year: 2012
+  month: 8
+  index: SCIE
+- title: Polynomial Neural Network Modeling for Sequential Processes of Silicon Solar Cell Fabrication
+  authors: Seung-Soo Han, Intaek Kim, Cheolwoo You, Jinsoup Joung
+  venue: Advances in Intelligent and Soft Computing - Frontiers in Computer Education, Vol. 133, pp. 651-658, 2012
+  year: 2012
+  index: Scopus
+- title: Performance Improvement of Ranging and Communication System Using Ultra Wide-band Tilted Frequency Chirp Signal
+  authors: Cheolwoo You, Intaek Kim, Seungsoo Han, Jinsoup Jeong, Dongho Kim
+  venue: Springers LNEE Proceedings of 3CA 2011, Vol. 121, pp. 313-320, Dec. 2011
+  year: 2011
+  month: 12
+  index: Scopus
+- title: Beamforming Strategy Using Adaptive Beam Patterns and Power Control for Common Control Channel in Hierarchical Cell Structure
+  authors: Cheolwoo You, Young-Ho Jung, and Sunghyun Cho
+  venue: Journal of Communications and Networks, Vol. 13, No. 4, pp. 249-256, Aug. 2011
+  year: 2011
+  month: 8
+  index: SCI
+- title: Intercell Interference Coordination Using Threshold-Based Region Decisions
+  authors: Cheolwoo You, Gilsang Yoon, Changwoo Seo, Sherlie Portugal, Gihwan Park, Taejin Jung, Huaping Liu, Intae Hwang
+  venue: Wireless Personal Communications, Vol. 59, No. 4, pp. 789-806, Aug. 2011
+  year: 2011
+  month: 8
+  index: SCIE
+- title: Performance Analysis of a New Preamble-based SNR Estimation Algorithm
+  authors: Changwoo Seo, Insik Cho, Sherlie Portugal, Jaeho Park, Gilhwan Park, Taejin Jung, Intae Hwang, Huaping Liu, Cheolwoo You
+  venue: IEICE Trans. on Communications, Vol.E94-B,No.05,pp. 1498-1501, May. 2011
+  year: 2011
+  month: 5
+  index: SCI
+- title: Multichannel Random Access Protocol with Capture Effect for Cellular Relaying Networks
+  authors: Sunghyun Cho, Young-Ho Jung, and Cheolwoo You
+  venue: IEICE Trans. on Communications, Vol.E93-B, No.11, pp.3093-3101, Nov. 2010
+  year: 2010
+  month: 11
+  index: SCI
+- title: Precoded Dirty-Paper Coding with SINR-Based Ordering for Multiuser MIMO Communication
+  authors: Cheolwoo You, Insoo Hwang and In-Tae Hwang
+  venue: IET Communications, Vol. 4, No. 15, pp. 1876-1888, 15 Oct. 2010
+  year: 2010
+  month: 10
+  index: SCI
+- title: Dual Antenna Selection Algorithms and Feedback Strategies with Reduced Complexity for MIMO Systems
+  authors: Cheolwoo You, Insoo Hwang, Yungsoo Kim, Vahid Tarokh
+  venue: IET Microwave, Antenna & Propagation, Vol. 3, No. 6, pp. 906-916, Sep. 2009
+  year: 2009
+  month: 9
+  index: SCI
+- title: A Flexible Multicarrier CDMA System with Time-Varying Data Rates and Services
+  authors: Cheolwoo You, Wonzoo Chung and Taehyun Jeon
+  venue: International Journal of Communication Systems, Vol. 22, No. 5, pp. 585-602, May 2009
+  year: 2009
+  month: 5
+  index: SCIE
+- title: Downlink Transmission Rate Control Strategies for Closed Loop MIMO Systems
+  authors: Insoo Hwang, Cheolwoo You, Yungsoo Kim and Vahid Tarokh
+  venue: IET Communications, Vol. 3, No. 4, pp. 620-629, April 2009
+  year: 2009
+  month: 4
+  index: SCI
+- title: Modified Power Control Algorithms for Mobile Satellite Communication Systems with ATCs
+  authors: Cheolwoo You, Byounggi Kim, Sangjin Ryoo, Intae Hwang
+  venue: IEICE Transactions on Fundamentals of Electronics, Communications and Computer Sciences, Vol.E92-A, No.3,pp.935-939, Mar. 2009
+  year: 2009
+  month: 3
+  index: SCIE
+- title: Frequency Interleaved Multicarrier CDMA Systems with Two Kinds of Spreading Codes
+  authors: Cheolwoo You and Sooyong Choi
+  venue: IEICE Trans. on Communications, Vol.E91-B, No.07, pp. 2214-2223, Jul. 2008
+  year: 2008
+  month: 7
+  index: SCI
+- title: Iterative Decoding Algorithm in the Adaptive Modulation and Coding System with MIMO Schemes
+  authors: Sangjin Ryoo, Kyunghwan LEE, Cheolwoo You, and Intae Hwang
+  venue: IEICE Trans. on Communications, Vol. E91-B, No. 4, pp. 1180-1184, April 2008
+  year: 2008
+  month: 4
+  index: SCI
+- title: Adaptive Modulation and Coding Scheme with Independent MCS Level Selection in MIMO Systems
+  authors: Kwangwook Choi, Cheolwoo You , Intae Hwang, Sangjin Ryoo, Kyunghwan Lee, Taejin Jung, and Cheolsung Kim
+  venue: IEICE Transactions on Fundamentals of Electronics, Communications and Computer Sciences, Vol.E91-A, No.4, pp. 1226-1228, Apr. 2008
+  year: 2008
+  month: 4
+  index: SCIE
+- title: A Broadcast Scheme for MIMO Systems with Channel State Information at the Transmitter
+  authors: Insoo Hwang, Cheolwoo You, Dongho Kim, Yungsoo Kim, and Vahid Tarokh
+  venue: IEICE Trans. on Communications, Vol.E91-B, No.2, pp. 613-617, Feb. 2008
+  year: 2008
+  month: 2
+  index: SCI
+- title: Fast Recovery Blind Equalization for Time-Varying channels using
+  authors: Wonzoo Chung and Cheolwoo You
+  venue: Run-and-Go” Approach," IEEE Transactions on Broadcasting, Vol. 53, No. 3, pp. 693-696, Sep. 2007
+  year: 2007
+  month: 9
+  index: SCI
+- title: Performance of Multi-Relay Collaborative Hybrid-ARQ Protocols over Fading Channels
+  authors: Igor Stanojev, Osvaldo Simeone, Yeheskel Bar-Ness, Cheolwoo You
+  venue: IEEE Communications Letters, Vol. 10, No. 7, pp. 522-524, July 2006
+  year: 2006
+  month: 7
+  index: SCI
+- title: Power, rate and hopping adaptations in hybrid DS/FH CDMA communications over slow Rayleigh fading channels
+  authors: Yehoon Lee, Dongho Kim, Jaekwon Kim, Cheolwoo You
+  venue: IEICE Trans. on Communications, Vol. E89-B, No. 6, pp. 1799-1806, June 2006
+  year: 2006
+  month: 6
+  index: SCI
+- title: Turbo coded iterative V-BLAST system using maximum a posteriori criterion
+  authors: Youngsoo Yuk, Kyunbyung Ko, Cheolwoo You, Hyunshik Na, Daesik Hong, Changeon Kang
+  venue: IEICE Trans. on Communications, Vol. E86-B, No. 7, pp. 2198-2202, July 2003
+  year: 2003
+  month: 7
+  index: SCI
+- title: Multicarrier CDMA systems using time-domain and frequency-domain spreading codes
+  authors: Cheolwoo You, Daesik Hong
+  venue: IEEE Trans. on Communications, Vol. 51, No. 1, pp. 17-21, Jan. 2003
+  year: 2003
+  month: 1
+  index: SCI
+- title: Effect of carrier frequency offset on performance of MC-CDMA systems
+  authors: Younsun Kim, Keukjoon Bang, Sooyong Choi, Cheolwoo You, Daesik Hong
+  venue: IEE Electronics Letters, Vol. 35, No. 5, pp. 378-379, March 1999
+  year: 1999
+  month: 3
+  index: SCI
+- title: Equalization techniques using neural networks for digital versatile disk-read-only memory
+  authors: Kyunggoo Lee, Sooyong Choi, Sunghwan Ong, Cheolwoo You, Daesik Hong
+  venue: Optical Engineering, Vol. 38, No. 2, pp. 256 - 262, Feb. 1999
+  year: 1999
+  month: 2
+  index: SCI
+- title: Nonlinear blind equalization schemes using complex-valued multilayer feedforward neural networks
+  authors: Cheolwoo You, Daesik Hong
+  venue: IEEE Trans. on Neural Networks, Vol. 9, No. 6, pp. 1442-1455, Nov. 1998
+  year: 1998
+  month: 11
+  index: SCI
+- title: A quadratic sigmoid neural equalizer for nonlinear digital magnetic recording channels
+  authors: Sooyong Choi, Sunghwan Ong, Cheolwoo You, Daesik Hong
+  venue: IEEE Communication Letters, Vol. 2, No. 9, pp. 263-265, Sep. 1998
+  year: 1998
+  month: 9
+  index: SCI
+- title: Rapid acquisition using a neural network in DS/SS communication system
+  authors: Sangmok Lee, Cheolwoo You, Daesik Hong
+  venue: Neurocomputing, Vol. 17, No. 3 & 4, pp. 135-140, Nov. 1997
+  year: 1997
+  month: 11
+  index: SCIE
+- title: A decision feedback recurrent neural equalizer as an infinite response filter
+  authors: Sunghwan Ong, Sooyong Choi, Cheolwoo You, Daesik Hong
+  venue: IEEE Trans. On Signal Processing, Vol. 45, No. 11, pp. 2851-2857, Nov. 1997
+  year: 1997
+  month: 11
+  index: SCI
+- title: Performance of neural equalizers on partial erasure model
+  authors: Sooyong Choi, Sunghwan Ong, Jaehee Cho, Cheolwoo You, Daesik Hong
+  venue: IEEE Trans. On Magnetics, Vol. 33, No. 5, pp. 2788-2790, Sep. 1997
+  year: 1997
+  month: 9
+  index: SCI
+- title: A decision feedback recurrent neural equalizer for digital communication
+  authors: Sunghwan Ong, Sooyong Choi, Cheolwoo You, Daesik Hong
+  venue: IEEE Trans. On Magnetics, Vol. 33, No. 5, pp. 2767-2769, Sep. 1997
+  year: 1997
+  month: 9
+  index: SCI
+- title: An error-controlled detection method for PR-IV magnetic recording systems
+  authors: Younghwan Kim, Cheolwoo You, Sunghwan Ong, Keukjoon Bang, Daesik Hong
+  venue: IEEE Trans. On Magnetics, Vol. 33, No. 5, pp. 2791-2793, Sep. 1997
+  year: 1997
+  month: 9
+  index: SCI

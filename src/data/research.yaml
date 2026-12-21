@@ -1,0 +1,74 @@
+# 연구 분야 (영문 유지) — 홈과 Research 페이지에 표시됩니다.
+areas:
+  - title: 6G/B6G Mobile Communication Technologies & Physical AI
+    tags: [Native Air Interface, Cell-Free mMIMO, Beam-Focusing]
+  - title: Artificial Intelligence & Machine Learning (AI/ML)
+    tags: [Multi-Agent RL, Link Adaptation, Federated Learning]
+  - title: TN-NTN & Satellite, IoE/AIoT, V2X, International Standards
+    tags: [LEO Satellite, Network Slicing, C-V2X]
+  - title: AR/VR/XR, NDT, MEC, Multimedia Transmission
+    tags: [Point Cloud Streaming, 360° VR, MEC Caching]
+  - title: Advanced AI/ML Architecture & Algorithm
+    tags: [AI-RAN, Autonomous MAC]
+  - title: New Technology & Paradigm
+    tags: []
+
+# 연구 과제 상세 (Research 페이지). status: ongoing | completed
+# 그림은 public/images/research/ 에 넣고 figure 에 경로를 적으세요.
+featured:
+  - status: ongoing
+    funder: 한국연구재단 (NRF)
+    title: Cell-Free Massive MIMO 시스템에서 Zero-Interference 달성을 위한 AI 기반 빔 포커싱 제어 기술 개발
+    period: 2026.03.01 – 2030.02.28
+    keywords: [AI/ML-defined Native Air Interface (AI/ML-AI), Cell-Free massive MIMO (CF-mMIMO), Zero-Interference, Beam-Focusing, Cross-layer Interference Control]
+    goals:
+      - "최종목표: Cell-free Massive MIMO 시스템에서 Zero-Interference 달성을 위한 AI 기반 빔 포커싱 제어 기술 개발"
+      - AI 기반 단말 위치 후보군 생성 및 위치 파일럿 기반 초기 단말 위치 탐색 기술 개발
+      - 단말의 이동 패턴 예측 및 미래 시점 빔 포커스 형성 기술 개발
+      - 빔 포커스에서 하향 링크 데이터 전송을 위한 송신 전력 및 빔 클러스터 형성 기술 개발
+      - 중첩된 빔 포커스에서 zero-interference 달성을 위한 크로스 레이어 간섭 제어 기술 개발
+    figure: ""
+
+  - status: ongoing
+    funder: 한국연구재단 (NRF)
+    title: 기지국 관점의 에너지 초절감과 6G KPIs의 동시 달성을 위한 새로운 구조의 Air Interface 설계 및 최적 운용 핵심 기술 연구
+    period: 2024.05.01 – 2027.04.30
+    keywords: [AI/ML-defined Native Air Interface (AI/ML-AI), 6G KPIs, BS Energy Ultra Reduction, Autonomous Vehicle and V2X, UAV and U2X]
+    goals:
+      - 기지국 관점의 에너지 초절감 달성과 동시에 6G가 요구하는 핵심 KPI들을 만족하고, 그들 간의 균형 및 다양한 Trade-off가 가능한 새로운 구조의 Air Interface 설계
+      - 개발된 Air Interface의 실질적 동작에 필요한 기본 핵심 기술들과 최적 운용 방안 개발
+      - Air Interface 및 관련 기술들에 대한 더 깊고 적극적인 AI/ML 기술들의 Embedding을 통해 AI/ML-Defined Native Air Interface (AI/ML-AI) 개념에 최대한 접근
+    figure: ""
+
+  - status: ongoing
+    funder: ETRI
+    title: 효율적인 저궤도 위성 네트워크 운용을 위한 차세대 네트워크 슬라이스 개발
+    subtitle: "본 과제명: 3GPP 표준기반 저궤도 군집 위성통신 지상국 핵심기술 개발"
+    period: 2025.01.01 – 2026.12.31
+    keywords: [저궤도 위성, 차세대 네트워크, 인공지능]
+    goals:
+      - NTN-GW 에서 동작하는 NTN-SAT 간 초기 접속 부하 분산 알고리즘 개발
+      - NTN-SAT 의 스토리지 및 프로세싱 부하 경감을 위한 VNF-Split 기술 개발
+      - 다중 NTN-GW, NTN-SAT를 고려한 위성 네트워크 슬라이스 형성 및 orchestration 기술 개발
+    figure: ""
+
+  - status: completed
+    funder: IITP
+    title: 스트리밍 3차원 디지털미디어 서비스 기술
+    period: 2023.04.01 – 2025.12.31
+    keywords: [6G, 메타, AR/VR/XR, 인공지능, 초저지연]
+    goals:
+      - "최종목표: 사용자 미디어 이용 환경, 자원 변화를 반영하여 3차원 디지털미디어를 최적으로 스트리밍하는 기술 개발"
+      - 사용자 디바이스 성능과 미디어 속성을 반영한 최적 스트리밍 기술
+      - 사용자의 시점 변화 반영 최소화를 위한 클라우드 협업 렌더링 기술
+      - Low delay HLS 등을 적용한 3차원 디지털 미디어 초저지연 스트리밍 기술
+    figure: ""
+
+  - status: completed
+    funder: IITP
+    title: 6G 서비스를 위한 인공지능/머신러닝 기반 자율형 MAC (6G STAR-MAC) 개발
+    period: 2021.04.01 – 2025.12.31
+    keywords: [6G, 인공지능, 초연결, 초저지연, 초공간]
+    goals:
+      - 6G 시스템의 주요 요구사항인 초연결(100 devices/m²), 초저지연(0.1 ms), 초고속(사용자 체감 1 Gbps), 초공간(위성-셀룰러 통합 3차원 공간)을 지원하기 위해 AI/ML 기반의 자율형·분산형·적응형 매체접근제어 계층 핵심 기술 개발
+    figure: ""

@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import PageTop from '../components/PageTop.astro';
+import { projects, isOngoing } from '../lib/data';
+const ongoing = projects.filter(isOngoing);
+const done = projects.filter((p) => !isOngoing(p));
+const years = [...new Set(done.map((p) => p.end.slice(0, 4)))].sort((a, b) => b.localeCompare(a));
+const per = (p: { start: string; end: string }) => `${p.start.slice(0, 7)} – ${p.end.slice(0, 7)}`;
+---
+<Base title="Projects" current="projects">
+  <PageTop label="Projects" title="Funded Projects" lead={`2007년부터 수행한 연구과제 ${projects.length}건입니다. 진행 중 여부는 종료일 기준으로 자동 표시됩니다.`} />
+
+  <section class="section">
+    <div class="wrap">
+      <p class="label">Ongoing · {ongoing.length}</p>
+      <ul class="list">
+        {ongoing.map((p) => (
+          <li class="row rv">
+            <div class="when mono">{per(p)}</div>
+            <div class="what"><h2>{p.title}</h2>{p.parent && <p class="sm">본 과제: {p.parent}</p>}<p class="sm">{p.funder}{p.program && ` / ${p.program}`}{p.number && <span class="mono"> · {p.number}</span>}</p></div>
+            {p.role && <span class="pill blue">{p.role}</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <p class="label">Completed · {done.length}</p>
+      {years.map((y) => (
+        <div class="yr">
+          <h3 class="mono">{y}</h3>
+          <ul class="list">
+            {done.filter((p) => p.end.startsWith(y)).map((p) => (
+              <li class="row">
+                <div class="when mono">{per(p)}</div>
+                <div class="what"><h2>{p.title}</h2>{p.parent && <p class="sm">본 과제: {p.parent}</p>}<p class="sm">{p.funder}{p.program && ` / ${p.program}`}{p.number && <span class="mono"> · {p.number}</span>}</p></div>
+                {p.role && <span class="pill gray">{p.role}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .list { list-style: none; margin: 0; padding: 0; }
+  .row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 32px; padding: 24px 0; border-top: 1px solid var(--line); }
+  .when { flex: 0 0 170px; font-size: 14px; color: var(--mute); padding-top: 3px; }
+  .what { flex: 1 1 480px; min-width: 0; }
+  .what h2 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.5; letter-spacing: -.015em; }
+  .sm { margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: var(--mute); }
+  .yr { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 0 24px; margin-bottom: 12px; }
+  .yr h3 { margin: 0; padding-top: 24px; font-size: 22px; font-weight: 600; }
+  @media (max-width: 700px) { .yr { grid-template-columns: 1fr; } }
+</style>

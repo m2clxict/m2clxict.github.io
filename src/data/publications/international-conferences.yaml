@@ -1,0 +1,212 @@
+# International conferences
+# 새 논문은 맨 위에 추가하세요. 필수: title, authors, venue, year  /  선택: month, index(SCI|SCIE|Scopus), status(under-review), doi, url
+- title: Distortion-Aware LLR for OFDM Systems With PAPR Reduction in LEO satellite Link
+  authors: Hee Ju Kwak, Somin Park, Cheolwoo You
+  venue: ICUFN 2026, Milan, Italy, Jul. 07-10, 2026, 05-01
+  year: 2026
+  month: 7
+- title: Toward Efficient Caching in Multi-Access Edge Computing for Tile-based 360° Video Streaming
+  authors: Minji Choi, Somin Park, Hee Ju Kwak, Cheolwoo You
+  venue: ICUFN 2025, Lisbon, Portugal, Jul. 08-11, 2025, 5A-3
+  year: 2025
+  month: 7
+- title: A Cooperative Transmission Scheme for Efficient C-V2X in 6G Communication Systems
+  authors: Somin Park, Minji Choi, Cheolwoo You
+  venue: ICTC2024, Ramada Plaza Hotel, Jeju Island, Korea, Oct. 16-18, 2024 pp. 160-162
+  year: 2024
+  month: 10
+- title: A Survey on Machine Learning-based Medium access control technology for 6G requirements
+  authors: Yushin Kim, Seyoung Ahn, Cheolwoo You, Sunghyun Cho
+  venue: TENSYMP 2021, Jeju, Republic of Korea, August, 23, 2021
+  year: 2021
+  month: 8
+- title: "A Study of Random Access for Massive Machine-type Communications: Limitations and Solutions"
+  authors: Jiseung Youn, Joohan Park, Soohyeong Kim, Cheolwoo You, Sunghyun Cho
+  venue: TENSYMP 2021, Jeju, Republic of Korea, August, 23, 2021
+  year: 2021
+  month: 8
+- title: Latency Impact for Massive Real-Time Applications on Multi Link Operation
+  authors: Hyunhee Park, Cheolwoo You
+  venue: TENSYMP 2021, Jeju, Republic of Korea, August, 23, 2021
+  year: 2021
+  month: 8
+- title: A Study on the Effect of Moving Small Cell in Heterogeneous Networks with Interference Cancellation
+  authors: Inseok Kang, Sarang Han, Cheolwoo You
+  venue: ICUFN 2018, Prague, Czech Republic, July 3-6, 2018
+  year: 2018
+  month: 7
+- title: Efficient Congestion Control Techniques for Random Access of MTC Devices in OFDMA Systems
+  authors: Jung-Hyun Kim, Soon-Bae JI, and Cheolwoo YOU
+  venue: ICIIST 2017, Overseas Chinese International Hotel, Qingdao, China, Feb. 15, 2017
+  year: 2017
+  month: 2
+- title: Polynomial Neural Network Modeling for Sequential Processes of Silicon Solar Cell Fabrication
+  authors: Seung-Soo Han, Intaek Kim, Cheolwoo You, Jinsoup Joung
+  venue: 3CA 2011, Zhuhai 2000 Years Hotel, Zhuhai, China, Nov. 19, 2011
+  year: 2011
+  month: 11
+- title: Performance Improvement of Ranging and Communication System Using Ultra Wide-band Tilted Frequency Chirp Signal
+  authors: Cheolwoo You, Intaek Kim, Seungsoo Han, Jinsoup Jeong, Dongho Kim
+  venue: 3CA 2011, Zhuhai 2000 Years Hotel, Zhuhai, China, Nov. 19, 2011
+  year: 2011
+  month: 11
+- title: Cooperative MIMO transmission scheme for the DVB-T2 system
+  authors: Soonbae Ji, Junghyun Kim, Cheolwoo You, Sunghyun Cho, Dongho Kim, Yehoon Lee
+  venue: ICTC2010, Ramada Plaza Hotel, Jeju Island, Korea, Nov. 17-19, 2010, pp.[1E-2]
+  year: 2010
+  month: 11
+- title: Cooperative Multiuser MIMO For Multicell Cellular System
+  authors: Insoo Hwang, Robert W. Heath Jr., Cheolwoo You
+  venue: UKC2008, Vol. x, San Diego, CA, USA, August 14-17, 2008
+  year: 2008
+  month: 8
+- title: Daeki Hong
+  authors: Gilsang Yoon, Jeonghwan Lee, Insik Cho, Changhyeon Chae, Daewon Choi, Taejin Jung, Cheolhong Kim, Intae Hwang, Cheolwoo You
+  venue: Performance of Iterative Decoding Algorithm in the Adaptive Modulation and Coding System, WMSCI 2008, Orlando, Florida, USA, 29 June - 2 July, 2008
+  year: 2008
+  month: 12
+- title: Improvement of Iterative Decoding Algorithm in the Adaptive Modulation and Coding System
+  authors: Gilsang Yoon, Kyunghwan Lee, Insik Cho, Jeonghwan Lee, Cheolwoo You et al.
+  venue: IEEE CCNC 2008, Las Vegas, Nevada, USA, 10 - 12 January 2008, FA2-S6, pp1-2
+  year: 2008
+  month: 1
+- title: Throughput Improvement of Adaptive Modulation System with Optimal Turbo Coded V-BLAST Technique using a STD Scheme
+  authors: Kyunghwan Lee, Sangjin Ryoo, Kwangwook Choi, Daeki Hong, Cheolwoo You et al.
+  venue: IEEE ICICS07, Vol. x, Singapore, Dec. 2007, Session We4.6.4, P0291, pp. 1-4
+  year: 2007
+  month: 12
+- title: An Equalization Technique Based on QR Decomposition for DSTBC-OFDM Systems with Distributed Carrier Frequency Offsets
+  authors: Jaehwan Kim, Hyungjoon Song, Sungsoo Park, Cheolwoo You, YoungHoon Kwun, Daesik Hong
+  venue: IEEE PIMRC07, Vol. x, Athens, Greece, Sep. 2007, pp. 1-5
+  year: 2007
+  month: 9
+- title: Performance Analysis of Wireless Dual-Hop Systems With Multirelay and Multiuser
+  authors: Hyon-Seok Kim, Woohyon Seo, Hyungjong Kim, Seulki Bae, Cheolwoo You, Daesik Hong
+  venue: IEEE PIMRC07, Vol. x, Athens, Greece, Sep. 2007, pp.1-5
+  year: 2007
+  month: 9
+- title: Performance Improvement of the Combined AMC-MIMO Systems with MCS Level Selection Technique
+  authors: Sangjin Ryoo, Kwangwook Choi, Kyunghwan Lee, Insik Cho, Gilsang Yoon, Cheolwoo You et al.
+  venue: IEEE AusWireless 2007, Vol. x, Sydney, Australia, 27-30 Aug. 2007, pp. 3-3
+  year: 2007
+  month: 8
+- title: Antenna Selection Strategies for MIMO Systems
+  authors: Insoo Hwang, Cheolwoo You, Yungsoo Kim, Vahid Tarokh
+  venue: IEEE ICC07, Vol. x, Glasgow, Scotland, UK, 24-28 June 2007, pp. 4140-4143
+  year: 2007
+  month: 6
+- title: A New Practical Dirty-Paper Coding Strategy in MIMO System
+  authors: Insoo Hwang, Cheolwoo You, Dongho Kim, Yungsoo Kim, Vahid Tarokh
+  venue: CISS 2007, Vol. x, Baltimore, USA, 14-16 March 2007, pp. 125-129
+  year: 2007
+  month: 3
+- title: Application of Dirty Paper Coding for MIMO High-Rate Feedback Environment
+  authors: Insoo Hwang, Cheolwoo You, Yungsoo Kim
+  venue: WWRF 2006, Shanghai, China, April 2006, WG4 Session 1
+  year: 2006
+  month: 4
+- title: Equalization for OFDMA systems exploiting unused subchannels
+  authors: Jaekwon Kim, Yehoon Lee, Cheolwoo You, Dongho Kim
+  venue: IEEE PIMRC, Vol. 1, Berlin, Germany, Sep. 2005, pp. 372-376
+  year: 2005
+  month: 9
+- title: Serially concatenated space-time code using 2-D interleaver
+  authors: Youngsoo Yuk, Cheolwoo You, Daesik Hong, Changeon Kang
+  venue: IEEE GLOBECOM’01, Vol.1, San Antonio, Texas, USA, Nov. 2001, pp. 465-469
+  year: 2001
+  month: 11
+- title: Serially concatenated space-time code using 2D interleaver
+  authors: Youngsoo Yuk, Cheolwoo You, Daesik Hong, Changeon Kang
+  venue: VTC 2001 Fall, Atlantic City, USA, Oct. 2001, pp. 2506-2509
+  year: 2001
+  month: 10
+- title: Advanced iterative decoding of serially concatenated trellis coded modulation
+  authors: Cheolwoo You
+  venue: IEEE TENCON 2001, Vol. 2, SuperStar Virgo Cruise, August 2001, pp. 561 - 564
+  year: 2001
+  month: 8
+- title: Effect of carrier frequency offset on the performance of an MC-CDMA system and its countermeasure using pulse shaping
+  authors: Younsun Kim, Sooyong Choi, Cheolwoo You, Daesik Hong
+  venue: IEEE ICC '99, Vol. 1, Vancouver, Canada, June 1999, pp. 167 - 171
+  year: 1999
+  month: 6
+- title: BER computation of an MC-CDMA system with carrier frequency offset
+  authors: Younsun Kim, Sooyong Choi, Cheolwoo You, Daesik Hong
+  venue: ICASSP '99, Vol. V, Phoenix, Arizona, U.S.A. Mar. 1999, pp. 2555-2558
+  year: 1999
+  month: 3
+- title: Performance degradation of an MC-CDMA systems from carrier frequency offset
+  authors: Younsun Kim, Sooyong Choi, Cheolwoo You, Daesik Hong
+  venue: ICOIN-13, Vol. II, Cheju-Island, KOREA, Jan. 1999, pp. 8B1.1 - 8B1.6
+  year: 1999
+  month: 1
+- title: A quadratic sigmoid neural decision feedback equalizer for nonlinear digital magnetic storage channels
+  authors: Sooyong Choi, Sunghwan Ong, Cheolwoo You, Daesik Hong
+  venue: IEEE GLOBECOM, Sydney Australia, Nov. 1998, pp. 1735-1740
+  year: 1998
+  month: 11
+- title: Performance evaluation of neural equalizers for the DVD-ROM system
+  authors: Kyunggoo Lee, Cheolwoo You, Sooyong Choi, Sunghwan Ong, Daesik Hong
+  venue: IEEE IJCNN, Vol. 1, Anchorage Alaska, May 1998, pp. I-537-540
+  year: 1998
+  month: 5
+- title: A complex version of a decision feedback recurrent neural equalizer as an infinite impulse response filter
+  authors: Sunghwan Ong, Sooyong Choi, Cheolwoo You, Daesik Hong
+  venue: IEEE GLOBECOM, Vol. 1, Phoenix Arizona, Nov. 1997, pp. 57-61
+  year: 1997
+  month: 11
+- title: A decision feedback recurrent neural equalizer for digital communication
+  authors: Sunghwan Ong, Sooyong Choi, Cheolwoo You, Daesik Hong
+  venue: IEEE ICNN, Vol. 1, Houston Texas, June 1997, pp. 142-147
+  year: 1997
+  month: 6
+- title: An error-controlled detection method for PR-IV magnetic recording systems
+  authors: Younghwan Kim, Cheolwoo You, Sunghwan Ong, Daesik Hong
+  venue: IEEE INTERMAG, April 1997, pp. CR-11
+  year: 1997
+  month: 4
+- title: A clustered cyclic product code for burst error correction in DVCR systems
+  authors: Jaehee Cho, Cheolwoo You, Daesik Hong
+  venue: IEEE INTERMAG, April 1997, pp. BS-11
+  year: 1997
+  month: 4
+- title: Performance of neural equalizers on partial erasure model
+  authors: Sooyong Choi, Sunghwan Ong, Jaehee Cho, Cheolwoo You, Daesik Hong
+  venue: IEEE INTERMAG, April 1997, pp. CR-10
+  year: 1997
+  month: 4
+- title: A decision feedback recurrent neural equalizer for magnetic recording systems
+  authors: Sunghwan Ong, Sooyong Choi, Cheolwoo You, Daesik Hong
+  venue: IEEE INTERMAG, April 1997, pp. CR-2
+  year: 1997
+  month: 4
+- title: Stop-and-Go decision-directed blind adaptive equalization using the complex-valued multi-layer Perceptron
+  authors: Cheolwoo You, Daesik Hong
+  venue: IEEE ICASSP, Vol. 4, April 1997, pp. 3289-3292
+  year: 1997
+  month: 4
+- title: Blind equalization techniques using the complex multi-layer Perceptron
+  authors: Cheolwoo You, Daesik Hong
+  venue: IEEE GLOBECOM, Vol. 3, Nov. 1996, pp. 1340-1344
+  year: 1996
+  month: 11
+- title: The neural decision feedback equalizer for the nonlinear digital magnetic recording systems
+  authors: Jaehee Cho, Cheolwoo You, Daesik Hong
+  venue: IEEE ICC, June 1996, pp. 573-576
+  year: 1996
+  month: 6
+- title: Adaptive equalization using the complex back-propagation algorithm
+  authors: Cheolwoo You, Daesik Hong
+  venue: IEEE ICNN, Vol. 4, June 1996, pp. 2136-2142
+  year: 1996
+  month: 6
+- title: Neural convolutional decoders in the satellite channel
+  authors: Cheolwoo You, Daesik Hong
+  venue: IEEE ICNN, Vol. 4, Dec. 1995, pp. 443-448
+  year: 1995
+  month: 12
+- title: Neural convolutional decoders
+  authors: Cheolwoo You, Daesik Hong
+  venue: IEEE ICONIP'94, Oct. 1994, Vol. 2, pp. 987-992
+  year: 1994
+  month: 10

@@ -1,0 +1,505 @@
+# Domestic patents (국내 특허)
+# status: granted(등록) | filed(출원) | pct   /   date: YYYY.MM.DD
+- title: 연합학습 프레임워크에서 효율적 에너지 소비 및 정확도 향상을 위한 모델을 학습하기 위한 장치 및 이를 위한 방법
+  number: 10-2986185-0000
+  date: 2026.06.30
+  status: granted
+  inventors: 김형빈, 박현희, 유철우, 김용호
+- title: 무선 신호와 이미지를 이용하는 실내 측위 시스템 및 이를 수행하는 방법
+  number: 10-2981004-0000
+  date: 2026.06.18
+  status: granted
+  inventors: 김용호, 김지하, 박현희, 유철우
+- title: Q-러닝 기반의 슬롯 알로하를 이용한 데이터 패킷 전송의 우선순위 결정 방법
+  number: 10-2968012-0000
+  date: 2026.05.18
+  status: granted
+  inventors: 김지나, 박현희, 유철우, 김병찬
+- title: 로컬 모델 최적화 기반의 연합학습을 위한 시스템, 이를 위한 장치 및 이를 위한 방법
+  number: 10-2964363-0000
+  date: 2026.05.08
+  status: granted
+  inventors: 박현희, 김용호, 유철우, 김형빈
+- title: 존 기반 위성 시스템 및 이에 있어서 무선 접속 제어 방법
+  number: 10-2026-0016013
+  date: 2026.01.27
+  status: filed
+  inventors: 최민지, 박소민, 곽희주, 유철우
+- title: 연합 학습 시스템 및 이에 있어서 데이터 라벨링 방법
+  number: 10-2025-0212497
+  date: 2025.12.29
+  status: filed
+  inventors: 안진현, 마예은, 유철우
+- title: QoE 기반 대규모 미디어 전송을 위한 모드 전환을 통한 애플리케이션 인식 MCS 선택 시스템 및 방법
+  number: 10-2025-0144458
+  date: 2025.10.02
+  status: filed
+  inventors: 박소민, 최민지, 안진현, 유철우
+- title: 캐싱, 컴퓨팅 및 통신을 병렬적으로 수행하는 가상 현실 비디오 시스템 및 이의 동작 방법
+  number: 10-2025-0025131
+  date: 2025.02.26
+  status: filed
+  inventors: 안진현, 유철우, 김명준, 박서윤
+- title: 적응형 캐싱 알고리즘을 이용한 모바일 에지 컴퓨팅 시스템 및 방법
+  number: PCT/KR2025/002022
+  date: 2025.02.12
+  status: pct
+  inventors: 최민지, 박소민, 안진현, 유철우
+- title: 적응형 캐싱 알고리즘을 이용한 모바일 에지 컴퓨팅 시스템 및 방법
+  number: 10-2024-0161608
+  date: 2024.11.14
+  status: filed
+  inventors: 최민지, 박소민, 안진현, 유철우
+- title: 카운트-스케치 알고리즘을 사용하는 연합 학습 시스템 및 방법
+  number: 10-2024-0027055
+  date: 2024.02.26
+  status: filed
+  inventors: 안진현, 유철우
+- title: 고주파 대역용 광학빔 형성시스템
+  number: 10-1999589-0000
+  date: 2019.07.08
+  status: granted
+- title: 무선 네트워크를 이용한 Ethernet 기반의 차량용 네트워크의 이중화 시스템 및 방법
+  number: 10-1633063-0000
+  date: 2016.06.17
+  status: granted
+- title: 무선 통신 시스템의 잡음 측정 장치 및 방법
+  number: 10-1563284-0000
+  date: 2015.10.20
+  status: granted
+  title_en: APPARATUS AND METHOD FOR ESTIMATING NOISE IN WIRELESS COMMUNICATION
+- title: 다중 안테나 시스템에서 사용자 스케줄링 방법
+  number: 10-1430265-0000
+  date: 2014.08.07
+  status: granted
+  title_en: User scheduling method in multiple antenna system
+- title: CRAN에서 DU와 RU간 I/Q 데이터 압축 및 그 해제 방법
+  number: 10-1410249-0000
+  date: 2014.06.16
+  status: granted
+  title_en: Data compression and decompression method between digital unit and radio unit in cloud radio access network
+- title: 더티 페이퍼 코딩을 이용한 데이터 전송 방법 및 송신기
+  number: 10-1388326-0000
+  date: 2014.04.16
+  status: granted
+  title_en: Data transmission method using dirty paper coding and transmitter
+- title: 다중 안테나 시스템에서 더티 페이퍼 코딩을 이용하여 간섭을 제거하기 위한 장치 및 방법
+  number: 10-1375745-0000
+  date: 2014.03.12
+  status: granted
+  title_en: APPARATUS AND METHOD FOR REMOVING INTERFERENCE USING THE ORTHONOMAL TAPERING
+- title: 통신 시스템에서 피드백 정보 송수신 방법 및 장치
+  number: 10-1338975-0000
+  date: 2013.12.03
+  status: granted
+  title_en: APPARATUS AND METHOD FOR TRANSMITTING AND RECEIVING FEEDBACK INFORMATION IN A COMMUNICATION SYSTEM
+- title: 다중 입력 다중 출력 시스템에서 피드백 정보 전송 방법 및 장치
+  number: 10-1322385-0000
+  date: 2013.10.21
+  status: granted
+  title_en: METHOD AND APPARATUS FOR FEEDBACK INFORMATION IN MULTIPLE INPUT MULTIPLE OUTPUT SYSTEM
+- title: 광대역 무선통신 시스템에서 피드백 채널의 신뢰성에 따라 자원을 할당하기 위한 장치 및 방법
+  number: 10-1308681-0000
+  date: 2013.09.09
+  status: granted
+  title_en: APPARATUS AND METHOD FOR ALLOCATING RESOURCE BASED ON RELIABLITY OF FEEDBACK CHANNEL IN BROADBAND WIRELESS COMMUNICATION SYSTEM
+- title: 광대역 복합 무선 접속망에서 핸드오버를 수행하기 위한 장치 및 방법
+  number: 10-1302113-0000
+  date: 2013.08.26
+  status: granted
+  title_en: APPARATUS AND METHOD FOR EXECUTING OF HANDOVER IN BROADBAND COMPLEX RADIO ACCESS NETWORK
+- title: 무선 통신 시스템에서 자원 정보 디코딩 방법
+  number: 10-1296056-0000
+  date: 2013.08.06
+  status: granted
+  title_en: METHOD FOR DECODING RESOURCE INFORMATION IN WIRELESS COMMUNICATION SYSTEM
+- title: 그룹 부호화를 이용한 직교 주파수 분할 다중 접속 방법 및 그 장치
+  number: 10-1292888-0000
+  date: 2013.07.29
+  status: granted
+  title_en: METHOD AND APPARATUS OF ORTHOGONAL FREQUENCY DIVISION MULTIPLE ACCESS USING GROUP CODING
+- title: 저밀도 패리티 검사 부호를 사용하는 통신 시스템에서 신호 송수신 장치 및 방법
+  number: 10-1279711-0000
+  date: 2013.06.21
+  status: granted
+  title_en: APPARATUS AND METHOD FOR TRANSMITTING/RECEIVING SIGNAL IN A COMMUNICATION SYSTEM USING A LOW DENSITY PARITY CHECK CODE
+- title: 블록 부호를 사용하는 통신 시스템에서 신호 송수신 장치 및 방법
+  number: 10-1279283-0000
+  date: 2013.06.20
+  status: granted
+  title_en: APPARATUS AND METHOD FOR TRANSMITTING/RECEIVING SIGNAL IN A COMMUNICATION SYSTEM USING A BLOCK CODE
+- title: 통신 시스템에서 데이터 송신 장치 및 방법
+  number: 10-1267160-0000
+  date: 2013.05.16
+  status: granted
+  title_en: APPARATUS AND METHOD FOR TRANSMITTING DATA IN A COMMUNICATION SYSTEM
+- title: 다중 안테나 시스템에서 송신 장치 및 방법
+  number: 10-1256186-0000
+  date: 2013.04.12
+  status: granted
+  title_en: APPARATUS AND METHOD FOR TRANSMISSION IN MIMO SYSTEM
+- title: 통신 시스템에서 데이터 수신 방법 및 장치
+  number: 10-1255364-0000
+  date: 2013.04.10
+  status: granted
+  title_en: METHOD AND APPARATUS FOR RECEIVING DATA IN A COMMUNICATION SYSTEM
+- title: 통신 시스템에서 데이터 송수신 방법 및 시스템
+  number: 10-1252859-0000
+  date: 2013.04.03
+  status: granted
+  title_en: METHOD AND SYSTEM FOR TRANSMITTING/RECEIVING DATA IN A COMMUNICATION SYSTEM
+- title: 다중 안테나 시스템에서 수신장치 및 방법
+  number: 10-1244303-0000
+  date: 2013.03.11
+  status: granted
+  title_en: APPARATUS AND METHOD FOR RECEVING TRANSMITTED SIGNAL IN MULTIPLE ANTENNA SYSTEM
+- title: 다중 안테나 통신시스템의 채널추정 장치 및 방법
+  number: 10-1225649-0000
+  date: 2013.01.17
+  status: granted
+  title_en: APPARATUS AND METHOD FOR CHANNEL ESTIMATION IN MULTIPLE ANTENNA COMMUNICATION SYSTEM
+- title: 다중 기지국 환경에서 카작 코드를 이용한 기지국 간 파일럿 간섭 제거 장치 및 방법
+  number: 10-1180453-0000
+  date: 2012.08.31
+  status: granted
+  title_en: APPARATUS AND METHOD FOR PILOT INTERFERENCE CANCELLATION USING CAZAC CODE IN MULTI-CELL ENVIRONMENT
+- title: 통신 시스템에서 기지국 동기화 시스템 및 방법
+  number: 10-1057019-0000
+  date: 2011.08.09
+  status: granted
+  title_en: SYSTEM AND METHOD FOR SYNCHRONIZING BASE STATIONS IN A COMMUNICATION SYSTEM
+- title: 통신 시스템에서 데이터 레이트 제어 방법 및 시스템
+  number: 10-1050597-0000
+  date: 2011.07.13
+  status: granted
+  title_en: METHOD AND SYSTEM FOR DATA RATE IN A COMMUNICATION SYSTEM
+- title: 초광대역 통신 시스템의 주파수 효율 향상 방법 및 이를 이용한 초광대역 통신 장치
+  number: 10-1019334-0000
+  date: 2011.02.24
+  status: granted
+  title_en: ULTRA WIDEBAND COMMUNICATION SYSTEM AND FREQUENCY EFFICIENCY IMPROVING METHOD FOR THE SAME
+- title: 다중 안테나 시스템의 송신단에서 간섭을 제거하기 위한 장치 및 방법
+  number: 10-0992418-0000
+  date: 2010.11.01
+  status: granted
+  title_en: APPARATUS AND METHOD FOR REMOVING OF INTERFERENCE IN MULTI ANTENNA SYSTEM TRANSMITTER
+- title: 역방향 링크 데이터 전송 레이트를 제어하는 방법
+  number: 10-0991774-0000
+  date: 2010.10.28
+  status: granted
+  title_en: Method of adjusting data transmission rate for a reverse link
+- title: 에러 검출 코드 생성 방법 및 이를 위한 장치 및 이 에러검출 코드에 따른 신호의 수신 방법
+  number: 10-0983261-0000
+  date: 2010.09.14
+  status: granted
+  title_en: Method for generating a cyclic redundancy check code and an apparatus for the same, and receiving a signal thereof
+- title: 저밀도 패러티 검사 부호 기반의 하이브리드 재전송 방법
+  number: 10-0981500-0000
+  date: 2010.09.03
+  status: granted
+  title_en: LOW DENSITY PARITY CHECK CODE-BASED HYBRID AUTOMATIC REPEAT REQUEST METHOD
+- title: 통신 시스템에서 자원 할당 정보 전송 방법 및 시스템
+  number: 10-0975732-0000
+  date: 2010.08.06
+  status: granted
+  title_en: METHOD AND SYSTEM TRANSMITTING RESOURCE ALLOCATION INFORMATION IN A COMMUNICATION SYSTEM
+- title: 다중 입력 다중 출력 방식을 사용하는 통신 시스템에서 신호 검파 장치 및 방법
+  number: 10-0975731-0000
+  date: 2010.08.06
+  status: granted
+  title_en: APPARATUS AND METHOD FOR DETECTING A SIGNAL IN A COMMUNICATION SYSTEM USING MULTIPLE INPUT MULTIPLE OUTPUT SCHEME
+- title: 통신시스템에서 서비스 제공 방법 및 장치
+  number: 10-0969751-0000
+  date: 2010.07.05
+  status: granted
+  title_en: An Method and apparatus for providing service
+- title: 중계국을 포함하는 통신 시스템에서 레인징 방법 및 장치 그리고 그 시스템
+  number: 10-0965688-0000
+  date: 2010.06.15
+  status: granted
+  title_en: APPARATUS AND METHOD FOR RANGING IN COMMUNICATION SYSTEM INCLUDING RELAY STATION AND SYSTEM THEREOF
+- title: 다중반송파 방식을 사용하는 셀룰러 기반의 무선통신시스템에서의 자원할당 방법 및 할당된 자원을 수신하는 방법
+  number: 10-0965677-0000
+  date: 2010.06.15
+  status: granted
+  title_en: Method for allocating resource in a wireless communication systems based on cellular using multicarrier schemes and method for receiving the allocated resource
+- title: 이동통신 시스템에서 데이터 송신 방법
+  number: 10-0965673-0000
+  date: 2010.06.15
+  status: granted
+  title_en: A METHOD FOR TRANSMITTING AND RECEIVING IN A COMMUNICATION SYSTEM
+- title: 데이터 전송 포맷을 할당하는 방법 및 이 할당에 따른 데이터를 전송하는 방법
+  number: 10-0964665-0000
+  date: 2010.06.10
+  status: granted
+  title_en: Method of allocating a transmission format of data and transmitting data thereof
+- title: 무선통신 시스템에서 채널 상태 정보 채널 할당을 위한 장치 및 방법
+  number: 10-0959334-0000
+  date: 2010.05.14
+  status: granted
+  title_en: APPARATUS AND METHOD FOR ALLOCATING CHANNEL QUALITY INFORMATION CHANNEL IN WIRELESS COMMUNICATION SYSTEM
+- title: 광대역 무선통신시스템에서 간섭 제거 장치 및 방법
+  number: 10-0959332-0000
+  date: 2010.05.14
+  status: granted
+  title_en: APPARATUS AND METHOD FOR INTERFERENCE CANCELLATION IN BROADBAND WIRELESS COMMUNICATION SYSTEM
+- title: 통신 시스템에서 중계국 선택 방법 및 시스템
+  number: 10-0957429-0000
+  date: 2010.05.03
+  status: granted
+  title_en: METHOD AND SYSTEM FOR SELECTING RELAY STATION IN A COMMUNICATION SYSTEM
+- title: 물리 채널의 전송 전력 제어 방법
+  number: 10-0953632-0000
+  date: 2010.04.12
+  status: granted
+  title_en: Method for controlling transmission power of physical channel
+- title: 전송 데이터율 전달용 물리 채널의 운용 방법
+  number: 10-0953630-0000
+  date: 2010.04.12
+  status: granted
+  title_en: Method for operating a physical channel for data rate
+- title: 다중 안테나 시스템에서 시공간 부호화 장치 및 방법
+  number: 10-0951383-0000
+  date: 2010.03.30
+  status: granted
+  title_en: APPARATUS AND METHOD FOR SPACE-TIME CODED MULTIPLE ANTENNA SYSTEM
+- title: 통신 시스템에서 릴레이 시스템 및 방법
+  number: 10-0950659-0000
+  date: 2010.03.24
+  status: granted
+  title_en: SYSTEM AND METHOD TO RELAY IN A COMMUNICATION SYSTEM
+- title: 통신 시스템에서 집중 타입 자원 할당 정보 송수신 장치 및 방법
+  number: 10-0950651-0000
+  date: 2010.03.24
+  status: granted
+  title_en: APPARATUS AND METHOD FOR TRANSMITTING/RECEIVING INFORMATION OF LOCALIZED TYPE RESOURCE ASSIGNMENT IN A COMMUNICATION SYSTEM
+- title: 물리전송채널 체인
+  number: 10-0943895-0000
+  date: 2010.02.17
+  status: granted
+  title_en: Physical transmission channel chain
+- title: 다중 입출력 무선통신 시스템에서 안테나 개수에 적응적인 시공간 부호화를 위한 장치 및 방법
+  number: 10-0935098-0000
+  date: 2009.12.24
+  status: granted
+  title_en: APPARATUS AND METHOD FOR SPACE-TIME CODING ADAPTIVE TO THE NUMBER OF ANTENNA IN MULTIPLE INPUT MULTIPLE OUTPUT WIRELESS COMMUNICATION SYSTEM
+- title: 셀 또는 섹터 스위칭을 위한 프레임 전송 방법
+  number: 10-0932482-0000
+  date: 2009.12.09
+  status: granted
+  title_en: Method of transmitting a frame for cell or sector switching
+- title: 다중 안테나 시스템에서 송신 스트림 수 및 사용자 선택 장치 및 방법
+  number: 10-0929853-0000
+  date: 2009.11.26
+  status: granted
+  title_en: APPARATUS AND METHOD FOR ADAPTIVE RANK AND USER SELECTION IN MIMO SYSTEM
+- title: 다중 입력 다중 출력 시스템에서 다중 사용자 및 단독 사용자를 스케줄링하기 위한 장치 및 방법
+  number: 10-0925125-0000
+  date: 2009.10.29
+  status: granted
+  title_en: APPARATUS AND METHOD FOR SCHEDULING OF MULTIUSER/SINGLE USER IN A MULTIPLE INPUT MULTIPLE OUTPUT SYSTEM
+- title: 광대역 무선통신시스템에서 통신 장치 및 방법
+  number: 10-0924684-0000
+  date: 2009.10.27
+  status: granted
+  title_en: APPARATUS AND METHOD FOR COMMUNICATION IN BROADBAND WIRELESS COMMUNICATION SYSTEM
+- title: 다중입출력 통신시스템의 신호검출 장치 및 방법
+  number: 10-0922957-0000
+  date: 2009.10.14
+  status: granted
+  title_en: APPARATUS AND METHOD FOR DETECTION SIGNAL OF MIMO COMMUNICATION SYSTEM
+- title: 통신 시스템에서 데이터 송수신 방법 및 시스템
+  number: 10-0922936-0000
+  date: 2009.10.14
+  status: granted
+  title_en: METHOD AND SYSTEM FOR TRANSMITTING/RECEIVING DATA IN A COMMUNICATION SYSTEM
+- title: 직교 주파수 분할 다중 접속 방식을 사용하는 이동 통신시스템에서 상향링크 신호 송신 장치 및 방법
+  number: 10-0918747-0000
+  date: 2009.09.16
+  status: granted
+  title_en: APPARATUS AND METHOD FOR TRANSMITTING UPLINK SIGNAL IN MOBILE COMMUNICATION SYSTEM USING AN ORTHOGONAL FREQUENCY DIVISION MULTIPLE ACCESS SCHEME
+- title: 광대역 무선접속 시스템에서 멀티캐스트 데이터의 자원 할당 장치 및 방법
+  number: 10-0911123-0000
+  date: 2009.07.31
+  status: granted
+  title_en: APPARATUS AND METHOD FOR RESOURCE ALLOCATION FOR MULTICAST DATA IN BROADBAND WIRELESS ACCESS SYSTEM
+- title: 다중 안테나 시스템에서 공간 멀티플랙싱 방식의 검출 장치 및 방법
+  number: 10-0891448-0000
+  date: 2009.03.26
+  status: granted
+  title_en: APPARATUS AND METHOD FOR DETECTING SPATIAL MULTIPLEXING IN MIMO SYSTEM
+- title: 전력 제어 레이트 결정 방법
+  number: 10-0878808-0000
+  date: 2009.01.08
+  status: granted
+  title_en: Method for decision power control rate
+- title: 부패킷 전송 변수 결정 방법
+  number: 10-0878805-0000
+  date: 2009.01.08
+  status: granted
+  title_en: Subpacket transmission parameters decision method
+- title: 물리채널 전송 포맷 스크램블링 방법
+  number: 10-0878801-0000
+  date: 2009.01.08
+  status: granted
+  title_en: Method for scrambling physical channel transmitting format
+- title: 통신 시스템에서 패킷 데이터 전송 방법
+  number: 10-0878800-0000
+  date: 2009.01.08
+  status: granted
+  title_en: Method for transmitting a packet data in Communication System
+- title: 다중 안테나를 사용하는 통신 시스템에서 송수신 안테나 결정 장치 및 방법
+  number: 10-0849328-0000
+  date: 2008.07.23
+  status: granted
+  title_en: APPARATUS AND METHOD FOR DETERMINING TRANSMIT/RECEIVE ANTENNA IN A COMMUNICATION SYSTEM USING MULTI ANTENNA
+- title: 저밀도 패리티 검사 부호의 패리티 검사 행렬 설계 방법
+  number: 10-0842597-0000
+  date: 2008.06.24
+  status: granted
+  title_en: METHOD FOR CONSTRUCTING PARITY CHECK MATRIX OF LOW DENSITY PARITY CHECK CODE
+- title: CDM/TDM에서의 에러 검출 코드 생성 방법 및 에러검출 코드 생성기
+  number: 10-0833847-0000
+  date: 2008.05.26
+  status: granted
+  title_en: Method for generation cyclic redundancy check code and Apparatus for the same
+- title: 물리채널 전송 포맷 스크램블링 방법 및 물리채널 전송포맷 정보 전송 장치
+  number: 10-0830456-0000
+  date: 2008.05.13
+  status: granted
+  title_en: Method for scrambling physical channel transmitting format and device for transmitting physical channel transmitting format information
+- title: 통신 시스템에서 패킷 데이터 제어 정보의 전송 방법과 전송 체인
+  number: 10-0830448-0000
+  date: 2008.05.13
+  status: granted
+  title_en: Method for transmitting control information of a packet data and transmitting chain in communication system
+- title: 통신 시스템에서 패킷 데이터 송수신 방법
+  number: 10-0830445-0000
+  date: 2008.05.13
+  status: granted
+  title_en: Method for transmitting/receiving a packet data in Communication System
+- title: 통신 시스템에서 왈쉬 코드 자원의 할당 방법
+  number: 10-0820798-0000
+  date: 2008.04.02
+  status: granted
+  title_en: Method for allocating walsh code resource
+- title: 직교 주파수 분할 다중 접속 통신 시스템에서 프레임 생성방법
+  number: 10-0810361-0000
+  date: 2008.02.27
+  status: granted
+  title_en: Method for generating a frame in an orthogonal frequency division multiple access communication system
+- title: 통신 시스템에서 패킷 데이터 전송 방법
+  number: 10-0797462-0000
+  date: 2008.01.17
+  status: granted
+  title_en: Method for transmitting a packet data in Communication System
+- title: 통신 시스템에서 패킷 데이터 전송 방법
+  number: 10-0797461-0000
+  date: 2008.01.17
+  status: granted
+  title_en: Method for transmitting a packet data communication system
+- title: 통신 시스템에서 패킷 데이터 전송 방법
+  number: 10-0786067-0000
+  date: 2007.12.10
+  status: granted
+  title_en: Method for transmitting a packet data in Communication System
+- title: 다수의 안테나를 이용한 신호 송수신 방법 및 이를 위한 시스템
+  number: 10-0763378-0000
+  date: 2007.09.27
+  status: granted
+  title_en: Method for transmitting/receiving using plurality of antennas, system for the same
+- title: 통신 시스템에서 패킷 데이터의 전송 방법
+  number: 10-0747525-0000
+  date: 2007.08.02
+  status: granted
+  title_en: Method for transmitting a packet data communication system
+- title: 물리전송채널 구조 및 그 물리전송채널의 운용 방법
+  number: 10-0499503-0000
+  date: 2005.06.27
+  status: granted
+  title_en: Structure of physical transmission channel, and method for operating physical transmission channel
+- title: 순방향 링크 전력 제어 방법
+  number: 10-0469245-0000
+  date: 2005.01.21
+  status: granted
+  title_en: Method for controlling power in forward link
+- title: 블록 인터리버를 이용한 비균일 길이를 갖는 데이터 블록 생성 방법
+  number: 10-0364536-0000
+  date: 2002.11.29
+  status: granted
+  title_en: METHOD FOR GENERATING DATA BLOCK HAVING NONUNIFORM LENGTH BY USING THE BLOCK INTERLEAVER
+- title: 통신 시스템의 핸드오프 처리 장치 및 이동체 수신기
+  number: 10-0360251-0000
+  date: 2002.10.25
+  status: granted
+  title_en: HAND-OFF PROCESSING APPARATUS AND MOBILE RECEIVER FOR TELECOMMUNICATION SYSTEM
+- title: 이동통신 시스템의 물리적 채널 할당 방법
+  number: 10-0360250-0000
+  date: 2002.10.25
+  status: granted
+  title_en: PHYSICAL CHANNEL ALLOCATION MEHTOD FOR MOBILE TELECOMMUNICATION SYSTEM
+- title: 차세대 이동 통신 시스템의 연접 컨벌루션 부호기 및 복호기
+  number: 10-0351146-0000
+  date: 2002.08.20
+  status: granted
+  title_en: CONCATENATED CONVOLUTIONAL CODER AND DECODER FOR INTERNATIONAL MOBILE TELECOMMUNICATION SYSTEM
+- title: 이동통신 시스템의 채널 할당 방법
+  number: 10-0332803-0000
+  date: 2002.04.03
+  status: granted
+  title_en: CHANNEL ALLOCATION METHOD FOR MOBILE TELECOMMUNICATION SYSTEM
+- title: 이동통신 시스템의 물리적 채널 할당 방법
+  number: 10-0332808-0000
+  date: 2002.04.03
+  status: granted
+  title_en: PHYSICAL CHANNEL ALLOCATION MEHTOD FOR MOBILE TELECOMMUNICATION SYSTEM
+- title: 이동통신 시스템의 물리적 채널 할당 방법
+  number: 10-0332809-0000
+  date: 2002.04.03
+  status: granted
+  title_en: PHYSICAL CHANNEL ALLOCATION MEHTOD FOR MOBILE TELECOMMUNICATION SYSTEM
+- title: 이동통신 시스템의 물리적 채널 할당 방법
+  number: 10-0332810-0000
+  date: 2002.04.03
+  status: granted
+  title_en: PHYSICAL CHANNEL ALLOCATION MEHTOD FOR MOBILE TELECOMMUNICATION SYSTEM
+- title: 이동통신 시스템의 물리적 채널 할당 방법
+  number: 10-0332811-0000
+  date: 2002.04.03
+  status: granted
+  title_en: PHYSICAL CHANNEL ALLOCATION MEHTOD FOR MOBILE TELECOMMUNICATION SYSTEM
+- title: 이동 통신 시스템의 데이터 전송 방법
+  number: 10-0332812-0000
+  date: 2002.04.03
+  status: granted
+  title_en: DATA TRANSMISSION METHOD FOR MOBILE TELECOMMUNICATION SYSTEM
+- title: 직렬 연쇄 컨벌루션 부호화 장치 및 부호화/복호화 방법
+  number: 10-0332805-0000
+  date: 2002.04.03
+  status: granted
+  title_en: SERIALLY CONCATENATED CONVOLUTIONAL ENCODING APPARATUS AND ENCODING/DECODING METHOD
+- title: 차세대 이동 통신 시스템의 전송율 매칭 장치 및 방법
+  number: 10-0324768-0000
+  date: 2002.02.04
+  status: granted
+  title_en: TRANSMISSION RATE MATCHING APPARATUS AND METHOD FOR INTERNATIONAL MOBILE TELECOMMUNICATION SYSTEM
+- title: 직렬 연쇄 컨벌루션 부호화 방법
+  number: 10-0320220-0000
+  date: 2001.12.26
+  status: granted
+  title_en: SERIALLY CONCATENATED CONVOLUTIONAL ENCODING METHOD
+- title: 직렬 연쇄 컨벌루션 부호화 장치 및 방법
+  number: 10-0320221-0000
+  date: 2001.12.26
+  status: granted
+  title_en: SERIALLY CONCATENATED CONVOLUTION ENCODING APPARATUS AND METHOD
+- title: 변복조 시스템의 부호화 및 복호화 장치
+  number: 10-0317377-0000
+  date: 2001.11.29
+  status: granted
+  title_en: ENCODING AND DECODING APPARATUS FOR MODULATION AND DEMODULATION SYSTEM
+- title: 통신 시스템의 직렬 연쇄 컨벌루션 부호화 방법 및 장치
+  number: 10-0311413-0000
+  date: 2001.09.25
+  status: granted
+  title_en: SERIALLY CONCATENATED CONVOLUTIONAL ENCODING METHOD AND APPARATUS FOR COMMUNICATION SYSTEM

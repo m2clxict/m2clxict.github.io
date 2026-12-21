@@ -1,0 +1,214 @@
+# 연구 과제 — 새 과제는 맨 위에 추가하세요. 진행/종료는 end 날짜로 자동 판단합니다.
+# 필수: title, start(YYYY.MM.DD), end, funder  /  선택: program, role, number, parent
+- title: Cell-Free Massive MIMO 시스템에서 Zero-Interference 달성을 위한 AI 기반 빔 포커싱 제어 기술 개발
+  start: 2026.03.01
+  end: 2030.02.28
+  funder: 과학기술정보통신부
+  role: 공동연구
+  number: RS-2026-25483172
+- title: 기지국 관점의 에너지 초절감과 6G KPIs의 동시 달성을 위한 새로운 구조의 Air Interface 설계 및 최적 운용 핵심 기술 연구
+  start: 2024.05.01
+  end: 2027.04.30
+  funder: 과학기술정보통신부 (한국연구재단)
+  program: 개인기초연구사업 - 우수연구 - 중견연구
+  role: 연구책임
+  number: RS-2024-00335012
+- title: 효율적인 저궤도 위성 네트워크 운용을 위한 차세대 네트워크 슬라이스 개발
+  start: 2025.01.01
+  end: 2026.12.31
+  funder: ETRI
+  role: 공동연구
+  number: RS-2024-00359235
+  parent: 3GPP 표준기반 저궤도 군집 위성통신 지상국 핵심기술 개발
+- title: 스트리밍 3차원 디지털미디어 서비스 기술
+  start: 2023.04.01
+  end: 2025.12.31
+  funder: 과학기술정보통신부(IITP)
+  program: 실감콘텐츠핵심기술개발사업 (메타버스미디어 핵심기술개발)
+  role: 참여기관 연구책임
+  number: RS-2023-00229330
+- title: 6G 서비스를 위한 인공지능/머신러닝 기반 자율형 MAC 개발
+  start: 2021.04.01
+  end: 2025.12.31
+  funder: 과학기술정보통신부(IITP)
+  program: 방송통신산업기술개발사업
+  role: 공동연구
+  number: 2021-0-00368
+- title: 단일화된 분산형 하이브리드 대규모 다중 안테나 시스템 및 관련 최적 운용 기술 개발
+  start: 2021.03.01
+  end: 2024.02.29
+  funder: 한국연구재단 (이공분야기초연구사업)
+  program: 중견연구자지원사업
+  role: 연구책임
+  number: 2021R1A2C1005877
+- title: 이용 환경을 반영하는 자율적 VR·AR 콘텐츠 생성 기술개발
+  start: 2021.01.01
+  end: 2022.12.31
+  funder: 과학기술정보통신부(IITP)
+  program: 방송통신산업기술개발사업
+  role: 공동연구
+  number: 2020-0-00994
+- title: B5G 이동 통신을 위한 개방형 구조를 가진 다중 무선 전파 환경 적응형 하이브리드 다중 안테나 통합 시스템 연구
+  start: 2019.06.01
+  end: 2020.05.31
+  funder: 한국연구재단 (이공분야기초연구사업)
+  program: 재도약연구
+  role: 연구책임
+- title: 이동하는 소형셀의 효율적 구현 및 동작을 위한 기술 연구
+  start: 2016.06.01
+  end: 2019.05.31
+  funder: 한국연구재단 (이공분야기초연구사업)
+  program: 중견연구자지원사업
+  role: 연구책임
+- title: 통신 트래픽 성능을 획기적으로 개선한 스마트그리드용 HRS 스위치
+  start: 2016.10.11
+  end: 2018.10.10
+  funder: 연구개발특구진흥재단
+  program: 기술이전사업화사업
+  role: 공동연구
+- title: 16x1 Optical Beamforming network 제작
+  start: 2016.02.16
+  end: 2018.04.30
+  funder: MTG
+  role: 공동연구
+- title: 바이오용 첨단센서를 위한 광전자 임베디드 소자 및 센서 선도연구단
+  start: 2015.03.01
+  end: 2018.02.28
+  funder: 명지대
+  role: 단장
+- title: 높은 가용성을 갖는 HSR 프로토콜의 과도한 통신 트래픽의 획기적 억제 기술 및 seamless 이더넷 기술의 국제 표준화
+  start: 2015.10.01
+  end: 2016.04.30
+  funder: 산업통상자원부
+  program: 국가표준기술력향상사업
+  role: 공동연구
+- title: 이동형 개인셀 Advanced Receiver 기술 연구
+  start: 2014.07.01
+  end: 2015.01.31
+  funder: ETRI
+  role: 공동연구
+- title: "미래지상체계분석 특화연구실 (제 1과제: 미래지상체계 전투효과 분석기술연구)"
+  start: 2013.10.01
+  end: 2018.12.15
+  funder: ADD
+  role: 공동연구
+- title: 차량용 Ethernet 이중화 관련 핵심기술 연구
+  start: 2013.06.01
+  end: 2015.06.25
+  funder: (주)와이즈오토모티브(ADD 위탁)
+  role: 공동연구
+- title: Digital IQ data compression/decompression algorithm 개발
+  start: 2012.09.20
+  end: 2013.03.19
+  funder: 이노와이어리스
+  role: 연구책임
+- title: mmWave 무선 인터페이스 시험규격 분석 및 성능 분석용 시뮬레이터 제작
+  start: 2010.12.14
+  end: 2011.01.31
+  funder: ETRI
+  role: 연구책임
+- title: 차세대 모바일방송 전송기술 통합 시뮬레이터 구현
+  start: 2010.05.25
+  end: 2010.12.24
+  funder: ETRI
+  role: 공동연구
+- title: 차세대 융합 신기술 연구소 - 사물간 지능 통신(M2M)의 실질적 구현을 위한 관련 기술 연구
+  start: 2010.05.01
+  end: 2013.02.28
+  funder: 명지대 교책중점연구소
+  role: 소장
+- title: 다양한 이종 통신망들의 효율적 융합 및 활용을 위한 T2T 직접 통신 기술에 관한 연구
+  start: 2010.05.01
+  end: 2013.04.30
+  funder: 한국연구재단 (이공분야기초연구사업)
+  program: 기본연구
+  role: 연구책임
+- title: 2010년 예비기술창업자 육성사업
+  start: 2010.04.27
+  end: 2011.02.28
+  funder: 중소기업청 및 창업진흥원
+  role: 책임
+- title: 2010년도 대학IT전공역량강화(NEXT) 사업 - 통신시스템
+  start: 2010.01.01
+  end: 2011.12.31
+  funder: 정보통신산업진흥원
+  program: IT인력양성사업
+  role: 연구책임
+- title: 계층적 셀 구조를 가지는 차세대 통신 시스템을 위한 통합적으로 조화된 다중지점 전송에 기반을 둔 향상된 데이터 전송 및 셀간 간섭 관리 기법
+  start: 2009.05.01
+  end: 2011.04.30
+  funder: 교육과학기술부- 기초연구사업 (지역대학우수과학자)
+  role: 연구책임
+- title: 모바일 방송 단말용 편파 기반 공간신호처리 기술연구
+  start: 2009.05.01
+  end: 2010.01.30
+  funder: ETRI
+  role: 연구책임
+- title: 비/저활용 대역 협력기반 레인징 및 데이터 통신 기술 성능 분석용 시뮬레이터 제작
+  start: 2009.03.13
+  end: 2009.11.30
+  funder: ETRI
+  role: 연구책임
+- title: Interference management strategies based on PHY resource allocation in Hierarchical Cell Structure - Common Channel Beamforming Strategy for Interference Mitigation
+  start: 2008.08.01
+  end: 2009.07.31
+  funder: 삼성전자
+  role: 연구책임
+- title: 비/저활용 대역 위치인식 기술 성능 분석 및 검증용 시뮬레이터 제작
+  start: 2008.07.10
+  end: 2008.11.30
+  funder: ETRI
+  role: 연구책임
+- title: IMT-Advanced 시스템에서 ICIC (Inter-cell Interference Coordination) 알고리즘 설계 및 성능분석
+  start: 2008.06.05
+  end: 2008.12.05
+  funder: ETRI
+  role: 연구책임
+- title: 원격 제어형 배선용/누전 차단기
+  start: 2007.10.01
+  end: 2008.09.30
+  funder: 용인시
+  role: 연구책임
+- title: 차세대 무선통신을 위한 지능형 인식 통신 방식의 개발
+  start: 2007.08.01
+  end: 2008.07.31
+  funder: 한국학술진흥재단
+  role: 공동연구
+- title: 방송 채널 및 다중 사용자 용 다중안테나 시스템의 이론적 최적 성능 달성을 위한 오염-종이 코딩 기술의 실제로 동작 가능한 구조 개발
+  start: 2007.08.01
+  end: 2009.07.31
+  funder: 한국학술진흥재단
+  program: 신진교수연구지원사업
+  role: 연구책임
+- title: 4 세대 이동 통신 시스템을 위한 핵심 기술 연구
+  start: 2007.07.01
+  end: 2008.06.30
+  funder: 명지대학교
+  role: 연구책임
+- title: CQI를 이용한 HSDPA Downlink Cell Capacity 분석
+  start: 2007.06.23
+  end: 2007.12.22
+  funder: SKT
+  role: 공동연구
+- title: 비/저활용 대역 채널환경 에뮬레이터 제작
+  start: 2007.07.11
+  end: 2007.11.30
+  funder: ETRI
+  role: 연구책임
+- title: IPTV QoS 및 채널재핑 타임 단축 방안 연구
+  start: 2007.05.01
+  end: 2007.11.30
+  funder: 하나로텔레콤
+  program: IITA
+  role: 공동연구
+- title: 4세대 이동 통신 이후의 모습 예측을 통한 차세대 통신 핵심 후보 기술 발굴
+  start: 2007.02.21
+  end: 2008.01.07
+  funder: 삼성전자
+  role: 자문교수
+- title: A Study on Practicable MIMO Schemes to Approach Sub-Optimal Channel Capacity
+  start: 2007.01.01
+  end: 2007.12.31
+  funder: LG전자
+  program: 이동통신기술연구소
+  role: 연구책임

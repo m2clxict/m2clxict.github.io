@@ -1,0 +1,134 @@
+# xICT Lab 홈페이지
+
+명지대학교 이동통신 및 확장지능 초연결 연구실(xICT Lab, formerly M²CL) 홈페이지 소스입니다.
+
+- 주소: https://m2clxict.github.io
+- 만든 도구: [Astro](https://astro.build) 정적 사이트 + GitHub Pages 자동 배포
+- 내용은 전부 `src/data/` 의 **YAML 파일**에 있습니다. 코드를 몰라도 이 파일만 고치면 사이트가 바뀝니다.
+
+---
+
+## 1. 내용 수정하는 법 (GitHub 웹에서, 설치 불필요)
+
+1. GitHub 에서 고칠 파일을 엽니다. 예: `src/data/news.yaml`
+2. 오른쪽 위 연필 아이콘(✏️ Edit)을 누릅니다.
+3. 아래 예시 형식대로 고칩니다. **들여쓰기(공백 2칸)와 `-` 기호를 지켜 주세요.**
+4. **Commit changes…** → *Create a new branch and start a pull request* 를 고르고 PR 을 만듭니다.
+5. PR 화면에서 자동 검사(✅/❌)가 끝날 때까지 기다립니다.
+   - ✅ 이면 담당자가 **Merge** → 2~3분 뒤 사이트에 반영됩니다.
+   - ❌ 이면 *Details* 를 눌러 로그에서 `[데이터 오류]` 줄을 찾으세요. 어느 파일의 몇 번째 항목이 틀렸는지 적혀 있습니다.
+
+> 형식이 틀린 내용은 사이트에 절대 반영되지 않습니다. 겁내지 말고 고쳐 보세요.
+
+### 어떤 파일을 고치나요?
+
+| 바꾸고 싶은 것 | 파일 |
+|---|---|
+| 뉴스(수상·선정·학회) | `src/data/news.yaml` |
+| 논문 | `src/data/publications/international-journals.yaml` 등 4개 |
+| 특허 | `src/data/publications/international-patents.yaml`, `domestic-patents.yaml` |
+| 연구 과제 목록 | `src/data/projects.yaml` |
+| 연구 분야 / 과제 상세 설명 | `src/data/research.yaml` |
+| 재학생 | `src/data/people/members.yaml` |
+| 졸업생 | `src/data/people/alumni.yaml` |
+| 교수님 이력 | `src/data/people/professor.yaml` |
+| 홈 첫 화면 문구(스크롤 장면 설명) | `src/components/HomeHero.astro` 맨 위 `chapters` |
+
+---
+
+## 2. 자주 하는 일 — 복사해서 쓰는 예시
+
+### 뉴스 추가 (`news.yaml` 맨 위에)
+```yaml
+- date: "2027-02-05"          # YYYY-MM-DD (날짜를 모르면 "2027-02")
+  category: award             # award | grant | conference | notice | paper
+  title: 홍길동 연구원, 2027년도 한국통신학회 동계종합학술발표회 우수논문상
+  detail: 논문 제목 또는 한 줄 설명   # 없으면 줄 삭제
+```
+홈 화면에는 날짜가 가장 최근인 4개가 자동으로 나옵니다.
+
+### 국제 저널 논문 추가 (`international-journals.yaml` 맨 위에)
+```yaml
+- title: Paper Title Here
+  authors: Gildong Hong, Somin Park, Cheolwoo You
+  venue: IEEE Transactions on Wireless Communications, Vol. 26, pp. 100-112, Mar. 2027
+  year: 2027
+  month: 3                    # 선택
+  index: SCIE                 # 선택: SCI | SCIE | Scopus
+  doi: 10.1109/TWC.2027.1234567   # 선택: https://doi.org/ 뒤의 부분만
+```
+심사 중인 논문은 `status: under-review` 를 추가하면 맨 위 *Under review* 에 묶여 나옵니다.
+학회·국내 논문 파일도 같은 형식입니다(`index` 는 생략).
+
+### 특허 추가
+```yaml
+- title: 특허 제목
+  number: 10-2027-0012345
+  date: "2027.01.20"
+  status: filed               # granted(등록) | filed(출원) | pct
+  inventors: 홍길동, 유철우     # 선택
+```
+
+### 과제 추가 (`projects.yaml` 맨 위에)
+```yaml
+- title: 과제명
+  start: "2027.03.01"
+  end: "2030.02.28"
+  funder: 한국연구재단
+  program: 중견연구           # 선택
+  role: 연구책임              # 선택
+  number: RS-2027-00000000    # 선택
+```
+진행 중/종료는 `end` 날짜로 자동 분류됩니다.
+
+### 새 학생 입학 / 졸업
+- 입학: `members.yaml` 에 항목 추가 (`program`: `phd` | `integrated` | `ms` | `undergrad`)
+- 졸업: `members.yaml` 에서 지우고 `alumni.yaml` 에 `- { name: 홍길동, degree: MS, year: 2027, affiliation: 삼성전자 }` 추가
+
+### 사진 넣기
+1. `public/images/people/` 폴더에 사진을 올립니다 (GitHub 웹: *Add file → Upload files*). 파일명은 영문, 예: `park-somin.jpg`
+2. 해당 사람의 `photo:` 에 `/images/people/park-somin.jpg` 라고 적습니다.
+   - 권장 크기: 정사각형 또는 4:5, 800px 안팎, 500KB 이하
+- 연구 그림은 `public/images/research/` 에 올리고 `research.yaml` 의 `figure:` 에 경로를 적습니다.
+
+---
+
+## 3. 운영 규칙 (권장)
+
+- **main 브랜치 보호**: Settings → Branches → *Add rule* → `main` → *Require a pull request before merging* + *Require status checks* (Build & Deploy) 를 켜 두면, 검사를 통과하지 못한 수정은 합쳐지지 않습니다.
+- 저장소 관리 권한(Owner)은 교수님 계정에 두고, 학생은 Member(Write) 로 추가합니다. 졸업생은 Member 에서 제외합니다.
+- 매 학기 초에 담당 학생 1명을 정해 뉴스·논문 업데이트를 맡기면 사이트가 낡지 않습니다.
+
+---
+
+## 4. 처음 한 번만: GitHub Pages 켜기
+
+저장소 **Settings → Pages → Build and deployment → Source** 를 **GitHub Actions** 로 바꿉니다. 이후 main 에 반영될 때마다 자동 배포됩니다.
+
+학교 도메인(예: xict.mju.ac.kr)을 쓰려면 `public/CNAME` 파일에 도메인 한 줄을 넣고, 학교 전산팀에 CNAME 레코드(`m2clxict.github.io`)를 요청하세요.
+
+---
+
+## 5. 내 컴퓨터에서 미리 보기 (선택, 개발자용)
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # 데이터 검사 + dist/ 생성
+```
+
+### 폴더 구조
+```
+src/data/            ← 내용(YAML). 대부분의 수정은 여기서
+src/pages/           ← 페이지(홈, research, projects, publications, people, news)
+src/components/      ← 헤더·푸터·홈 3D 영역
+src/scripts/scene.js ← 홈 3D 장면(three.js)
+src/lib/data.ts      ← 데이터 형식 검사 규칙
+public/              ← 사진, 지구 텍스처, 파비콘
+migration/           ← 옛 구글 사이트에서 옮겨 온 원문과 변환 스크립트(참고용, 다시 실행할 필요 없음)
+```
+
+## 크레딧
+- 3D: [three.js](https://threejs.org) (MIT)
+- 지구 텍스처: three.js 예제 저장소의 NASA 기반 이미지 (`public/textures/`)
+- 글꼴: Space Grotesk, Noto Sans KR (Google Fonts, SIL OFL)

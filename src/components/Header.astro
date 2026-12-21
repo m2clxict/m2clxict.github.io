@@ -1,0 +1,38 @@
+---
+import { u } from '../lib/url';
+interface Props { overlay?: boolean; current?: string }
+const { overlay = false, current = '' } = Astro.props;
+const links = [
+  ['about', 'About', '/#about'],
+  ['research', 'Research', '/research'],
+  ['projects', 'Projects', '/projects'],
+  ['publications', 'Publications', '/publications'],
+  ['people', 'People', '/people'],
+  ['news', 'News', '/news'],
+];
+---
+<header class:list={['hdr', { overlay }]} id="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href={u('/')} aria-label="xICT Lab 홈">
+      <b><span class="x">x</span><span class="ict">ICT</span> Lab</b>
+      <small>formerly M²CL</small>
+    </a>
+    <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="주 메뉴">
+      {links.map(([k, label, href]) => <a href={u(href)} aria-current={current === k ? 'page' : undefined}>{label}</a>)}
+      <a class="cta" href={u('/#join')}>Join Us</a>
+    </nav>
+  </div>
+</header>
+<script>
+  const h = document.getElementById('hdr');
+  const b = h?.querySelector('.menu-btn');
+  b?.addEventListener('click', () => {
+    const open = h!.toggleAttribute('data-open');
+    b.setAttribute('aria-expanded', String(open));
+    b.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+  });
+  h?.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => { h.removeAttribute('data-open'); b?.setAttribute('aria-expanded', 'false'); }));
+</script>

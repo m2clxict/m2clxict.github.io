@@ -1,0 +1,23 @@
+---
+import { u } from '../lib/url';
+import { professor } from '../lib/data';
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div style="flex:1 1 320px">
+        <div class="brand" style="color:var(--ink)"><b><span class="x">x</span><span class="ict" style="color:var(--blue)">ICT</span> Lab</b><small>formerly M²CL</small></div>
+        <p style="margin-top:14px;color:var(--mute)">이동통신 및 확장지능 초연결 연구실<br />eXtended Intelligence HyperConnecTivity Laboratory</p>
+      </div>
+      <div style="flex:1 1 320px">
+        <h4>CONTACT</h4>
+        <p>Y5622 (Prof.) · Y5629 (Lab), 5th Engineering Building<br />Myongji University Science Campus<br />116 Myeongji-ro, Cheoin-gu, Yongin-si, Gyeonggi-do 17058, Korea<br /><a href={`mailto:${professor.email}`}>{professor.email}</a></p>
+      </div>
+      <nav aria-label="하단 메뉴" style="flex:0 1 220px">
+        <a href={u('/#about')}>About</a><a href={u('/research')}>Research</a><a href={u('/projects')}>Projects</a><a href={u('/publications')}>Publications</a><a href={u('/people')}>People</a><a href={u('/news')}>News</a>
+      </nav>
+    </div>
+    <small>© {year} xICT Lab (formerly M²CL), Myongji University</small>
+  </div>
+</footer>

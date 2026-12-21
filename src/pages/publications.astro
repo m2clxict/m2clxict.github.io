@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro';
+import PageTop from '../components/PageTop.astro';
+import { publications, type Paper, type Patent } from '../lib/data';
+import { highlight } from '../lib/text';
+
+const papers: [string, string, Paper[]][] = [
+  ['intl-journals', 'International Journals', publications.intlJournals],
+  ['intl-conferences', 'International Conferences', publications.intlConferences],
+  ['dom-journals', 'Domestic Journals', publications.domJournals],
+  ['dom-conferences', 'Domestic Conferences', publications.domConferences],
+];
+const patents: [string, string, Patent[]][] = [
+  ['intl-patents', 'International Patents', publications.intlPatents],
+  ['dom-patents', 'Domestic Patents', publications.domPatents],
+];
+const byYear = <T,>(list: T[], y: (e: T) => string) => {
+  const m = new Map<string, T[]>();
+  list.forEach((e) => { const k = y(e); m.set(k, [...(m.get(k) || []), e]); });
+  return [...m.entries()].sort((a, b) => (a[0] === 'Under review' ? -1 : b[0] === 'Under review' ? 1 : b[0].localeCompare(a[0])));
+};
+const STATUS = { granted: ['등록', 'blue'], filed: ['출원', 'gray'], pct: ['PCT', 'red'] } as const;
+const q = (...s: (string | undefined | null | number)[]) => s.filter(Boolean).join(' ').toLowerCase();
+---
+<Base title="Publications" current="publications">
+  <PageTop label="Publications" title="Publications">
+    <nav class="tabs" aria-label="논문 분류">
+      {[...papers, ...patents].map(([id, name, list]) => <a href={`#${id}`}>{name} <span class="mono">{list.length}</span></a>)}
+    </nav>
+    <div class="search">
+      <label for="pubq" class="mono">SEARCH</label>
+      <input id="pubq" type="search" placeholder="제목, 저자, 학회·저널, 연도, 특허번호로 검색" autocomplete="off" />
+      <span class="mono count" aria-live="polite"></span>
+    </div>
+  </PageTop>
+
+  {papers.map(([id, name, list], k) => (
+    <section class:list={['section', 'cat', { alt: k % 2 === 1 }]} id={id}>
+      <div class="wrap">
+        <h2 class="h-en catt">{name} <span class="mono">{list.length}</span></h2>
+        {byYear(list, (p) => (p.status === 'under-review' ? 'Under review' : String(p.year ?? '—'))).map(([y, items]) => (
+          <div class="yr" data-yr>
+            <h3 class="mono">{y}</h3>
+            <ol>
+              {items.map((p) => (
+                <li data-q={q(p.title, p.authors, p.venue, p.year, p.index, p.doi)}>
+                  <p class="t">{p.title}</p>
+                  <p class="a" set:html={highlight(p.authors)} />
+                  <p class="v">{p.venue}{p.index && <span class="pill blue">{p.index}</span>}{p.status === 'under-review' && <span class="pill gray">Under review</span>}{p.doi && <a class="doi mono" href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener">DOI</a>}{p.url && <a class="doi mono" href={p.url} target="_blank" rel="noopener">LINK</a>}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  {patents.map(([id, name, list], k) => (
+    <section class:list={['section', 'cat', { alt: k % 2 === 0 }]} id={id}>
+      <div class="wrap">
+        <h2 class="h-en catt">{name} <span class="mono">{list.length}</span></h2>
+        {byYear(list, (p) => p.date.slice(0, 4)).map(([y, items]) => (
+          <div class="yr" data-yr>
+            <h3 class="mono">{y}</h3>
+            <ol>
+              {items.map((p) => (
+                <li data-q={q(p.title, p.title_en, p.number, p.date, p.inventors, p.office)}>
+                  <p class="t">{p.title}</p>
+                  {p.title_en && <p class="a">{p.title_en}</p>}
+                  {p.inventors && <p class="a" set:html={highlight(p.inventors)} />}
+                  <p class="v"><span class="mono">{p.number}</span> · <span class="mono">{p.date}</span><span class:list={['pill', STATUS[p.status][1]]}>{STATUS[p.status][0]}</span></p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
+</Base>
+
+<script>
+  const input = document.getElementById('pubq') as HTMLInputElement;
+  const count = document.querySelector('.search .count') as HTMLElement;
+  const items = [...document.querySelectorAll<HTMLElement>('li[data-q]')];
+  const run = () => {
+    const terms = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    let n = 0;
+    items.forEach((li) => { const ok = terms.every((t) => li.dataset.q!.includes(t)); li.hidden = !ok; if (ok) n++; });
+    document.querySelectorAll<HTMLElement>('[data-yr]').forEach((y) => { y.hidden = !y.querySelector('li:not([hidden])'); });
+    document.querySelectorAll<HTMLElement>('section.cat').forEach((s) => { s.hidden = !s.querySelector('li:not([hidden])'); });
+    count.textContent = terms.length ? `${n} results` : '';
+  };
+  input?.addEventListener('input', run);
+</script>
+
+<style>
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+  .tabs a { padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; font: 500 14px/1 var(--en); }
+  .tabs a:hover { border-color: var(--ink); color: var(--ink); }
+  .tabs span { color: var(--mute); margin-left: 4px; }
+  .search { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 24px; }
+  .search label { font-size: 12px; letter-spacing: .16em; color: var(--mute); }
+  .search input { flex: 1 1 320px; max-width: 560px; height: 48px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 10px; font: inherit; font-size: 16px; }
+  .search input:focus { outline: none; border-color: var(--blue); }
+  .count { font-size: 13px; color: var(--mute); }
+  .cat { padding: clamp(64px, 8vw, 110px) 0; scroll-margin-top: 76px; }
+  .catt { font-size: clamp(30px, 3.4vw, 44px); margin-bottom: 28px; }
+  .catt span { font-size: .5em; color: var(--mute); vertical-align: middle; }
+  .yr { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 0 24px; border-top: 1px solid var(--line); }
+  .yr h3 { margin: 0; padding-top: 22px; font-size: 20px; font-weight: 600; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { padding: 20px 0; border-bottom: 1px solid var(--line2); }
+  li:last-child { border-bottom: 0; }
+  .t { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.5; letter-spacing: -.01em; }
+  .a { margin: 6px 0 0; font-size: 15px; line-height: 1.6; color: var(--ink2); }
+  .a :global(strong) { color: var(--ink); font-weight: 700; }
+  .v { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: var(--mute); }
+  .doi { padding: 3px 9px; border: 1px solid var(--line); border-radius: 6px; font-size: 12px; font-weight: 600; color: var(--blue); }
+  .doi:hover { border-color: var(--blue); }
+  @media (max-width: 700px) { .yr { grid-template-columns: 1fr; } }
+</style>

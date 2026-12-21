@@ -1,0 +1,33 @@
+박소민, 최민지, 유철우, "A Study on the Optimal Transmission Data Generation Method for Low-Latency Streaming of 3D Point Clouds", 대한전자공학회논문지 , 제61권, 제12호, pp.1339-1346, 2024.12
+박소민, 이종명, 유철우, "A Duality-Based Joint Optimization Scheme with Low-Complexity for Cooperative MIMO Systems", 한국통신학회논문지, 제48권, 제8호, pp. 955-958, 2023.08
+유철우, "Joint Beamforming and Power Optimization for Cooperative Downlink MIMO Systems", 한국통신학회논문지, 제48권, 제4호, pp. 409-412, 2023.04
+김지나, 김병찬, 유철우, 박현희, "Q-learning을 이용한 우선순위 기반의 Adaptive slotted ALOHA 기법," 한국통신학회논문지, 제48권, 제3호, pp. 350-358, 2023.03
+김형빈, 김용호, 유철우, 박현희, "대규모 연합학습을 위한 효율적 분산 클러스터링 기법," 한국통신학회논문지, 제47권, 제1호, pp. 198-205, 2022.01
+장유상, 신선우, 서다윤, 이재영, 김종만, 유철우, 배성민, "메시지 복잡도를 중심으로한 UGV 통신효과 분석 (Analysis of UGV Communication Effectiveness focused on Message Complexity)," 품질경영학회지, 제45권, 제3호, pp. 503-520, 2017.09
+김일환, 김정현, 지순배, 유철우, "네트워크 코딩을 활용한 가상 다중 안테나 시스템 기반 차량용 협력 통신 기술 (Cooperative Communications Based on Virtual MIMO Transmission for vehicles)," 대한전자공학회논문지, 제52권, 제4호, pp. 17-22, 2015.03
+지순배, 김정현, 유철우, "차량 Ad-hoc에서 효율적인 메시지 전달을 위한 지향성 MAC 프로토콜 (An Efficient Directional MAC Protocol for Vehicular Ad-hoc Networks)," 대한전자공학회논문지, 제52권, 제4호, pp. 9-16, 2015.04
+김정현, 지순배, 유철우, "3GPP LTE-A 시스템 기반 사용자 특성에 따른 효율적 Random Access 과부하 제어 기술 및 M2M 그룹화 (Efficient Congestion Control Technique of Random Access and Grouping for M2M according to User Type on 3GPP LTE-A systems)," 대한전자공학회논문지, 제52권, 제3호, pp. 48-55, 2015.03
+김정현, 김일환, 유철우, "이동 네트워크를 위한 협력 가상 MIMO 시스템 (A cooperative virtual MIMO system for moving networks)," 한국통신학회논문지, 제36권 제3호(통신이론 및 시스템), 2011. 3, pp. 127-132
+김정현, 김지현, 유철우, "주파수 효율 및 성능 향상을 위한 Frequency Slope Modulated Chirp 신호를 이용한 UWB 시스템 (UWB Communication and Ranging System using Frequency Slope Modulated Chirp)," 한국통신학회논문지, 제36권 제2호(무선통신), 2011. 2, pp. 127-132
+황인태,유철우,서창우,조인식,이정환,윤길상, "OFDM 기반의 4G 셀룰러 시스템을 위한인접 셀간의 간섭 조정 기법 (Inter-Cell Interference Coordination Scheme for OFDM-based 4G Cellular Systems)," 전자공학회논문지 - TC, 제 46 권 TC 편, 제 8 호, pp. 16 - 21, 2009.08
+윤길상, 이정환, 서창우, 조인식, 유철우, 황인태, "IMT-Advanced 시스템을 위한 문턱 값 기반 영역 결정을 통한 셀 간섭 관리 기법 (Interference Management Method using Threshold-Based Region Decision for IMT-Advanced Systems)," 한국통신학회논문지, 제34권 제7호(무선통신), 2009. 7, pp. 548 ~ 553
+윤길상, 이정환, 유철우, 황인태, "반복 알고리즘을 적용한 D-STTD 시스템의 검출 기법 제안 및 성능 분석 (The Proposal and Performance Analysis for the Detection Scheme of D-STTD using Iterative Algorithm)," 한국통신학회논문지, Vol. 33, No. 9 (제33권, 제9호), pp. 917-923, 2008. 9
+이정환, 윤길상, 유철우, 황인태, "AMC기법을 적용한 D-STTD 통신 시스템의 성능 분석 (A Throughput Analysis of the D-STTD Communication System with AMC Scheme)," 대한 전자 공학회 논문지, TC 편 제 45 권, 제 9호, pp. 8-12, 2008. 9
+유철우, 서동선, "병렬 및 직렬적으로 연접된 트렐리스 부호화 변조 기법을 위한 향상된 반복적 복호 기법 (Improved Iterative Decoding of Parallel and Serially Concatenated Trellis Coded Modulation)," 한국전기전자학회 논문지, Vol. 11, No. 4, pp. 70-76, 2007년 12월 31일
+유철우, 홍대식, "Synchronization and Channel Estimation in OFDM Systems, Information and Communications Magazine" 한국통신학회지, 제24권, 8호, pp. 59-70, 2007년 8월
+이경환, 류상진, 최광욱, 유철우, 홍대기, 김대진, 황인태, 김철성, "적응 변조 시스템에서 각 MIMO 기법에 따른 최적의 터보 부호화된 V-BLAST 기법 (The Optimal Turbo Coded V-BLAST Technique in the Adaptive Modulation System Corresponding to each MIMO scheme)," 대한 전자 공학회 논문지, TC편 44권, 6호(6월호), pp. 40-47, 2007년 6월, Vol. 44-TC, NO. 6, June 2007
+이경환, 최광욱, 류상진, 유철우, 강민구, 홍대기, 황인태, 김철성, "적응 변조 시스템에서 최적의 터보 부호화된 V-BLAST 기법의 성능 분석 (Performance Analysis of the Optimal Turbo Coded V-BLAST technique in Adaptive Modulation System)," 한국해양정보통신학회 논문지, 제11권2호(2월호), pp. 386-391, 2007년 2월
+황인태, 최광욱, 류상진, 이경환, 유철우, 홍대기, 강민구, 김철성, "독립적인 MCS 레벨 선택 방식이 적용된 AMC-MIMO 결합 시스템의 성능 개선 (Performance Improvement of the Combined AMC-MIMO Systems with Independent MCS Level Selection Method)," 한국인터넷정보학회 논문지, 제8권1호(2월호), pp. 44-52, 2007년 2월
+류상진, 최광욱, 이경환, 유철우, 홍대기, 황인태, 김철성, "선택적 전송 다이버시티 기법을 적용한 최적의 터보 부호화된 V-BLAST 적응변조 시스템의 성능 개선 (Improvement of the Adaptive Modulation System with Optimal Turbo Coded V-BLAST Technique using STD Scheme)," 대한 전자 공학회 논문지, TC편 44권, 2호(2월호), pp. 167-175, 2007년 2월
+최수용, 옹성환, 유철우, 홍대식, "이차 시그모이드 신경망 등화기, 대한 전자 공학회 논문지," 제36권 S편, 1호, pp. 123-132, 1999년 1월
+최수용, 옹성환, 유철우, 홍대식, "부분 삭제 모델로 나타난 비선형 자기기록 장치에서의 신경망 등화 기법", 대한 전자 공학회 논문지, 제35권 S편, 12호, pp. 1759-1764, 1998년 12월
+이경구, 최수용, 옹성환, 유철우, 홍대식, "DVD-ROM 시스템에 적용한 신경망 등화기에 관한 성능, 대한 전자 공학회 논문지," 제35권 S편, 10호, pp. 135-143, 1998년 10월
+유철우, 홍대식, "Nonlinear blind equalization schemes using complex-valued multilayer feedforward neural networks," 전자정보통신논문집, 제3권 제1호, pp. 138-154, 1998년 8월
+유철우, 홍대식, "새로운 다단계 복소 활성 함수를 이용한 신경회로망에 의한 M-ary QAM 신호의 적응 등화," 대한 전자 공학회 논문지, 제35권 C편, 1호, pp. 42-54, 1998년 1월
+옹성환, 최수용, 유철우, 홍대식, "결정궤환 재귀 신경망을 이용한 비선형 채널의 등화", 대한 전자 공학회 논문지, 제34권 S편, 9호, pp. 23-30, 1997년 9월
+이종화, 유철우, 강창언, 홍대식, "DVCR 시스템의 연집 오류 정정을 위한 클러스터 순환 프러덕트 부호," 대한 전자 공학회 논문지, 제34권 S편, 2호, pp. 1-10, 1997년 2월
+김영환, 옹성환, 유철우, 강창언, 홍대식, "디지털 자기 기록 시스템에서의 부분 응답 신호의 검출 방식," 대한 전자 공학회 논문지, 제33권 B편, 11호, pp. 83-88, 1996년 11월
+유철우, 강창언, 홍대식, "비선형 왜곡을 가진 위성 채널상에서 신경회로망 콘볼루션 복호기(NCD)의 성능," 한국 통신 학회 논문지 제21권, 8호, pp. 2109-2117, 1996년 8월
+이상목, 유철우, 강창언, 홍대식, "신경망을 이용한 DS/SS 시스템의 PN 코드의 초기동기," 대한 전자 공학회 논문지, 제33권 A편, 7호, pp. 44-54, 1996년 7월
+유철우, 강창언, 홍대식, "신경회로망 콘볼루션 복호기의 최적성능에 대한 확률적 근사화," 대한 전자 공학회 논문지, 제33권, 4호, pp. 27-36, 1996년 4월
+유철우, 홍대식, "The New of Complex backpropagation algorithm and its applications (adaptive equalizer)," Telecommunications Review, 제6권 2호, pp. 133-144

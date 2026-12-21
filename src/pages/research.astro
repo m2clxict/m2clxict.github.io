@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import PageTop from '../components/PageTop.astro';
+import { u } from '../lib/url';
+import { research } from '../lib/data';
+const groups = [
+  ['ongoing', 'Ongoing Projects', '진행 중인 과제'],
+  ['completed', 'Recently Completed', '최근 완료 과제'],
+] as const;
+---
+<Base title="Research" current="research">
+  <PageTop label="Research" title="Research" lead="무선 접속 기술부터 학습 기반 네트워크 제어, 실감 미디어까지 — 여섯 개 분야가 하나의 초연결 지능망으로 이어집니다." />
+
+  <section class="section alt">
+    <div class="wrap">
+      <p class="label">Research areas</p>
+      <div class="areas">
+        {research.areas.map((a, i) => (
+          <article class="area rv">
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <h2>{a.title}</h2>
+            {a.tags.length > 0 && <div class="chips">{a.tags.map((t) => <span class="chip">{t}</span>)}</div>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {groups.map(([key, en, ko]) => (
+    <section class="section">
+      <div class="wrap">
+        <p class="label">{en}</p>
+        <h2 class="h-ko" style="margin-bottom:40px">{ko}</h2>
+        {research.featured.map((p, i) => p.status === key && (
+          <article class="proj rv" id={`p${i}`}>
+            <div class="meta">
+              <span class:list={['pill', p.funder.includes('ETRI') ? 'red' : 'blue']}>{p.funder}</span>
+              <span class="mono period">{p.period}</span>
+            </div>
+            <div class="body">
+              <h3>{p.title}</h3>
+              {p.subtitle && <p class="subt">{p.subtitle}</p>}
+              <div class="chips kw">{p.keywords.map((k) => <span class="chip">{k}</span>)}</div>
+              <ul>{p.goals.map((g) => <li>{g}</li>)}</ul>
+              {p.figure && <img src={u(p.figure)} alt={`${p.title} 개념도`} loading="lazy" />}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); column-gap: 40px; }
+  .area { display: flex; flex-direction: column; gap: 18px; min-height: 210px; padding: 32px 24px 40px 0; border-top: 1px solid var(--line); }
+  .num { font: 600 15px/1 var(--en); color: var(--blue); }
+  .area h2 { margin: 0; font: 500 24px/1.28 var(--en); letter-spacing: -.02em; }
+  .area .chips { margin-top: auto; }
+  .proj { display: flex; flex-wrap: wrap; gap: 20px 48px; padding: 40px 0; border-top: 1px solid var(--line); scroll-margin-top: 100px; }
+  .proj:last-of-type { border-bottom: 1px solid var(--line); }
+  .meta { flex: 0 0 240px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .period { font-size: 14px; color: var(--mute); }
+  .body { flex: 1 1 520px; min-width: 0; }
+  .body h3 { margin: 0; font-size: 24px; font-weight: 700; line-height: 1.45; letter-spacing: -.02em; }
+  .subt { margin: 8px 0 0; color: var(--mute); }
+  .kw { margin-top: 18px; }
+  ul { margin: 22px 0 0; padding-left: 20px; display: grid; gap: 10px; color: var(--ink2); line-height: 1.7; }
+  img { margin-top: 28px; border-radius: 8px; border: 1px solid var(--line2); }
+</style>

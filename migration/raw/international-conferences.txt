@@ -1,0 +1,42 @@
+Hee Ju Kwak, Somin Park, Cheolwoo You, Distortion-Aware LLR for OFDM Systems With PAPR Reduction in LEO satellite Link , ICUFN 2026, Milan, Italy, Jul. 07-10, 2026, 05-01
+Minji Choi, Somin Park, Hee Ju Kwak, Cheolwoo You, Toward Efficient Caching in Multi-Access Edge Computing for Tile-based 360° Video Streaming, ICUFN 2025, Lisbon, Portugal, Jul. 08-11, 2025, 5A-3
+Somin Park, Minji Choi, Cheolwoo You, A Cooperative Transmission Scheme for Efficient C-V2X in 6G Communication Systems, ICTC2024, Ramada Plaza Hotel, Jeju Island, Korea, Oct. 16-18, 2024 pp. 160-162
+Yushin Kim, Seyoung Ahn, Cheolwoo You, Sunghyun Cho, A Survey on Machine Learning-based Medium access control technology for 6G requirements, TENSYMP 2021, Jeju, Republic of Korea, August, 23, 2021
+Jiseung Youn, Joohan Park, Soohyeong Kim, Cheolwoo You, Sunghyun Cho, A Study of Random Access for Massive Machine-type Communications: Limitations and Solutions, TENSYMP 2021, Jeju, Republic of Korea, August, 23, 2021
+Hyunhee Park and Cheolwoo You, Latency Impact for Massive Real-Time Applications on Multi Link Operation, TENSYMP 2021, Jeju, Republic of Korea, August, 23, 2021
+Inseok Kang, Sarang Han, Cheolwoo You, A Study on the Effect of Moving Small Cell in Heterogeneous Networks with Interference Cancellation, ICUFN 2018, Prague, Czech Republic, July 3-6, 2018
+Jung-Hyun Kim, Soon-Bae JI, and Cheolwoo YOU, Efficient Congestion Control Techniques for Random Access of MTC Devices in OFDMA Systems, ICIIST 2017 , Overseas Chinese International Hotel, Qingdao, China, Feb. 15, 2017
+Seung-Soo Han, Intaek Kim, Cheolwoo You, Jinsoup Joung, Polynomial Neural Network Modeling for Sequential Processes of Silicon Solar Cell Fabrication, 3CA 2011, Zhuhai 2000 Years Hotel, Zhuhai, China, Nov. 19, 2011
+Cheolwoo You, Intaek Kim, Seungsoo Han, Jinsoup Jeong, Dongho Kim, Performance Improvement of Ranging and Communication System Using Ultra Wide-band Tilted Frequency Chirp Signal, 3CA 2011, Zhuhai 2000 Years Hotel, Zhuhai, China, Nov. 19, 2011
+Soonbae Ji, Junghyun Kim, Cheolwoo You, Sunghyun Cho, Dongho Kim and Yehoon Lee, Cooperative MIMO transmission scheme for the DVB-T2 system, ICTC2010, Ramada Plaza Hotel, Jeju Island, Korea, Nov. 17-19, 2010, pp.[1E-2]
+Insoo Hwang, Robert W. Heath Jr., Cheolwoo You, Cooperative Multiuser MIMO For Multicell Cellular System, UKC2008, Vol. x, San Diego, CA, USA, August 14-17, 2008
+Gilsang Yoon, Jeonghwan Lee, Insik Cho, Changhyeon Chae, Daewon Choi, Taejin Jung, Cheolhong Kim, Intae Hwang, Cheolwoo You, Daeki Hong, Performance of Iterative Decoding Algorithm in the Adaptive Modulation and Coding System, WMSCI 2008, Orlando, Florida, USA, 29 June - 2 July, 2008
+Gilsang Yoon, Kyunghwan Lee, Insik Cho, Jeonghwan Lee, Cheolwoo You et al., Improvement of Iterative Decoding Algorithm in the Adaptive Modulation and Coding System, IEEE CCNC 2008, Las Vegas, Nevada, USA, 10 - 12 January 2008, FA2-S6, pp1-2
+Kyunghwan Lee, Sangjin Ryoo, Kwangwook Choi, Daeki Hong, Cheolwoo You et al., Throughput Improvement of Adaptive Modulation System with Optimal Turbo Coded V-BLAST Technique using a STD Scheme, IEEE ICICS07, Vol. x, Singapore, Dec. 2007, Session We4.6.4, P0291, pp. 1-4
+Jaehwan Kim, Hyungjoon Song, Sungsoo Park, Cheolwoo You, YoungHoon Kwun, Daesik Hong, An Equalization Technique Based on QR Decomposition for DSTBC-OFDM Systems with Distributed Carrier Frequency Offsets, IEEE PIMRC07, Vol. x, Athens, Greece, Sep. 2007, pp. 1-5
+Hyon-Seok Kim, Woohyon Seo, Hyungjong Kim, Seulki Bae, Cheolwoo You, Daesik Hong, Performance Analysis of Wireless Dual-Hop Systems With Multirelay and Multiuser, IEEE PIMRC07, Vol. x, Athens, Greece, Sep. 2007, pp.1-5
+Sangjin Ryoo, Kwangwook Choi, Kyunghwan Lee, Insik Cho, Gilsang Yoon, Cheolwoo You et al., Performance Improvement of the Combined AMC-MIMO Systems with MCS Level Selection Technique, IEEE AusWireless 2007, Vol. x, Sydney, Australia, 27-30 Aug. 2007, pp. 3-3
+Insoo Hwang, Cheolwoo You, Yungsoo Kim, Vahid Tarokh, Antenna Selection Strategies for MIMO Systems, IEEE ICC07, Vol. x, Glasgow, Scotland, UK, 24-28 June 2007, pp. 4140-4143.
+Insoo Hwang, Cheolwoo You, Dongho Kim, Yungsoo Kim, Vahid Tarokh, A New Practical Dirty-Paper Coding Strategy in MIMO System, CISS 2007, Vol. x, Baltimore, USA, 14-16 March 2007, pp. 125-129.
+Insoo Hwang, Cheolwoo You, Yungsoo Kim, Application of Dirty Paper Coding for MIMO High-Rate Feedback Environment, WWRF 2006, Shanghai, China, April 2006, WG4 Session 1
+Jaekwon Kim, Yehoon Lee, Cheolwoo You, Dongho Kim, Equalization for OFDMA systems exploiting unused subchannels, IEEE PIMRC, Vol. 1, Berlin, Germany, Sep. 2005, pp. 372-376.
+Youngsoo Yuk, Cheolwoo You, Daesik Hong, Changeon Kang, Serially concatenated space-time code using 2-D interleaver, IEEE GLOBECOM’01, Vol.1, San Antonio, Texas, USA, Nov. 2001, pp. 465-469
+Youngsoo Yuk, Cheolwoo You, Daesik Hong, Changeon Kang, Serially concatenated space-time code using 2D interleaver, VTC 2001 Fall, Atlantic City, USA, Oct. 2001, pp. 2506-2509
+Cheolwoo You, Advanced iterative decoding of serially concatenated trellis coded modulation, IEEE TENCON 2001, Vol. 2, SuperStar Virgo Cruise, August 2001, pp. 561 - 564
+Younsun Kim, Sooyong Choi, Cheolwoo You, Daesik Hong, Effect of carrier frequency offset on the performance of an MC-CDMA system and its countermeasure using pulse shaping, IEEE ICC '99, Vol. 1, Vancouver, Canada, June 1999, pp. 167 - 171
+Younsun Kim, Sooyong Choi, Cheolwoo You, Daesik Hong, BER computation of an MC-CDMA system with carrier frequency offset, ICASSP '99, Vol. V, Phoenix, Arizona, U.S.A. Mar. 1999, pp. 2555-2558
+Younsun Kim, Sooyong Choi, Cheolwoo You, Daesik Hong, Performance degradation of an MC-CDMA systems from carrier frequency offset, ICOIN-13, Vol. II, Cheju-Island, KOREA, Jan. 1999, pp. 8B1.1 - 8B1.6
+Sooyong Choi, Sunghwan Ong, Cheolwoo You, Daesik Hong, A quadratic sigmoid neural decision feedback equalizer for nonlinear digital magnetic storage channels, IEEE GLOBECOM, Sydney Australia, Nov. 1998, pp. 1735-1740
+Kyunggoo Lee, Cheolwoo You, Sooyong Choi, Sunghwan Ong, Daesik Hong, Performance evaluation of neural equalizers for the DVD-ROM system, IEEE IJCNN, Vol. 1, Anchorage Alaska, May 1998, pp. I-537-540
+Sunghwan Ong, Sooyong Choi, Cheolwoo You, Daesik Hong, A complex version of a decision feedback recurrent neural equalizer as an infinite impulse response filter, IEEE GLOBECOM, Vol. 1, Phoenix Arizona, Nov. 1997, pp. 57-61
+Sunghwan Ong, Sooyong Choi, Cheolwoo You, Daesik Hong, A decision feedback recurrent neural equalizer for digital communication, IEEE ICNN, Vol. 1, Houston Texas, June 1997, pp. 142-147
+Younghwan Kim, Cheolwoo You, Sunghwan Ong, Daesik Hong, An error-controlled detection method for PR-IV magnetic recording systems, IEEE INTERMAG, April 1997, pp. CR-11
+Jaehee Cho, Cheolwoo You, Daesik Hong, A clustered cyclic product code for burst error correction in DVCR systems, IEEE INTERMAG, April 1997, pp. BS-11
+Sooyong Choi, Sunghwan Ong, Jaehee Cho, Cheolwoo You, Daesik Hong, Performance of neural equalizers on partial erasure model, IEEE INTERMAG, April 1997, pp. CR-10
+Sunghwan Ong, Sooyong Choi, Cheolwoo You, Daesik Hong, A decision feedback recurrent neural equalizer for magnetic recording systems, IEEE INTERMAG, April 1997, pp. CR-2
+Cheolwoo You, Daesik Hong, "Stop-and-Go decision-directed blind adaptive equalization using the complex-valued multi-layer Perceptron, IEEE ICASSP, Vol. 4, April 1997, pp. 3289-3292
+Cheolwoo You, Daesik Hong, Blind equalization techniques using the complex multi-layer Perceptron, IEEE GLOBECOM, Vol. 3, Nov. 1996, pp. 1340-1344
+Jaehee Cho, Cheolwoo You, Daesik Hong, The neural decision feedback equalizer for the nonlinear digital magnetic recording systems, IEEE ICC, June 1996, pp. 573-576
+Cheolwoo You, Daesik Hong, Adaptive equalization using the complex back-propagation algorithm, IEEE ICNN, Vol. 4, June 1996, pp. 2136-2142
+Cheolwoo You, Daesik Hong, Neural convolutional decoders in the satellite channel, IEEE ICNN, Vol. 4, Dec. 1995, pp. 443-448
+Cheolwoo You, Daesik Hong, Neural convolutional decoders, IEEE ICONIP'94, Oct. 1994, Vol. 2, pp. 987-992

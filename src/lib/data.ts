@@ -1,0 +1,157 @@
+// 모든 데이터(YAML)를 읽고 형식을 검사합니다.
+// 필수 항목이 빠지거나 형식이 틀리면 빌드가 실패하고, 어느 파일의 몇 번째 항목인지 알려 줍니다.
+import fs from 'node:fs';
+import path from 'node:path';
+import yaml from 'js-yaml';
+import { z } from 'astro/zod';
+
+const DATA = path.resolve('src/data');
+
+function load<T extends z.ZodTypeAny>(rel: string, schema: T): z.infer<T> {
+  const file = path.join(DATA, rel);
+  let raw: unknown;
+  try {
+    raw = yaml.load(fs.readFileSync(file, 'utf8'));
+  } catch (e: any) {
+    throw new Error(`\n[데이터 오류] src/data/${rel} 의 YAML 문법이 잘못되었습니다.\n${e.message}\n`);
+  }
+  const r = schema.safeParse(raw);
+  if (!r.success) {
+    const lines = r.error.issues.slice(0, 8).map((i) => {
+      const where = i.path.map((p) => (typeof p === 'number' ? `${p + 1}번째 항목` : p)).join(' → ');
+      return `  - ${where || '(파일 전체)'}: ${i.message}`;
+    });
+    throw new Error(`\n[데이터 오류] src/data/${rel}\n${lines.join('\n')}\n`);
+  }
+  return r.data;
+}
+
+const str = z.string().trim();
+const opt = z.string().trim().optional().nullable().transform((v) => v || undefined);
+const ym = z.union([z.string(), z.number()]).transform(String);
+
+// ---------- publications ----------
+const paper = z.object({
+  title: str.min(1),
+  authors: str.min(1),
+  venue: str.min(1),
+  year: z.number().int().min(1980).max(2100).nullable(),
+  month: z.number().int().min(1).max(12).optional(),
+  index: z.enum(['SCI', 'SCIE', 'Scopus']).optional(),
+  status: z.enum(['under-review', 'accepted']).optional(),
+  doi: opt,
+  url: opt,
+});
+const patent = z.object({
+  title: str.min(1),
+  title_en: opt,
+  number: str.min(1),
+  date: ym,
+  status: z.enum(['granted', 'filed', 'pct']),
+  office: opt,
+  inventors: opt,
+});
+export type Paper = z.infer<typeof paper>;
+export type Patent = z.infer<typeof patent>;
+
+export const publications = {
+  intlJournals: load('publications/international-journals.yaml', z.array(paper)),
+  intlConferences: load('publications/international-conferences.yaml', z.array(paper)),
+  domJournals: load('publications/domestic-journals.yaml', z.array(paper)),
+  domConferences: load('publications/domestic-conferences.yaml', z.array(paper)),
+  intlPatents: load('publications/international-patents.yaml', z.array(patent)),
+  domPatents: load('publications/domestic-patents.yaml', z.array(patent)),
+};
+
+// ---------- projects ----------
+const dateStr = z.string().regex(/^\d{4}\.\d{2}\.\d{2}$/, 'YYYY.MM.DD 형식이어야 합니다');
+const project = z.object({
+  title: str.min(1),
+  start: dateStr,
+  end: dateStr,
+  funder: str.min(1),
+  program: opt,
+  role: opt,
+  number: opt,
+  parent: opt,
+});
+export type Project = z.infer<typeof project>;
+export const projects = load('projects.yaml', z.array(project));
+const today = new Date().toISOString().slice(0, 10).replace(/-/g, '.');
+export const isOngoing = (p: Project) => p.end >= today;
+
+// ---------- research ----------
+export const research = load(
+  'research.yaml',
+  z.object({
+    areas: z.array(z.object({ title: str, tags: z.array(str).default([]) })),
+    featured: z.array(
+      z.object({
+        status: z.enum(['ongoing', 'completed']),
+        funder: str,
+        title: str,
+        subtitle: opt,
+        period: str,
+        keywords: z.array(str).default([]),
+        goals: z.array(str).default([]),
+        figure: opt,
+      }),
+    ),
+  }),
+);
+
+// ---------- people ----------
+export const professor = load(
+  'people/professor.yaml',
+  z.object({
+    name: str, name_ko: str, degree: str, title: str, email: str, office: opt, office_hour: opt, photo: opt,
+    career: z.array(z.object({ period: str, org: str })),
+    education: z.array(z.object({ year: ym, degree: str, school: str })),
+    activity: z.array(z.object({ period: ym, role: str })),
+    awards: z.array(z.object({ date: ym, title: str, by: opt })),
+    membership: z.array(z.object({ since: ym, org: str })),
+  }),
+);
+const PROGRAM = { phd: 'Ph.D. Student', integrated: 'Integrated M.S./Ph.D.', ms: 'M.S. Student', undergrad: 'Undergraduate Researcher' } as const;
+const PROGRAM_KO = { phd: '박사과정', integrated: '석박통합과정', ms: '석사과정', undergrad: '학부연구생' } as const;
+export const programLabel = (p: keyof typeof PROGRAM) => ({ en: PROGRAM[p], ko: PROGRAM_KO[p] });
+export const members = load(
+  'people/members.yaml',
+  z.array(z.object({
+    id: str, name: str, name_en: opt,
+    program: z.enum(['phd', 'integrated', 'ms', 'undergrad']),
+    department: opt, since: z.union([z.string(), z.number()]).optional().nullable().transform((v) => (v ? String(v) : undefined)),
+    interests: z.array(str).default([]), email: opt, photo: opt,
+  })),
+);
+export const alumni = load(
+  'people/alumni.yaml',
+  z.array(z.object({ name: str, degree: opt, year: z.union([z.string(), z.number()]).optional().nullable(), affiliation: opt })),
+);
+
+// ---------- news ----------
+export const news = load(
+  'news.yaml',
+  z.array(z.object({
+    date: z.string().regex(/^\d{4}-\d{2}(-\d{2})?$/, 'YYYY-MM-DD 또는 YYYY-MM 형식이어야 합니다'),
+    category: z.enum(['award', 'grant', 'conference', 'notice', 'paper']),
+    title: str.min(1),
+    detail: opt,
+    link: opt,
+  })),
+).sort((a, b) => b.date.localeCompare(a.date));
+
+// ---------- derived numbers (home) ----------
+export const stats = {
+  since: 2006,
+  intlJournals: publications.intlJournals.filter((p) => !p.status).length,
+  projects: projects.length,
+  patents: publications.domPatents.length + publications.intlPatents.length,
+  papers: Object.entries(publications).filter(([k]) => !k.includes('Patents')).reduce((n, [, v]) => n + v.length, 0),
+};
+
+// lab names to highlight in author lists
+export const labNames = [
+  professor.name, professor.name_ko, 'Cheolwoo YOU', 'YOU, Cheol Woo',
+  ...members.flatMap((m) => [m.name, m.name_en].filter(Boolean) as string[]),
+];

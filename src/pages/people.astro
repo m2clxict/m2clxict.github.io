@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import PageTop from '../components/PageTop.astro';
+import { u } from '../lib/url';
+import { professor as P, members, alumni, programLabel } from '../lib/data';
+import { initials } from '../lib/text';
+const order = { phd: 0, integrated: 1, ms: 2, undergrad: 3 } as const;
+const sorted = [...members].sort((a, b) => order[a.program] - order[b.program]);
+const cv: [string, { k: string; v: string; s?: string }[]][] = [
+  ['Career', P.career.map((c) => ({ k: c.period, v: c.org }))],
+  ['Education', P.education.map((e) => ({ k: e.year, v: e.degree, s: e.school }))],
+  ['Awards', P.awards.map((a) => ({ k: a.date, v: a.title, s: a.by }))],
+  ['Membership', P.membership.map((m) => ({ k: `${m.since} –`, v: m.org }))],
+];
+---
+<Base title="People" current="people">
+  <PageTop label="People" title="People" />
+
+  <section class="section" id="professor">
+    <div class="wrap prof">
+      <div class="photo">
+        {P.photo ? <img src={u(P.photo)} alt={`${P.name_ko} 교수`} /> : <div class="ph" aria-hidden="true">{initials(P.name)}</div>}
+      </div>
+      <div>
+        <p class="label" style="color:var(--red)">Principal Investigator</p>
+        <h2 class="h-en" style="font-size:clamp(32px,3.6vw,48px)">{P.name}, {P.degree}</h2>
+        <p class="lead" style="margin-top:12px">{P.name_ko} 교수 · {P.title}</p>
+        <dl class="contact">
+          <div><dt>Email</dt><dd><a href={`mailto:${P.email}`}>{P.email}</a></dd></div>
+          {P.office && <div><dt>Office</dt><dd>{P.office}</dd></div>}
+          {P.office_hour && <div><dt>Office hour</dt><dd>{P.office_hour}</dd></div>}
+        </dl>
+      </div>
+    </div>
+    <div class="wrap cv">
+      {cv.map(([h, rows]) => (
+        <div class="cvb rv">
+          <h3 class="mono">{h}</h3>
+          <ul>{rows.map((r) => <li><span class="mono k">{r.k}</span><span>{r.v}{r.s && <small>{r.s}</small>}</span></li>)}</ul>
+        </div>
+      ))}
+      <details class="cvb act">
+        <summary><h3 class="mono">Activity</h3><span class="mono">{P.activity.length} items</span></summary>
+        <ul>{P.activity.map((a) => <li><span class="mono k">{a.period}</span><span>{a.role}</span></li>)}</ul>
+      </details>
+    </div>
+  </section>
+
+  <section class="section alt" id="members">
+    <div class="wrap">
+      <div class="head-row"><div><p class="label">Lab members</p><h2 class="h-en">Lab Members</h2></div><span class="mono" style="color:var(--mute)">{members.length} researchers</span></div>
+      <div class="grid-auto" style="--min:280px">
+        {sorted.map((m) => (
+          <article class="mem rv">
+            {m.photo ? <img src={u(m.photo)} alt={m.name} loading="lazy" /> : <div class="ph sm" aria-hidden="true">{initials(m.name)}</div>}
+            <h3>{m.name}{m.name_en && <span class="mono">{m.name_en}</span>}</h3>
+            <p class="prog">{programLabel(m.program).ko} · <span class="mono">{programLabel(m.program).en}</span></p>
+            <p class="dep">{m.department}{m.since && ` · ${m.since} ~`}</p>
+            {m.interests.length > 0 && <div class="chips">{m.interests.map((t) => <span class="chip">{t}</span>)}</div>}
+            {m.email && <a class="mail mono" href={`mailto:${m.email}`}>{m.email}</a>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="alumni">
+    <div class="wrap">
+      <div class="head-row"><div><p class="label">Alumni</p><h2 class="h-en">Alumni</h2></div><span class="mono" style="color:var(--mute)">{alumni.length} alumni</span></div>
+      <p class="lead" style="margin-bottom:32px">졸업생 여러분, 현재 소속과 연락처를 <a href={`mailto:${P.email}`} style="color:var(--blue)">{P.email}</a> 로 알려 주세요. 명단에 빠진 분이 있다면 함께 알려 주시기 바랍니다.</p>
+      <ul class="alum">
+        {alumni.map((a) => <li><b>{a.name}</b><span>{a.affiliation || '—'}</span>{(a.degree || a.year) && <small class="mono">{[a.degree, a.year].filter(Boolean).join(' · ')}</small>}</li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .prof { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 40px 64px; align-items: start; }
+  .photo img, .ph { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; }
+  .ph { display: flex; align-items: center; justify-content: center; background: #E9ECF2; color: #8A93A3; font: 600 56px/1 var(--en); }
+  .ph.sm { width: 64px; height: 64px; aspect-ratio: auto; border-radius: 50%; font-size: 20px; }
+  .contact { display: grid; gap: 10px; margin: 28px 0 0; }
+  .contact div { display: flex; gap: 16px; }
+  .contact dt { width: 110px; flex: none; font: 600 12px/1.8 var(--en); letter-spacing: .12em; color: var(--mute); text-transform: uppercase; }
+  .contact dd { margin: 0; }
+  .cv { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 48px 64px; margin-top: 72px; }
+  .cvb h3 { margin: 0 0 14px; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--blue); }
+  .cvb ul { list-style: none; margin: 0; padding: 0; }
+  .cvb li { display: flex; gap: 18px; padding: 12px 0; border-top: 1px solid var(--line2); line-height: 1.6; }
+  .k { flex: 0 0 150px; font-size: 14px; color: var(--mute); }
+  .cvb small { display: block; color: var(--mute); }
+  .act { grid-column: 1 / -1; }
+  .act summary { display: flex; justify-content: space-between; align-items: center; cursor: pointer; list-style: none; padding: 14px 0; border-top: 1px solid var(--line); }
+  .act summary h3 { margin: 0; }
+  .act summary span { font-size: 13px; color: var(--mute); }
+  .mem { display: flex; flex-direction: column; gap: 10px; padding: 28px; background: #fff; border: 1px solid var(--line2); border-radius: 10px; }
+  .mem img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+  .mem h3 { margin: 8px 0 0; font-size: 22px; display: flex; align-items: baseline; gap: 10px; }
+  .mem h3 span { font-size: 14px; font-weight: 500; color: var(--mute); }
+  .prog { margin: 0; font-weight: 700; color: var(--blue); font-size: 15px; }
+  .prog span { font-weight: 500; }
+  .dep { margin: 0; color: var(--mute); font-size: 14px; }
+  .mem .chips { margin-top: 6px; }
+  .mail { margin-top: auto; padding-top: 8px; font-size: 14px; color: var(--ink2); }
+  .alum { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0 32px; }
+  .alum li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 14px 0; border-top: 1px solid var(--line2); }
+  .alum b { font-size: 16px; }
+  .alum span { color: var(--mute); font-size: 14px; }
+  .alum small { width: 100%; color: var(--mute); }
+  @media (max-width: 760px) { .prof { grid-template-columns: 1fr; } .photo { max-width: 240px; } .k { flex-basis: 110px; } }
+</style>

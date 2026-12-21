@@ -1,0 +1,61 @@
+# 재학생 목록 — 입학하면 추가하고, 졸업하면 alumni.yaml 로 옮기세요.
+# program: phd | integrated | ms | undergrad   (박사 / 석박통합 / 석사 / 학부연구생)
+- id: park-somin
+  name: 박소민
+  name_en: Somin Park
+  program: integrated
+  department: 인공지능융합학과
+  since: "2023.03"
+  interests: [6G/B6G, AI/ML, 3D Streaming, XR, Link Adaptation]
+  email: thalsi@mju.ac.kr
+  photo: ""
+
+- id: kim-jeonghyun
+  name: 김정현
+  name_en: Jeonghyun Kim
+  program: phd
+  department: 인공지능융합학과
+  since: ""
+  interests: [6G/B6G, AI/ML-defined Native Air Interface, MTC]
+  email: ""
+  photo: ""
+
+- id: kwak-heeju
+  name: 곽희주
+  name_en: Heeju Kwak
+  program: ms
+  department: 인공지능융합학과
+  since: "2025.03"
+  interests: [6G/B6G, LEO, AI/ML-defined Native Air Interface]
+  email: wopelt8@mju.ac.kr
+  photo: ""
+
+- id: jung-taeyoung
+  name: 정태영
+  name_en: Taeyoung Jung
+  program: ms
+  department: 정보통신공학과
+  since: "2026.03"
+  interests: [6G/B6G, AI/ML-defined Native Air Interface]
+  email: taeyeong420@mju.ac.kr
+  photo: ""
+
+- id: ha-minsu
+  name: 하민수
+  name_en: Minsu Ha
+  program: ms
+  department: 정보통신공학과
+  since: "2026.03"
+  interests: [6G/B6G, AI/ML, AI-RAN]
+  email: ms054103@mju.ac.kr
+  photo: ""
+
+- id: oh-jiyeon
+  name: 오지연
+  name_en: Jiyeon Oh
+  program: ms
+  department: 전자공학과
+  since: "2026.03"
+  interests: [6G/B6G, AI/ML-defined Native Air Interface, Beam-Focusing]
+  email: jiyeon.oh@mju.ac.kr
+  photo: ""
