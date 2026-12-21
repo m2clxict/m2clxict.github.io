@@ -1,6 +1,7 @@
 ---
 import { u } from '../lib/url';
 import { nav } from '../lib/nav';
+import Logo from './Logo.astro';
 interface Props { overlay?: boolean; current?: string; path?: string }
 const { overlay = false, current = '' } = Astro.props;
 const here = Astro.url.pathname.replace(/\/$/, '');
@@ -9,7 +10,7 @@ const chev = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke
 <header class:list={['hdr', { overlay }]} id="hdr">
   <div class="wrap hdr-in">
     <a class="brand" href={u('/')} aria-label="xICT Lab 홈">
-      <b><span class="x">x</span><span class="ict">ICT</span> Lab</b>
+      <Logo /><b>Lab</b>
     </a>
     <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>

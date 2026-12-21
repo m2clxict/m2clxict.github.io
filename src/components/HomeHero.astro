@@ -86,6 +86,21 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .rail div { display: flex; align-items: center; justify-content: flex-end; gap: 10px; opacity: calc(.6 + .4 * var(--o)); }
   .rail .ln { width: calc(12px + 22px * var(--o)); height: 1.5px; }
 
+  /* 세로로 긴 화면(반쪽 창, 태블릿): 3D 장면이 아래로 내려가므로 글 상자를 위로 올립니다. scene.js 의 narrow(가로/세로 < 0.9)와 같은 기준입니다. */
+  @media (max-aspect-ratio: 9/10) {
+    .rail { display: none; }
+    .chap { top: 92px; transform: translateY(calc((1 - var(--o)) * 24px)); width: min(600px, calc(100% - 2 * var(--pad))); padding: 24px 26px 22px; }
+    .chap h2 { font-size: clamp(22px, 3.6vw, 30px); }
+    .cbody { margin-top: 14px; font-size: 15px; line-height: 1.65; }
+    .ctag { margin-top: 16px; }
+  }
+  /* 가로 화면이지만 좁은 창: 글 상자를 줄여 장면을 덜 가립니다. */
+  @media (min-aspect-ratio: 9/10) and (max-width: 1180px) {
+    .rail { display: none; }
+    .chap { width: min(430px, 44vw); padding: 24px 26px 22px; }
+    .chap h2 { font-size: clamp(22px, 2.6vw, 30px); }
+    .cbody { margin-top: 14px; font-size: 15px; line-height: 1.65; }
+  }
   @media (max-width: 760px) {
     .rail, .hint { display: none; }
     .ch0 { top: 92px; bottom: auto; }

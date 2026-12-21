@@ -825,7 +825,7 @@ export function buildCity(T, H) {
     L.xr.center.x = 1.08; L.mec.center.x = 1.08; L.focus.center.x = narrow ? 0.5 : -0.08; L.holo.center.x = narrow ? 0.25 : -0.08;
     L.xr.material.opacity = g4; L.xr.position.copy(head).add(V3(0, 0.45, 0));
     L.holo.material.opacity = g4; L.holo.position.copy(HOLO).add(V3(0, 2.25, -0.4));
-    L.rob.material.opacity = g4n; L.rob.position.copy(robot.position).add(V3(0, 1.95, 0));
+    L.rob.material.opacity = g4n; L.rob.center.x = 0.5; L.rob.position.copy(robot.position).add(V3(0, 2.75, 0));
     L.mec.material.opacity = g4n; L.mec.position.set(37.2, 2.3, 26.6);
     L.sc.material.opacity = g4n; L.sc.position.copy(smallCell).add(V3(0, 0.9, 0));
     ps.gs = gGS;

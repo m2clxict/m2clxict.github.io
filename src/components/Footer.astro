@@ -1,13 +1,14 @@
 ---
 import { u } from '../lib/url';
 import { professor } from '../lib/data';
+import Logo from './Logo.astro';
 const year = new Date().getFullYear();
 ---
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr-grid">
       <div style="flex:1 1 320px">
-        <div class="brand" style="color:var(--ink)"><b><span class="x">x</span><span class="ict" style="color:var(--blue)">ICT</span> Lab</b><small>formerly M²CL</small></div>
+        <div class="brand" style="color:var(--ink);--dk:0"><Logo /><b>Lab</b><small>formerly M²CL</small></div>
         <p style="margin-top:14px;color:var(--mute)">이동통신 및 확장지능 초연결 연구실<br />eXtended Intelligence HyperConnecTivity Laboratory</p>
       </div>
       <div style="flex:1 1 320px">

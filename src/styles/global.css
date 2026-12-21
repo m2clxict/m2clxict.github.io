@@ -51,11 +51,12 @@ img { max-width: 100%; display: block; }
 .hdr { position: fixed; z-index: 50; top: 0; left: 0; right: 0; color: var(--ink); background: rgba(255, 255, 255, calc(0.94 * var(--hb))); border-bottom: 1px solid rgba(225, 229, 236, var(--hb)); backdrop-filter: blur(calc(10px * var(--hb))); }
 .hdr.overlay { color: rgb(calc(11 + 244 * var(--dk)), calc(13 + 242 * var(--dk)), calc(18 + 237 * var(--dk))); }
 .hdr-in { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 76px; }
-.brand { display: flex; align-items: baseline; gap: 10px; font-family: var(--en); color: inherit; }
-.brand b { font-weight: 700; font-size: 26px; letter-spacing: -.02em; }
-.brand .x { color: var(--red); }
-.brand .ict { color: rgb(calc(31 + 111 * var(--dk)), calc(59 + 103 * var(--dk)), 255); }
-.brand small { font-weight: 500; font-size: 12px; letter-spacing: .06em; opacity: .72; }
+.brand { display: flex; align-items: flex-end; gap: 8px; font-family: var(--en); color: inherit; }
+.brand .logo { display: block; height: 46px; width: auto; margin-bottom: -1px; }
+.logo .lx { fill: var(--red); }
+.logo .li { fill: rgb(calc(31 + 111 * var(--dk)), calc(59 + 103 * var(--dk)), 255); }
+.brand b { font-weight: 700; font-size: 25px; line-height: 1; letter-spacing: -.02em; padding-bottom: 1px; }
+.brand small { align-self: flex-end; margin-left: 4px; padding-bottom: 3px; font-weight: 500; font-size: 12px; letter-spacing: .06em; opacity: .72; }
 .brand:hover { color: inherit; }
 .nav { display: flex; align-items: center; gap: clamp(12px, 2vw, 30px); }
 .nav a { font: 500 15px/1 var(--en); color: inherit; }
