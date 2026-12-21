@@ -2,7 +2,7 @@
 
 명지대학교 이동통신 및 확장지능 초연결 연구실(xICT Lab, formerly M²CL) 홈페이지 소스입니다.
 
-- 주소: https://m2clxict.github.io
+- 주소: https://m2clxict.github.io (학교 도메인 연결 시 https://xict.mju.ac.kr)
 - 만든 도구: [Astro](https://astro.build) 정적 사이트 + GitHub Pages 자동 배포
 - 내용은 전부 `src/data/` 의 **YAML 파일**에 있습니다. 코드를 몰라도 이 파일만 고치면 사이트가 바뀝니다.
 
@@ -105,7 +105,12 @@
 
 저장소 **Settings → Pages → Build and deployment → Source** 를 **GitHub Actions** 로 바꿉니다. 이후 main 에 반영될 때마다 자동 배포됩니다.
 
-학교 도메인(예: xict.mju.ac.kr)을 쓰려면 `public/CNAME` 파일에 도메인 한 줄을 넣고, 학교 전산팀에 CNAME 레코드(`m2clxict.github.io`)를 요청하세요.
+### 학교 도메인(xict.mju.ac.kr) 연결
+
+1. 전산정보원에 **도메인(DNS) 신청서**를 제출해 `xict.mju.ac.kr` 의 **CNAME 레코드 → `m2clxict.github.io`** 를 요청합니다.
+   (도메인 탈취 방지를 위해 GitHub 가 안내하는 TXT 인증 레코드도 함께 요청하는 것을 권장합니다: 조직 Settings → Pages → *Add a domain* 에서 값 확인)
+2. DNS 가 등록되면 저장소 **Settings → Pages → Custom domain** 에 `xict.mju.ac.kr` 입력 → Save → 인증서가 발급되면 **Enforce HTTPS** 체크.
+3. 이 저장소는 GitHub Actions 로 배포하므로 `CNAME` 파일은 **필요 없습니다**(있어도 무시됩니다). 사이트 주소는 배포 시 자동으로 새 도메인으로 바뀝니다.
 
 ---
 
