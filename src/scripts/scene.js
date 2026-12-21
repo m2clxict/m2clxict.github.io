@@ -1,5 +1,7 @@
 // 3D 장면: 궤도 → 대기권 → 도시. stage.js 가 스크롤 진행도(0~1)를 넘겨 줍니다.
 // 텍스처: public/textures (NASA 기반, three.js 예제 저장소, MIT)
+import { buildCity } from './city.js';
+
 export function buildScene(THREE, canvas, opts) {
   const T = THREE, U = opts.urls, reduced = !!opts.reduced;
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -161,106 +163,9 @@ export function buildScene(THREE, canvas, opts) {
   lbGw.position.copy(K).multiplyScalar(1.004);
 
   // =====================================================================
-  // CITY — digital-twin boulevard
+  // CITY (city.js)
   // =====================================================================
-  const city = new T.Scene();
-  const skyC = 0xe9eff7;
-  city.background = new T.Color(skyC);
-  city.fog = new T.Fog(skyC, 160, 560);
-  const skyMat = new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false, vertexShader: 'varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }', fragmentShader: 'varying vec3 vD; void main(){ vec3 c = mix(vec3(0.93, 0.95, 0.98), vec3(0.62, 0.76, 0.95), smoothstep(0.0, 0.6, vD.y)); gl_FragColor = vec4(c, 1.0);\n#include <tonemapping_fragment>\n#include <encodings_fragment>\n}' });
-  const skyDome = new T.Mesh(new T.SphereGeometry(1500, 32, 16), skyMat); city.add(skyDome);
-  const cenv = (() => { const sc = new T.Scene(); sc.add(new T.Mesh(new T.SphereGeometry(10, 32, 16), new T.ShaderMaterial({ side: T.BackSide, vertexShader: 'varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }', fragmentShader: 'varying vec3 vD; void main(){ vec3 c = mix(vec3(0.82, 0.85, 0.9), vec3(0.75, 0.86, 1.0), smoothstep(-0.1, 0.6, vD.y)); gl_FragColor = vec4(c * 1.1, 1.0); }' }))); return pm.fromScene(sc, 0.03).texture; })();
-  city.add(new T.HemisphereLight(0xffffff, 0xd6dde8, 0.62));
-  const cdir = new T.DirectionalLight(0xfff6ea, 2.3); cdir.position.set(110, 170, 40); cdir.castShadow = true; cdir.shadow.mapSize.set(2048, 2048);
-  Object.assign(cdir.shadow.camera, { left: -130, right: 130, top: 130, bottom: -130, near: 20, far: 500 }); cdir.shadow.bias = -0.0004; cdir.shadow.normalBias = 0.04; city.add(cdir);
-  const ground = new T.Mesh(new T.PlaneGeometry(2400, 2400), new T.MeshStandardMaterial({ color: 0xedf0f4, roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; city.add(ground);
-  const roadM = new T.MeshStandardMaterial({ color: 0xc9d0da, roughness: 0.95 });
-  const P = 16, NB = 6, AVX = 8, AVW = 13;
-  const addRoad = (x, z, w, d, y) => { const m = new T.Mesh(new T.PlaneGeometry(w, d), roadM); m.rotation.x = -Math.PI / 2; m.position.set(x, y || 0.02, z); m.receiveShadow = true; city.add(m); };
-  for (let k = -NB; k < NB; k++) { const c = k * P + P / 2; if (c !== AVX) addRoad(c, 0, 4.2, 2 * NB * P + 60); addRoad(0, c, 2 * NB * P + 60, 4.2, 0.021); }
-  addRoad(AVX, 0, AVW, 2 * NB * P + 60, 0.022);
-  { const inst = []; for (let k = -NB; k < NB; k++) { const c = k * P + P / 2; for (let s2 = -NB * P - 20; s2 < NB * P + 20; s2 += 4) { if (c !== AVX) inst.push([c, s2, 0, 0.14, 1.6]); inst.push([s2, c, 1, 0.14, 1.6]); } }
-    for (let s2 = -NB * P - 20; s2 < NB * P + 20; s2 += 4) { [-3.1, 0, 3.1].forEach((dx) => inst.push([AVX + dx, s2, 0, dx === 0 ? 0.22 : 0.14, dx === 0 ? 3.6 : 1.8])); }
-    for (let k = -NB; k < NB; k++) { const c = k * P + P / 2; for (let q = -5; q <= 5; q++) { inst.push([AVX + q * 1.1, c - 3.2, 0, 0.6, 1.6]); inst.push([AVX + q * 1.1, c + 3.2, 0, 0.6, 1.6]); } }
-    const dm = new T.InstancedMesh(new T.PlaneGeometry(1, 1), new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8 }), inst.length); const o = new T.Object3D(); dm.receiveShadow = true;
-    inst.forEach((d, i) => { o.position.set(d[0], 0.035, d[1]); o.rotation.set(-Math.PI / 2, 0, d[2] ? Math.PI / 2 : 0); o.scale.set(d[3], d[4], 1); o.updateMatrix(); dm.setMatrixAt(i, o.matrix); }); city.add(dm); }
-  const lots = [];
-  for (let i = -NB; i < NB; i++) for (let j = -NB; j < NB; j++) {
-    const bx = i * P, bz = j * P, dist = Math.hypot(bx - AVX, bz);
-    for (let a2 = 0; a2 < 2; a2++) for (let b2 = 0; b2 < 2; b2++) {
-      const x = bx - 3 + a2 * 6, z = bz - 3 + b2 * 6; if (Math.abs(x - AVX) < 7.5) continue; if (rnd() < 0.06) continue;
-      const fall = Math.max(0.3, 1 - dist / 120); const front = Math.abs(x - AVX) < 12 ? 1.25 : 1; const h = 4 + Math.pow(rnd(), 1.5) * 34 * fall * front;
-      lots.push({ x, z, w: 4.6 + rnd() * 0.8, d: 4.6 + rnd() * 0.8, h, glass: rnd() < 0.45 });
-    } }
-  const facade = (m, wall, glass) => { m.onBeforeCompile = (sh) => {
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec3 vWN;').replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvec4 wpp = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\nwpp = instanceMatrix * wpp;\n#endif\nwpp = modelMatrix * wpp; vWP = wpp.xyz; vWN = normalize(mat3(modelMatrix) * mat3(instanceMatrix) * objectNormal);');
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec3 vWN;').replace('#include <color_fragment>', '#include <color_fragment>\nfloat side = 1.0 - step(0.6, abs(vWN.y));\nfloat uu = abs(vWN.x) > 0.5 ? vWP.z : vWP.x;\nfloat fu = fract(uu / 1.5), fv = fract(vWP.y / 3.0);\nfloat win = step(0.14, fu) * step(fu, 0.86) * step(0.28, fv) * step(fv, 0.86) * step(2.2, vWP.y) * side;\ndiffuseColor.rgb = mix(vec3(' + wall + '), vec3(' + glass + '), win);\ndiffuseColor.rgb *= mix(0.78, 1.0, smoothstep(0.0, 7.0, vWP.y) * side + (1.0 - side));\n').replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, 0.12, win);');
-    }; return m; };
-  const wallA = '0.955, 0.962, 0.975', wallB = '0.90, 0.92, 0.95';
-  const bmA = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), facade(new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85, envMap: cenv, envMapIntensity: 0.6 }), wallA, '0.70, 0.78, 0.88'), lots.length);
-  const bmB = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), facade(new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5, metalness: 0.15, envMap: cenv, envMapIntensity: 1.0 }), wallB, '0.56, 0.68, 0.84'), lots.length);
-  [bmA, bmB].forEach((m) => { m.castShadow = true; m.receiveShadow = true; m.count = 0; city.add(m); });
-  { const o = new T.Object3D(); lots.forEach((l) => { const m = l.glass ? bmB : bmA; o.position.set(l.x, l.h / 2, l.z); o.scale.set(l.w, l.h, l.d); o.updateMatrix(); m.setMatrixAt(m.count++, o.matrix); }); }
-  { const ep = []; lots.forEach((l) => { const x0 = l.x - l.w / 2, x1 = l.x + l.w / 2, z0 = l.z - l.d / 2, z1 = l.z + l.d / 2, y1 = l.h + 0.01; ep.push(x0, y1, z0, x1, y1, z0, x0, y1, z1, x1, y1, z1, x0, y1, z0, x0, y1, z1, x1, y1, z0, x1, y1, z1); });
-    const eg = new T.BufferGeometry(); eg.setAttribute('position', new T.Float32BufferAttribute(ep, 3)); city.add(new T.LineSegments(eg, new T.LineBasicMaterial({ color: 0xaab4c3, transparent: true, opacity: 0.7 }))); }
-  // trees along the boulevard
-  { const tr = []; for (let z = -92; z <= 92; z += 7) { if (Math.abs(((z % P) + P) % P - P / 2) < 3.5) continue; tr.push([AVX - AVW / 2 - 1.6, z]); if (!(z > -22 && z < -6)) tr.push([AVX + AVW / 2 + 1.6, z]); }
-    const tm = new T.InstancedMesh(new T.IcosahedronGeometry(1.5, 1), new T.MeshStandardMaterial({ color: 0x9cc7a4, roughness: 0.9, flatShading: true }), tr.length);
-    const tk = new T.InstancedMesh(new T.CylinderGeometry(0.12, 0.16, 2.2, 6), new T.MeshStandardMaterial({ color: 0x8a7a68, roughness: 0.9 }), tr.length);
-    const o = new T.Object3D(); tr.forEach((p, i) => { const s3 = 0.85 + rnd() * 0.35; o.position.set(p[0], 2.9 * s3, p[1]); o.scale.set(s3, s3 * 1.15, s3); o.rotation.set(0, rnd() * 6, 0); o.updateMatrix(); tm.setMatrixAt(i, o.matrix); o.position.set(p[0], 1.1, p[1]); o.scale.set(1, 1, 1); o.updateMatrix(); tk.setMatrixAt(i, o.matrix); });
-    [tm, tk].forEach((m) => { m.castShadow = true; m.receiveShadow = true; city.add(m); }); }
-  // access points on rooftops along the boulevard
-  const front = lots.filter((l) => Math.abs(l.x - AVX) < 13 && Math.abs(l.z) < 58 && l.h > 7).sort((a2, b2) => a2.z - b2.z);
-  const roofAP = front.filter((l, i) => i % 2 === 0).slice(0, 14);
-  const blueM = new T.MeshStandardMaterial({ color: 0x2a46ff, emissive: 0x2a46ff, emissiveIntensity: 0.7, roughness: 0.4 });
-  const mastM = new T.MeshStandardMaterial({ color: 0x4a5262, roughness: 0.5, metalness: 0.5, envMap: cenv });
-  const aps = roofAP.map((l) => { const g = new T.Group(); const m = new T.Mesh(new T.CylinderGeometry(0.1, 0.14, 2.6, 10), mastM); m.position.y = 1.3; g.add(m); const h = new T.Mesh(new T.BoxGeometry(0.55, 1.1, 0.25), blueM); h.position.y = 2.7; h.rotation.y = l.x < AVX ? Math.PI / 2 : -Math.PI / 2; g.add(h); g.position.set(l.x + (l.x < AVX ? 1.6 : -1.6), l.h, l.z); g.traverse((o) => { o.castShadow = true; }); city.add(g); return V3(g.position.x, l.h + 2.9, l.z); });
-  // cars
-  const carMs = [0xffffff, 0xe7eaef, 0x2c323c, 0xb9c0cb, 0xffffff].map((c) => new T.MeshStandardMaterial({ color: c, roughness: 0.3, metalness: 0.35, envMap: cenv, envMapIntensity: 1.0 }));
-  const carHlM = new T.MeshStandardMaterial({ color: 0x2f4cff, roughness: 0.28, metalness: 0.35, envMap: cenv });
-  const glassM = new T.MeshStandardMaterial({ color: 0x18202e, roughness: 0.1, metalness: 0.6, envMap: cenv, envMapIntensity: 1.2 });
-  const wheelM = new T.MeshStandardMaterial({ color: 0x15171b, roughness: 0.8 });
-  const carGeo = new T.BoxGeometry(1.9, 0.7, 4.3), cabGeo = new T.BoxGeometry(1.66, 0.6, 2.3), whGeo = new T.CylinderGeometry(0.34, 0.34, 0.26, 14);
-  const mkCar = (mat) => { const g = new T.Group(); const b = new T.Mesh(carGeo, mat); b.position.y = 0.64; g.add(b); const c = new T.Mesh(cabGeo, glassM); c.position.set(0, 1.26, -0.25); g.add(c);
-    [[-0.95, 1.35], [0.95, 1.35], [-0.95, -1.35], [0.95, -1.35]].forEach((p) => { const w = new T.Mesh(whGeo, wheelM); w.rotation.z = Math.PI / 2; w.position.set(p[0], 0.34, p[1]); g.add(w); });
-    g.traverse((o) => { o.castShadow = true; }); city.add(g); return g; };
-  const platoon = [mkCar(carHlM), mkCar(carHlM), mkCar(carHlM)];
-  const traffic = [];
-  [[AVX + 4.4, 1], [AVX - 1.9, -1], [AVX - 4.4, -1], [AVX + 4.4, 1], [AVX - 1.9, -1], [AVX - 4.4, -1], [AVX + 4.4, 1], [AVX - 1.9, -1]].forEach((ln, k) => traffic.push({ g: mkCar(carMs[k % carMs.length]), axis: 0, lane: ln[0], dir: ln[1], off: rnd() * 200, v: 5 + rnd() * 3 }));
-  for (let k = 0; k < 14; k++) { const road = (Math.floor(rnd() * 10) - 5) * P + P / 2, dir = rnd() < 0.5 ? 1 : -1; traffic.push({ g: mkCar(carMs[k % carMs.length]), axis: 1, lane: road + dir * 1.05, dir, off: rnd() * 200, v: 5 + rnd() * 4 }); }
-  const roadPos = (c, t) => { const L = 2 * NB * P + 40; const s2 = (((c.off + t * c.v) % L) + L) % L - L / 2; return c.axis ? V3(s2 * c.dir, 0, c.lane) : V3(c.lane, 0, s2 * c.dir); };
-  // beams
-  const focusMat = beamMat(0x2340ff, false, 0.34), dimMat = beamMat(0x5d74ff, false, 0.14), v2xMat = beamMat(0xff2d3f, false, 0.55);
-  const fBeams = []; for (let i = 0; i < 5; i++) { const b = mkBeam(focusMat, 0.085); city.add(b); fBeams.push(b); }
-  const dBeams = traffic.map(() => { const b = mkBeam(dimMat, 0.06); city.add(b); return b; });
-  const vBeams = [mkBeam(v2xMat, 0.1), mkBeam(v2xMat, 0.1)]; vBeams.forEach((b) => city.add(b));
-  const focusRing = new T.Mesh(new T.RingGeometry(2.0, 2.45, 56), new T.MeshBasicMaterial({ color: 0xff2d3f, transparent: true, depthWrite: false, side: T.DoubleSide, toneMapped: false })); focusRing.rotation.x = -Math.PI / 2; city.add(focusRing);
-  const focusDisk = new T.Mesh(new T.CircleGeometry(1.9, 48), new T.MeshBasicMaterial({ color: 0xff2d3f, transparent: true, opacity: 0.18, depthWrite: false, toneMapped: false })); focusDisk.rotation.x = -Math.PI / 2; city.add(focusDisk);
-  const focusGlow = new T.Sprite(new T.SpriteMaterial({ map: glowTex, color: 0xff3a4c, transparent: true, depthWrite: false, toneMapped: false })); focusGlow.scale.setScalar(3.4); city.add(focusGlow);
-  // drone over the boulevard
-  const drone = new T.Group(); const rotors = [];
-  { const dk = new T.MeshStandardMaterial({ color: 0x23272f, roughness: 0.35, metalness: 0.6, envMap: cenv }); const body = new T.Mesh(new T.BoxGeometry(0.9, 0.3, 1.1), dk); drone.add(body);
-    [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach((p) => { const arm = new T.Mesh(new T.BoxGeometry(0.1, 0.08, 1.5), dk); arm.position.set(p[0] * 0.42, 0.05, p[1] * 0.42); arm.rotation.y = Math.atan2(p[0], p[1]); drone.add(arm); const hub = new T.Mesh(new T.CylinderGeometry(0.1, 0.1, 0.16, 10), dk); hub.position.set(p[0] * 0.82, 0.12, p[1] * 0.82); drone.add(hub); const rot = new T.Mesh(new T.CircleGeometry(0.55, 24), new T.MeshBasicMaterial({ color: 0x8ea3c7, transparent: true, opacity: 0.4, side: T.DoubleSide, depthWrite: false })); rot.rotation.x = -Math.PI / 2; rot.position.set(p[0] * 0.82, 0.21, p[1] * 0.82); drone.add(rot); rotors.push(rot); });
-    drone.traverse((o) => { o.castShadow = true; }); drone.scale.setScalar(1.6); city.add(drone); }
-  const droneBase = V3(AVX + 1.5, 15, 14);
-  const upMat = beamMat(0x5a78ff, false, 0.2); const upBeam = mkBeam(upMat, 0.12); city.add(upBeam);
-  const daMat = beamMat(0x2340ff, false, 0.32); const daBeam = mkBeam(daMat, 0.08); city.add(daBeam);
-  // MEC + XR user on the east sidewalk
-  const xrPos = V3(AVX + AVW / 2 + 2.2, 0, -14);
-  const mecLot = lots.filter((l) => l.x > AVX && Math.abs(l.x - AVX) < 13 && l.h > 6).sort((a2, b2) => Math.abs(a2.z + 14) - Math.abs(b2.z + 14))[0];
-  const mecPos = V3(mecLot.x - 1.2, mecLot.h, mecLot.z);
-  const mecM = new T.MeshStandardMaterial({ color: 0x2b3240, roughness: 0.45, metalness: 0.4, envMap: cenv });
-  const ledM = new T.MeshBasicMaterial({ color: 0x3a5bff, toneMapped: false });
-  const mec = new T.Group(); [0, 1].forEach((k) => { const r = new T.Mesh(new T.BoxGeometry(0.9, 1.7, 1.2), mecM); r.position.set(0, 0.85, k * 1.35 - 0.65); mec.add(r); const led = new T.Mesh(new T.BoxGeometry(0.02, 0.06, 0.9), ledM); led.position.set(-0.46, 1.3, k * 1.35 - 0.65); mec.add(led); }); mec.position.copy(mecPos); mec.traverse((o) => { o.castShadow = true; }); city.add(mec);
-  const person = new T.Group(); { const pw = new T.MeshStandardMaterial({ color: 0x1d2230, roughness: 0.6 }); const sk = new T.MeshStandardMaterial({ color: 0xe9d3c2, roughness: 0.7 }); const jk = new T.MeshStandardMaterial({ color: 0x2b3550, roughness: 0.65 }); const body = new T.Mesh(new T.CylinderGeometry(0.27, 0.22, 0.95, 16), jk); [-1, 1].forEach((sd) => { const arm = new T.Mesh(new T.CylinderGeometry(0.075, 0.065, 0.8, 10), jk); arm.position.set(sd * 0.34, 1.12, 0.08); arm.rotation.x = -0.35; person.add(arm); }); body.position.y = 1.12; person.add(body); const legs = new T.Mesh(new T.CylinderGeometry(0.22, 0.17, 0.66, 12), pw); legs.position.y = 0.33; person.add(legs); const head = new T.Mesh(new T.SphereGeometry(0.2, 20, 14), sk); head.position.y = 1.8; person.add(head); const hs = new T.Mesh(new T.BoxGeometry(0.36, 0.15, 0.18), new T.MeshStandardMaterial({ color: 0x1f3bff, emissive: 0x1f3bff, emissiveIntensity: 0.6, metalness: 0.3, roughness: 0.3 })); hs.position.set(0, 1.82, 0.16); person.add(hs); person.traverse((o) => { o.castShadow = true; }); }
-  person.position.copy(xrPos); person.rotation.y = -Math.PI / 2; city.add(person);
-  const holo = (() => { const g = new T.TorusKnotGeometry(0.34, 0.11, 220, 18, 2, 3); const p = g.attributes.position; const n = p.count, a3 = new Float32Array(n * 3); for (let i = 0; i < n; i++) { a3[i * 3] = p.getX(i) + (rnd() - 0.5) * 0.05; a3[i * 3 + 1] = p.getY(i) + (rnd() - 0.5) * 0.05; a3[i * 3 + 2] = p.getZ(i) + (rnd() - 0.5) * 0.05; } const bg = new T.BufferGeometry(); bg.setAttribute('position', new T.BufferAttribute(a3, 3)); return new T.Points(bg, new T.PointsMaterial({ color: 0x2340ff, size: 0.035, transparent: true, opacity: 0.95, toneMapped: false })); })();
-  holo.position.set(xrPos.x - 1.25, 1.75, xrPos.z - 0.2); city.add(holo);
-  const xrMat = beamMat(0x2340ff, false, 0.3); const xrBeam = mkBeam(xrMat, 0.035); city.add(xrBeam);
-  const xrHead = V3(xrPos.x, 1.85, xrPos.z);
-  const mecTop = V3(mecPos.x - 0.5, mecPos.y + 1.3, mecPos.z);
-  const lAP = mkLabel('CELL-FREE AP', '#1f3bff'), lFocus = mkLabel('BEAM FOCUS · ZERO-INTERFERENCE', '#ff2d3f'), lV2X = mkLabel('C-V2X PLATOON', '#ff2d3f'), lUAV = mkLabel('UAV · U2X', '#1f3bff'), lUp = mkLabel('NTN UPLINK → LEO', '#1f3bff'), lMEC = mkLabel('MEC SERVER', '#0B0D12'), lXR = mkLabel('XR · 3D POINT CLOUD', '#1f3bff');
-  [lAP, lFocus, lV2X, lUAV, lUp, lMEC, lXR].forEach((s3) => city.add(s3));
+  const cityW = buildCity(T, { renderer, pm, mkLabel, beamMat, mkBeam, placeBeam, glowTex, peopleUrl: U.people, onChange: () => { dirty = true; } });
 
   // =====================================================================
   // CAMERA PATHS
@@ -290,22 +195,6 @@ export function buildScene(THREE, canvas, opts) {
     else { pos = lerpV(a.pos, b.pos, u); if (pos.length() < 1.3) pos.setLength(1.3); }
     return { pos, tgt: lerpV(a.tgt, b.tgt, u), up: lerpV(a.up, b.up, u).normalize() };
   };
-  const C = [
-    { p: 0.52, t: V3(8, 0, -6), d: 250, az: 18, el: 62 },
-    { p: 0.60, t: V3(8, 3, -8), d: 120, az: 9, el: 33 },
-    { p: 0.72, t: V3(8, 4, -4), d: 80, az: 7, el: 22 },
-    { p: 0.80, t: V3(8, 9, 2), d: 50, az: 8, el: 12 },
-    { p: 0.885, t: V3(13, 5, -10), d: 30, az: -8, el: 12 },
-    { p: 0.95, t: V3(14.9, 1.7, -15.5), d: 10.5, az: -16, el: 9 },
-    { p: 1.0, t: V3(14.9, 1.7, -15.5), d: 8.6, az: -30, el: 7 },
-  ];
-  const cityPose = (p) => {
-    let i = 0; while (i < C.length - 2 && p > C[i + 1].p) i++;
-    const a = C[i], b = C[i + 1], u = ss(a.p, b.p, p);
-    const tg = lerpV(a.t, b.t, u), d = a.d + (b.d - a.d) * u, az = (a.az + (b.az - a.az) * u) * d2r, el = (a.el + (b.el - a.el) * u) * d2r;
-    return { pos: tg.clone().add(V3(d * Math.cos(el) * Math.sin(az), d * Math.sin(el), d * Math.cos(el) * Math.cos(az))), tgt: tg, up: Y.clone() };
-  };
-
   // =====================================================================
   // FRAME
   // =====================================================================
@@ -315,6 +204,8 @@ export function buildScene(THREE, canvas, opts) {
     const p = prog, inCity = p >= 0.515;
     beamMats.forEach((m) => { m.uniforms.t.value = t; });
     if (!inCity) {
+      if (camera.near !== 0.004) { camera.near = 0.004; camera.far = 4000; camera.updateProjectionMatrix(); }
+      renderer.toneMappingExposure = 1.12;
       const pose = spacePose(p);
       camera.position.copy(pose.pos); camera.up.copy(pose.up); camera.lookAt(pose.tgt);
       camera.updateMatrixWorld();
@@ -340,36 +231,10 @@ export function buildScene(THREE, canvas, opts) {
       lbSat.material.opacity = narrow ? 0 : cv * (best.v && best.v.clone().project(camera).x < 0.4 ? 1 : 0); if (best.v) lbSat.position.copy(best.v);
       renderer.render(space, camera);
     } else {
-      const pose = cityPose(p);
-      camera.position.copy(pose.pos); camera.up.copy(pose.up); camera.lookAt(pose.tgt); camera.updateMatrixWorld();
-      const lead = ((((t * 6.5) % 110) + 110) % 110) - 70, lx = AVX + 1.9;
-      platoon.forEach((c, k) => { c.position.set(lx, 0, lead - k * 7.4); c.rotation.y = 0; });
-      traffic.forEach((c) => { c.g.position.copy(roadPos(c, t)); c.g.rotation.y = c.axis ? (c.dir > 0 ? Math.PI / 2 : -Math.PI / 2) : (c.dir > 0 ? 0 : Math.PI); });
-      const fp = V3(lx, 1.7, lead);
-      const near = aps.map((a2) => ({ a: a2, d: a2.distanceTo(fp) })).sort((x, y) => x.d - y.d);
-      fBeams.forEach((b2, k) => { b2.visible = !!near[k]; if (near[k]) placeBeam(b2, near[k].a, fp); });
-      traffic.forEach((c, k) => { const cp = c.g.position.clone(); cp.y = 1.4; const nn = aps.reduce((m, a2) => (a2.distanceTo(cp) < m.d ? { a: a2, d: a2.distanceTo(cp) } : m), { a: null, d: 1e9 }); dBeams[k].visible = nn.d < 45; if (nn.a) placeBeam(dBeams[k], nn.a, cp); });
-      const pr = (t * 0.9) % 1; focusRing.position.set(lx, 0.06, lead); focusRing.scale.setScalar(0.6 + pr * 1.2); focusRing.material.opacity = 0.95 * (1 - pr);
-      focusDisk.position.set(lx, 0.05, lead); focusGlow.position.copy(fp).add(V3(0, 0.3, 0));
-      vBeams.forEach((b2, k) => placeBeam(b2, V3(lx, 1.1, lead - k * 7.4 - 2.2), V3(lx, 1.1, lead - (k + 1) * 7.4 + 2.2)));
-      const dp = droneBase.clone().add(V3(Math.sin(t * 0.4) * 2.0, Math.sin(t * 1.3) * 0.35, Math.cos(t * 0.3) * 2.5));
-      drone.position.copy(dp); drone.rotation.y = Math.sin(t * 0.2) * 0.4; rotors.forEach((r, k) => { r.rotation.z = t * 25 + k; });
-      placeBeam(upBeam, dp.clone().add(V3(0, 0.5, 0)), dp.clone().add(V3(0, 300, 0)));
-      const da = aps.reduce((m, a2) => (a2.distanceTo(dp) < m.d ? { a: a2, d: a2.distanceTo(dp) } : m), { a: aps[0], d: 1e9 }).a;
-      placeBeam(daBeam, da, dp);
-      placeBeam(xrBeam, mecTop, xrHead);
-      holo.rotation.y = t * 0.5; holo.rotation.x = Math.sin(t * 0.3) * 0.2;
-      ledM.color.setHSL(0.64, 1, 0.45 + 0.15 * Math.sin(t * 6));
-      const g2 = ss(0.55, 0.6, p) * (1 - ss(0.73, 0.76, p)), g3 = ss(0.75, 0.79, p) * (1 - ss(0.86, 0.89, p)), g4 = ss(0.9, 0.94, p);
-      lAP.material.opacity = g2; lAP.position.copy(near[1] ? near[1].a : aps[0]).add(V3(0, 1.4, 0));
-      lFocus.material.opacity = g2; lFocus.position.copy(fp).add(V3(0, 2.6, 0));
-      lV2X.material.opacity = g3; lV2X.position.set(lx + 0.5, 2.8, lead - 9);
-      lUAV.material.opacity = g3; lUAV.position.copy(dp).add(V3(1.2, 0.4, 0));
-      lUp.material.opacity = g3; lUp.position.copy(dp).add(V3(0.5, 16, 0));
-      lMEC.material.opacity = g4; lMEC.position.copy(mecTop).add(V3(0, 1.0, 0));
-      lXR.material.opacity = g4; lXR.position.copy(holo.position).add(V3(-0.3, 1.0, 0));
-      const beamOp = ss(0.53, 0.6, p); focusMat.uniforms.op.value = beamOp; dimMat.uniforms.op.value = beamOp; v2xMat.uniforms.op.value = ss(0.7, 0.78, p); upMat.uniforms.op.value = ss(0.72, 0.8, p); daMat.uniforms.op.value = ss(0.72, 0.8, p); xrMat.uniforms.op.value = ss(0.85, 0.92, p);
-      renderer.render(city, camera);
+      if (camera.near !== 0.5) { camera.near = 0.5; camera.far = 9000; camera.updateProjectionMatrix(); }
+      renderer.toneMappingExposure = 0.96;
+      cityW.update(t, p, camera, narrow);
+      renderer.render(cityW.scene, camera);
     }
     dirty = false;
   };

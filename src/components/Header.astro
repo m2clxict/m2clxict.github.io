@@ -1,15 +1,10 @@
 ---
 import { u } from '../lib/url';
-interface Props { overlay?: boolean; current?: string }
+import { nav } from '../lib/nav';
+interface Props { overlay?: boolean; current?: string; path?: string }
 const { overlay = false, current = '' } = Astro.props;
-const links = [
-  ['about', 'About', '/#about'],
-  ['research', 'Research', '/research'],
-  ['projects', 'Projects', '/projects'],
-  ['publications', 'Publications', '/publications'],
-  ['people', 'People', '/people'],
-  ['news', 'News', '/news'],
-];
+const here = Astro.url.pathname.replace(/\/$/, '');
+const chev = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 ---
 <header class:list={['hdr', { overlay }]} id="hdr">
   <div class="wrap hdr-in">
@@ -21,7 +16,16 @@ const links = [
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
     </button>
     <nav class="nav" id="site-nav" aria-label="주 메뉴">
-      {links.map(([k, label, href]) => <a href={u(href)} aria-current={current === k ? 'page' : undefined}>{label}</a>)}
+      {nav.map((it) => it.sub ? (
+        <div class="dd">
+          <a class="top" href={u(it.href)} aria-current={current === it.key ? 'page' : undefined}>{it.label}<Fragment set:html={chev} /></a>
+          <div class="sub"><ul>
+            {it.sub.map((s) => <li><a href={u(s.href)} aria-current={u(s.href).replace(/\/$/, '') === here ? 'page' : undefined}>{s.label}</a></li>)}
+          </ul></div>
+        </div>
+      ) : (
+        <a class="top" href={u(it.href)} aria-current={current === it.key ? 'page' : undefined}>{it.label}</a>
+      ))}
       <a class="cta" href={u('/#join')}>Join Us</a>
     </nav>
   </div>
@@ -35,4 +39,5 @@ const links = [
     b.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
   });
   h?.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => { h.removeAttribute('data-open'); b?.setAttribute('aria-expanded', 'false'); }));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.activeElement instanceof HTMLElement && document.activeElement.closest('.dd')) document.activeElement.blur(); });
 </script>

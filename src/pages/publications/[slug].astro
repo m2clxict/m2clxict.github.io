@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageTop from '../../components/PageTop.astro';
+import SubNav from '../../components/SubNav.astro';
+import PubList from '../../components/PubList.astro';
+import { publications } from '../../lib/data';
+import { pubCats } from '../../lib/nav';
+export function getStaticPaths() {
+  return pubCats.map((c) => ({ params: { slug: c.slug } }));
+}
+const { slug } = Astro.params;
+const cat = pubCats.find((c) => c.slug === slug)!;
+const total = pubCats.reduce((n, c) => n + publications[c.key].length, 0);
+const items = [{ label: 'All', href: '/publications', count: total }, ...pubCats.map((c) => ({ label: c.name, href: `/publications/${c.slug}`, count: publications[c.key].length }))];
+---
+<Base title={cat.name} current="publications">
+  <PageTop label="Publications" title={cat.name}>
+    <SubNav items={items} label="논문·특허 분류" />
+  </PageTop>
+  <PubList only={cat.slug} />
+</Base>

@@ -1,0 +1,41 @@
+---
+import { u } from '../../lib/url';
+import '../../styles/people.css';
+import { professor as P } from '../../lib/data';
+import { initials } from '../../lib/text';
+const cv: [string, { k: string; v: string; s?: string }[]][] = [
+  ['Career', P.career.map((c) => ({ k: c.period, v: c.org }))],
+  ['Education', P.education.map((e) => ({ k: e.year, v: e.degree, s: e.school }))],
+  ['Awards', P.awards.map((a) => ({ k: a.date, v: a.title, s: a.by }))],
+  ['Membership', P.membership.map((m) => ({ k: `${m.since} –`, v: m.org }))],
+];
+---
+<section class="ppl section" id="professor">
+    <div class="wrap prof">
+      <div class="photo">
+        {P.photo ? <img src={u(P.photo)} alt={`${P.name_ko} 교수`} /> : <div class="ph" aria-hidden="true">{initials(P.name)}</div>}
+      </div>
+      <div>
+        <p class="label" style="color:var(--red)">Principal Investigator</p>
+        <h2 class="h-en" style="font-size:clamp(32px,3.6vw,48px)">{P.name}, {P.degree}</h2>
+        <p class="lead" style="margin-top:12px">{P.name_ko} 교수 · {P.title}</p>
+        <dl class="contact">
+          <div><dt>Email</dt><dd><a href={`mailto:${P.email}`}>{P.email}</a></dd></div>
+          {P.office && <div><dt>Office</dt><dd>{P.office}</dd></div>}
+          {P.office_hour && <div><dt>Office hour</dt><dd>{P.office_hour}</dd></div>}
+        </dl>
+      </div>
+    </div>
+    <div class="wrap cv">
+      {cv.map(([h, rows]) => (
+        <div class="cvb rv">
+          <h3 class="mono">{h}</h3>
+          <ul>{rows.map((r) => <li><span class="mono k">{r.k}</span><span>{r.v}{r.s && <small>{r.s}</small>}</span></li>)}</ul>
+        </div>
+      ))}
+      <details class="cvb act">
+        <summary><h3 class="mono">Activity</h3><span class="mono">{P.activity.length} items</span></summary>
+        <ul>{P.activity.map((a) => <li><span class="mono k">{a.period}</span><span>{a.role}</span></li>)}</ul>
+      </details>
+    </div>
+  </section>

@@ -8,11 +8,14 @@ export function initStage({ track, stage, canvas, base }) {
   const t0 = performance.now();
 
   const vars = (p, r) => {
-    const o = [1 - ss(0.05, 0.11, p), ss(0.15, 0.2, p) * (1 - ss(0.36, 0.41, p)), ss(0.57, 0.62, p) * (1 - ss(0.71, 0.75, p)), ss(0.76, 0.8, p) * (1 - ss(0.86, 0.89, p)), ss(0.91, 0.95, p)];
+    const o = [1 - ss(0.05, 0.11, p), ss(0.15, 0.2, p) * (1 - ss(0.36, 0.41, p)), ss(0.655, 0.685, p) * (1 - ss(0.765, 0.79, p)), ss(0.79, 0.815, p) * (1 - ss(0.875, 0.895, p)), ss(0.925, 0.955, p)];
     o.forEach((v, i) => stage.style.setProperty('--o' + i, v.toFixed(3)));
-    stage.style.setProperty('--veil', (ss(0.43, 0.505, p) * (1 - ss(0.525, 0.58, p))).toFixed(3));
+    // rail: NTN stays lit while the ground station is on screen
+    const gs = ss(0.545, 0.575, p) * (1 - ss(0.615, 0.64, p));
+    o.forEach((v, i) => stage.style.setProperty('--r' + i, (i === 1 ? Math.max(v, gs) : v).toFixed(3)));
+    stage.style.setProperty('--veil', (ss(0.43, 0.505, p) * (1 - ss(0.52, 0.555, p))).toFixed(3));
     root.style.setProperty('--dk', (1 - ss(0.49, 0.52, p)).toFixed(3));
-    root.style.setProperty('--hb', r.bottom < 90 ? '1' : '0');
+    root.style.setProperty('--hb', r.bottom < 90 || p > 0.515 ? '1' : '0');
   };
 
   const tick = (now) => {
@@ -38,7 +41,7 @@ export function initStage({ track, stage, canvas, base }) {
   Promise.all([import('three'), import('./scene.js'), document.fonts ? document.fonts.ready : Promise.resolve()]).then(([THREE, mod]) => {
     try {
       sc = mod.buildScene(THREE, canvas, {
-        urls: { day: base + '/textures/earth_day.jpg', night: base + '/textures/earth_night.png', spec: base + '/textures/earth_spec.jpg', clouds: base + '/textures/earth_clouds.png' },
+        urls: { day: base + '/textures/earth_day.jpg', night: base + '/textures/earth_night.png', spec: base + '/textures/earth_spec.jpg', clouds: base + '/textures/earth_clouds.png', people: base + '/models/people.json' },
       });
       canvas.style.opacity = '1';
     } catch (e) { console.warn('3D scene disabled:', e); }

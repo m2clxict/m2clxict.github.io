@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageTop from '../../components/PageTop.astro';
+import SubNav from '../../components/SubNav.astro';
+import PubList from '../../components/PubList.astro';
+import { publications } from '../../lib/data';
+import { pubCats } from '../../lib/nav';
+const total = pubCats.reduce((n, c) => n + publications[c.key].length, 0);
+const items = [{ label: 'All', href: '/publications', count: total }, ...pubCats.map((c) => ({ label: c.name, href: `/publications/${c.slug}`, count: publications[c.key].length }))];
+---
+<Base title="Publications" current="publications">
+  <PageTop label="Publications" title="Publications" lead="국제·국내 저널과 학회 논문, 국제·국내 특허 목록입니다. 분류를 고르거나 검색하세요.">
+    <SubNav items={items} label="논문·특허 분류" />
+  </PageTop>
+  <PubList />
+</Base>

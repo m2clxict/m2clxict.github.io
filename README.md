@@ -139,3 +139,10 @@ migration/           ← 옛 구글 사이트에서 옮겨 온 원문과 변환 
 - 3D: [three.js](https://threejs.org) (MIT)
 - 지구 텍스처: three.js 예제 저장소의 NASA 기반 이미지 (`public/textures/`)
 - 글꼴: Space Grotesk, Noto Sans KR (Google Fonts, SIL OFL)
+
+## 6. 메뉴와 3D 장면 고치기 (개발자용)
+
+- **상단 메뉴**: `src/lib/nav.ts` 한 파일에서 메뉴 순서·이름·하위 메뉴(Publications 6개, People 3개)를 바꿉니다.
+- **홈 3D 장면**: 우주 부분은 `src/scripts/scene.js`, 지상(위성 지상국·도시·차량·XR 광장)은 `src/scripts/city.js` 입니다. 장(章)별 문구는 `src/components/HomeHero.astro` 의 `chapters` 에 있습니다.
+- **사람 모델**(`public/models/people.json`): 외부 캐릭터를 쓰지 않고 `tools/build_people.py` 로 직접 만든 모델입니다. 옷 색 등을 바꾸려면 `PAL` 을 고치고 `pip install numpy scikit-image fast-simplification` 후 `python3 tools/build_people.py public/models/people.json` 을 실행하세요.
+- **어느 폴더에서나 열리는 미리보기 빌드**: `PREVIEW=1 npm run build && python3 tools/relativize.py preview-dist`

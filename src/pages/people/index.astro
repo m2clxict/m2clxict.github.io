@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageTop from '../../components/PageTop.astro';
+import SubNav from '../../components/SubNav.astro';
+import Professor from '../../components/people/Professor.astro';
+import Members from '../../components/people/Members.astro';
+import Alumni from '../../components/people/Alumni.astro';
+import { members, alumni } from '../../lib/data';
+const items = [{ label: 'All', href: '/people' }, { label: 'Professor', href: '/people/professor' }, { label: 'Members', href: '/people/members', count: members.length }, { label: 'Alumni', href: '/people/alumni', count: alumni.length }];
+---
+<Base title="People" current="people">
+  <PageTop label="People" title="People">
+    <SubNav items={items} label="구성원 분류" />
+  </PageTop>
+  <Professor />
+  <Members />
+  <Alumni />
+</Base>

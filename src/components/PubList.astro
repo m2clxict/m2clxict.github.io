@@ -1,19 +1,12 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageTop from '../components/PageTop.astro';
 import { publications, type Paper, type Patent } from '../lib/data';
+import { pubCats } from '../lib/nav';
 import { highlight } from '../lib/text';
-
-const papers: [string, string, Paper[]][] = [
-  ['intl-journals', 'International Journals', publications.intlJournals],
-  ['intl-conferences', 'International Conferences', publications.intlConferences],
-  ['dom-journals', 'Domestic Journals', publications.domJournals],
-  ['dom-conferences', 'Domestic Conferences', publications.domConferences],
-];
-const patents: [string, string, Patent[]][] = [
-  ['intl-patents', 'International Patents', publications.intlPatents],
-  ['dom-patents', 'Domestic Patents', publications.domPatents],
-];
+interface Props { only?: string }
+const { only } = Astro.props;
+const cats = pubCats.filter((c) => !only || c.slug === only);
+const papers = cats.filter((c) => c.kind === 'paper').map((c) => [c.slug, c.name, publications[c.key] as Paper[]] as [string, string, Paper[]]);
+const patents = cats.filter((c) => c.kind === 'patent').map((c) => [c.slug, c.name, publications[c.key] as Patent[]] as [string, string, Patent[]]);
 const byYear = <T,>(list: T[], y: (e: T) => string) => {
   const m = new Map<string, T[]>();
   list.forEach((e) => { const k = y(e); m.set(k, [...(m.get(k) || []), e]); });
@@ -21,23 +14,20 @@ const byYear = <T,>(list: T[], y: (e: T) => string) => {
 };
 const STATUS = { granted: ['등록', 'blue'], filed: ['출원', 'gray'], pct: ['PCT', 'red'] } as const;
 const q = (...s: (string | undefined | null | number)[]) => s.filter(Boolean).join(' ').toLowerCase();
+const single = cats.length === 1;
 ---
-<Base title="Publications" current="publications">
-  <PageTop label="Publications" title="Publications">
-    <nav class="tabs" aria-label="논문 분류">
-      {[...papers, ...patents].map(([id, name, list]) => <a href={`#${id}`}>{name} <span class="mono">{list.length}</span></a>)}
-    </nav>
-    <div class="search">
-      <label for="pubq" class="mono">SEARCH</label>
-      <input id="pubq" type="search" placeholder="제목, 저자, 학회·저널, 연도, 특허번호로 검색" autocomplete="off" />
-      <span class="mono count" aria-live="polite"></span>
-    </div>
-  </PageTop>
+<div class="wrap searchbar">
+  <div class="search">
+    <label for="pubq" class="mono">SEARCH</label>
+    <input id="pubq" type="search" placeholder={single ? `${cats[0].name}에서 제목, 저자, 연도로 검색` : '제목, 저자, 학회·저널, 연도, 특허번호로 검색'} autocomplete="off" />
+    <span class="mono count" aria-live="polite"></span>
+  </div>
+</div>
 
   {papers.map(([id, name, list], k) => (
-    <section class:list={['section', 'cat', { alt: k % 2 === 1 }]} id={id}>
+    <section class:list={['section', 'cat', { alt: !single && k % 2 === 1, one: single }]} id={id}>
       <div class="wrap">
-        <h2 class="h-en catt">{name} <span class="mono">{list.length}</span></h2>
+        {!single && <h2 class="h-en catt">{name} <span class="mono">{list.length}</span></h2>}
         {byYear(list, (p) => (p.status === 'under-review' ? 'Under review' : String(p.year ?? '—'))).map(([y, items]) => (
           <div class="yr" data-yr>
             <h3 class="mono">{y}</h3>
@@ -57,9 +47,9 @@ const q = (...s: (string | undefined | null | number)[]) => s.filter(Boolean).jo
   ))}
 
   {patents.map(([id, name, list], k) => (
-    <section class:list={['section', 'cat', { alt: k % 2 === 0 }]} id={id}>
+    <section class:list={['section', 'cat', { alt: !single && (papers.length + k) % 2 === 1, one: single }]} id={id}>
       <div class="wrap">
-        <h2 class="h-en catt">{name} <span class="mono">{list.length}</span></h2>
+        {!single && <h2 class="h-en catt">{name} <span class="mono">{list.length}</span></h2>}
         {byYear(list, (p) => p.date.slice(0, 4)).map(([y, items]) => (
           <div class="yr" data-yr>
             <h3 class="mono">{y}</h3>
@@ -78,7 +68,7 @@ const q = (...s: (string | undefined | null | number)[]) => s.filter(Boolean).jo
       </div>
     </section>
   ))}
-</Base>
+
 
 <script>
   const input = document.getElementById('pubq') as HTMLInputElement;
@@ -96,11 +86,9 @@ const q = (...s: (string | undefined | null | number)[]) => s.filter(Boolean).jo
 </script>
 
 <style>
-  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
-  .tabs a { padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; font: 500 14px/1 var(--en); }
-  .tabs a:hover { border-color: var(--ink); color: var(--ink); }
-  .tabs span { color: var(--mute); margin-left: 4px; }
-  .search { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 24px; }
+  .searchbar { padding-top: 32px; }
+  .cat.one { padding-top: 24px; }
+  .search { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
   .search label { font-size: 12px; letter-spacing: .16em; color: var(--mute); }
   .search input { flex: 1 1 320px; max-width: 560px; height: 48px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 10px; font: inherit; font-size: 16px; }
   .search input:focus { outline: none; border-color: var(--blue); }

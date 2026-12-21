@@ -1,0 +1,9 @@
+---
+import { u } from '../lib/url';
+interface Props { items: { label: string; href: string; count?: number }[]; label: string }
+const { items, label } = Astro.props;
+const here = Astro.url.pathname.replace(/\/$/, '');
+---
+<nav class="subnav" aria-label={label}>
+  {items.map((it) => <a href={u(it.href)} aria-current={u(it.href).replace(/\/$/, '') === here ? 'page' : undefined}>{it.label}{it.count != null && <span class="mono">{it.count}</span>}</a>)}
+</nav>

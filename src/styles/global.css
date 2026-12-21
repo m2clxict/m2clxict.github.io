@@ -57,19 +57,41 @@ img { max-width: 100%; display: block; }
 .brand .ict { color: rgb(calc(31 + 111 * var(--dk)), calc(59 + 103 * var(--dk)), 255); }
 .brand small { font-weight: 500; font-size: 12px; letter-spacing: .06em; opacity: .72; }
 .brand:hover { color: inherit; }
-.nav { display: flex; align-items: center; gap: clamp(14px, 2.2vw, 32px); }
+.nav { display: flex; align-items: center; gap: clamp(12px, 2vw, 30px); }
 .nav a { font: 500 15px/1 var(--en); color: inherit; }
 .nav a:hover { opacity: .7; color: inherit; }
-.nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 1.5px; }
+.nav .top { display: inline-flex; align-items: center; gap: 5px; padding: 10px 0; }
+.nav .top svg { opacity: .6; transition: transform .2s; }
+.nav .top[aria-current="page"] { text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 1.5px; }
 .nav .cta { padding: 11px 20px; border: 1.5px solid currentColor; border-radius: 999px; }
+.dd { position: relative; }
+.dd .sub { position: absolute; top: 100%; left: -18px; padding-top: 10px; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .18s, transform .18s, visibility 0s .18s; }
+.dd .sub ul { list-style: none; margin: 0; padding: 8px; min-width: 250px; background: #fff; border: 1px solid var(--line2); border-radius: 12px; box-shadow: 0 18px 40px -16px rgba(11, 13, 18, .28); }
+.dd .sub a { display: block; padding: 11px 12px; border-radius: 8px; color: var(--ink); font-size: 14.5px; }
+.dd .sub a:hover { background: var(--bg2); opacity: 1; color: var(--ink); }
+.dd .sub a[aria-current="page"] { color: var(--blue); font-weight: 600; }
+.dd:hover .sub, .dd:focus-within .sub { opacity: 1; visibility: visible; transform: none; transition: opacity .18s, transform .18s; }
+.dd:hover .top svg, .dd:focus-within .top svg { transform: rotate(180deg); }
 .menu-btn { display: none; width: 44px; height: 44px; border: 0; background: none; color: inherit; cursor: pointer; }
-@media (max-width: 820px) {
+@media (max-width: 900px) {
   .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
-  .nav { position: absolute; top: 76px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 8px var(--pad) 20px; background: #fff; color: var(--ink); border-bottom: 1px solid var(--line2); display: none; }
+  .nav { position: absolute; top: 76px; left: 0; right: 0; max-height: calc(100svh - 76px); overflow-y: auto; flex-direction: column; align-items: stretch; gap: 0; padding: 8px var(--pad) 24px; background: #fff; color: var(--ink); border-bottom: 1px solid var(--line2); display: none; }
   .hdr[data-open] .nav { display: flex; }
-  .nav a { padding: 16px 0; border-bottom: 1px solid var(--line2); font-size: 17px; }
-  .nav .cta { margin-top: 14px; text-align: center; border-radius: 999px; }
+  .nav .top { display: flex; padding: 16px 0; border-bottom: 1px solid var(--line2); font-size: 17px; }
+  .nav .top svg { display: none; }
+  .dd .sub { position: static; padding: 4px 0 10px; opacity: 1; visibility: visible; transform: none; transition: none; border-bottom: 1px solid var(--line2); }
+  .dd .sub ul { min-width: 0; padding: 0; border: 0; box-shadow: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .dd .sub a { padding: 10px 0 10px 14px; font-size: 15px; color: var(--ink2); }
+  .nav .cta { margin-top: 16px; text-align: center; border-radius: 999px; }
 }
+
+/* sub-page tabs */
+.subnav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+.subnav a { display: inline-flex; align-items: center; gap: 6px; padding: 10px 15px; border: 1px solid var(--line); border-radius: 999px; font: 500 14px/1 var(--en); color: var(--ink2); }
+.subnav a:hover { border-color: var(--ink); color: var(--ink); }
+.subnav a[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.subnav a span { color: var(--mute); font-size: 13px; }
+.subnav a[aria-current="page"] span { color: #B8C0CF; }
 
 /* sub-page title */
 .page-top { padding: 150px 0 56px; border-bottom: 1px solid var(--line2); }
