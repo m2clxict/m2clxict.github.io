@@ -103,6 +103,8 @@
 
 ## 4. 처음 한 번만: GitHub Pages 켜기
 
+> **정식 공개 전**에는 `src/layouts/Base.astro` 의 `LAUNCHED = false` 때문에 검색엔진에 노출되지 않습니다. 교수님 확인이 끝나 공개할 때 `true` 로 바꾸세요.
+
 저장소 **Settings → Pages → Build and deployment → Source** 를 **GitHub Actions** 로 바꿉니다. 이후 main 에 반영될 때마다 자동 배포됩니다.
 
 ### 학교 도메인(xict.mju.ac.kr) 연결

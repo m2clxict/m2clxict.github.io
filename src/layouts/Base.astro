@@ -11,6 +11,8 @@ const {
   current = '',
 } = Astro.props;
 const full = title ? `${title} | xICT Lab` : 'xICT Lab — Myongji University';
+// 정식 공개 전까지 검색엔진 노출을 막습니다. 공개할 때 true 로 바꾸세요.
+const LAUNCHED = false;
 ---
 <!doctype html>
 <html lang="ko">
@@ -19,6 +21,7 @@ const full = title ? `${title} | xICT Lab` : 'xICT Lab — Myongji University';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{full}</title>
     <meta name="description" content={description} />
+    {!LAUNCHED && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:title" content={full} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(u('/hero_poster.jpg'), Astro.site).href} />
