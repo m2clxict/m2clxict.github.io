@@ -13,14 +13,12 @@
 사이트 맨 아래 **관리자** 링크(또는 `https://m2clxict.github.io/admin/`)로 들어가면 뉴스·재학생·졸업생·논문·특허·과제와
 홈 첫 화면 문구·연구실 소개·교수님 정보·Research 페이지까지 양식에 맞춰 쓰고 사진도 끌어다 올릴 수 있습니다. 저장하면 GitHub 에 커밋되고 **1~2분 뒤** 사이트에 반영됩니다.
 
-- 로그인은 GitHub 계정으로 합니다. 이 저장소에 **Collaborator** 로 추가된 계정만 저장할 수 있습니다
-  (저장소 Settings → Collaborators → Add people).
-- 로그인 화면에서 **Sign In with Token**(토큰으로 로그인)을 고르고 GitHub 토큰을 붙여넣습니다. 토큰은 그 브라우저에만 저장됩니다.
-  - 저장소 주인(m2clxict) 계정: GitHub → Settings → Developer settings → **Fine-grained tokens** →
-    Repository access: *Only select repositories* → `m2clxict.github.io`, Permissions → **Contents: Read and write**.
-  - 다른 멤버(Collaborator) 계정: 남의 개인 계정 저장소에는 fine-grained 토큰을 쓸 수 없으므로
-    **Tokens (classic)** → scope 는 **public_repo** 만 체크. 만료일(예: 1년)을 꼭 정하세요.
-  - 토큰은 비밀번호와 같습니다. 메신저·메일로 주고받지 말고 각자 만드세요. 공용 PC 에서는 쓰고 나서 로그아웃하세요.
+- 로그인은 **아이디·비밀번호**로 합니다(GitHub 계정 불필요). 계정은 관리자가 **Administration → Users** 에서 만들어 줍니다.
+  - 로그인 서버: Sveltia CMS Additions, Cloudflare Worker `sveltia-cms-additions.m2cl-xict-ad5.workers.dev`
+    (Cloudflare 계정과 m2clxict GitHub 의 `sveltia-cms-additions` 저장소). 설정은 `public/admin/config.yml` 의 `auth_type`, `base_url`.
+  - 관리자 비밀값(ADMIN_SECRET)은 연구실 비밀번호 관리자에만 보관합니다. 관리자 비밀번호를 잊으면 로그인 화면 **Use Admin Secret** → **Reset Admin Password**.
+  - 사이트 주소가 바뀌면(예: xict.mju.ac.kr) **Administration → Domains** 에 새 주소를 추가해야 로그인됩니다.
+  - 연구실을 떠난 사람의 계정은 바로 지웁니다.
 - 로그인한 브라우저에서는 사이트 각 페이지 오른쪽 아래에 **연필 버튼**(소식 쓰기, 논문 추가 등)이 뜹니다. 누르면 그 페이지를 고치는 관리자 화면으로 바로 갑니다. 방문자에게는 보이지 않습니다.
 - 저장할 때마다 커밋이 하나씩 생깁니다. 형식이 틀리면 배포만 실패하고 사이트는 이전 상태로 남습니다(Actions 탭에 ❌).
 - 메뉴 구성, 디자인, 3D 장면은 관리자 페이지에서 바꿀 수 없습니다(6장, 개발자용).
