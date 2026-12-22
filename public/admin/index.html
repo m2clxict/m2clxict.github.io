@@ -12,8 +12,12 @@
     <script src="https://cdn.jsdelivr.net/npm/@sveltia/cms@5.16.0/dist/sveltia-cms.js"></script>
     <script>
       // 관리자 모드 표시: 이 페이지를 연 뒤 3시간 동안 사이트에 연필 버튼이 뜹니다(열려 있는 동안 계속 연장).
-      const mark = () => { try { localStorage.setItem('xict-admin-mode', String(Date.now())); } catch (e) {} };
-      mark(); setInterval(mark, 60000);
+      // 로그아웃하면(로그인 정보가 사라지면) 관리자 모드도 바로 끕니다.
+      const mark = () => { try {
+        if (localStorage.getItem('sveltia-cms.user')) localStorage.setItem('xict-admin-mode', String(Date.now()));
+        else localStorage.removeItem('xict-admin-mode');
+      } catch (e) {} };
+      mark(); setInterval(mark, 5000);
     </script>
   </body>
 </html>

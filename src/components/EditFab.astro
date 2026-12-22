@@ -36,19 +36,23 @@ const label = route ? route[1] : '관리자';
 </div>
 <script>
   // 연필 버튼은 "관리자 모드"일 때만 보입니다:
-  //  1) 관리자 페이지에 로그인되어 있고(localStorage 'sveltia-cms.user' 에 로그인 정보가 있음 — 값은 쓰지 않고 있는지만 봄)
+  //  1) 관리자 페이지에 로그인되어 있고(localStorage 'sveltia-cms.user' 에 로그인 정보가 있음 — 토큰이 있는지만 확인하고, 쓰거나 보내지 않음)
   //  2) 최근 3시간 안에 /admin 을 열었음(관리자 페이지가 'xict-admin-mode' 에 시각을 남김)
   // X 를 누르면 관리자 모드가 꺼지고, 다시 /admin 에 들어가면 켜집니다.
   const KEY = 'xict-admin-mode', TTL = 3 * 60 * 60 * 1000;
-  try {
-    const user = JSON.parse(localStorage.getItem('sveltia-cms.user') || 'null');
-    const at = Number(localStorage.getItem(KEY) || 0);
-    const w = document.querySelector<HTMLElement>('.efab-w');
-    if (w && user && typeof user.token === 'string' && user.token && Date.now() - at < TTL) {
-      w.removeAttribute('hidden');
-      w.querySelector('.efab-x')?.addEventListener('click', () => { try { localStorage.removeItem(KEY); } catch {} w.setAttribute('hidden', ''); });
-    }
-  } catch {}
+  const w = document.querySelector<HTMLElement>('.efab-w');
+  const on = () => {
+    try {
+      const user = JSON.parse(localStorage.getItem('sveltia-cms.user') || 'null');
+      const at = Number(localStorage.getItem(KEY) || 0);
+      return !!(user && typeof user.token === 'string' && user.token && Date.now() - at < TTL);
+    } catch { return false; }
+  };
+  const sync = () => w?.toggleAttribute('hidden', !on());
+  sync();
+  // 다른 탭에서 로그아웃하거나 관리자 모드를 끄면, 열려 있는 페이지에서도 바로 사라집니다.
+  window.addEventListener('storage', (e) => { if (!e.key || e.key === KEY || e.key === 'sveltia-cms.user') sync(); });
+  w?.querySelector('.efab-x')?.addEventListener('click', () => { try { localStorage.removeItem(KEY); } catch {} sync(); });
 </script>
 <style>
   .efab-w { position: fixed; z-index: 60; right: 24px; bottom: 24px; display: flex; align-items: center; box-shadow: 0 8px 26px rgba(17, 20, 26, .28); }
