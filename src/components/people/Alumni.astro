@@ -6,7 +6,7 @@ import { professor as P, alumni } from '../../lib/data';
 <section class="ppl section" id="alumni">
     <div class="wrap">
       <div class="head-row"><div><p class="label">Alumni</p><h2 class="h-en">Alumni</h2></div><span class="mono" style="color:var(--mute)">{alumni.length} alumni</span></div>
-      <p class="lead" style="margin-bottom:32px">졸업생 여러분, 현재 소속과 연락처를 <a href={`mailto:${P.email}`} style="color:var(--blue)">{P.email}</a> 로 알려 주세요. 명단에 빠진 분이 있다면 함께 알려 주시기 바랍니다.</p>
+      <p class="lead" style="margin-bottom:32px">졸업생 여러분, 현재 소속과 연락처를 <a href={`mailto:${P.email}`} style="color:var(--blue-t)">{P.email}</a> 로 알려 주세요. 명단에 빠진 분이 있다면 함께 알려 주시기 바랍니다.</p>
       <ul class="alum">
         {alumni.map((a) => <li><b>{a.name}</b><span>{a.affiliation || '—'}</span>{(a.degree || a.year) && <small class="mono">{[a.degree, a.year].filter(Boolean).join(' · ')}</small>}</li>)}
       </ul>

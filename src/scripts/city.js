@@ -475,7 +475,7 @@ export function buildCity(T, H) {
   inst(lampGeo, metal, lamps, (o, l) => { o.position.set(l[0], 0.15, l[1]); o.rotation.y = l[2] > 0 ? -Math.PI / 2 : Math.PI / 2; }).castShadow = true;
   // small-cell radios (Cell-Free APs) on poles
   const apGeo = merge([box(0.34, 0.62, 0.26, 0, 0, 0.18), box(0.08, 0.1, 0.12, 0, 0, 0.02)]);
-  const apLed = new T.MeshBasicMaterial({ color: lin(0x2b4bff), toneMapped: false });
+  const apLed = new T.MeshBasicMaterial({ color: lin(0x64A4DE), toneMapped: false });
   inst(apGeo, whiteP, aps, (o, a) => { o.position.copy(a); o.rotation.y = a.x > 0 ? -Math.PI / 2 : Math.PI / 2; }).castShadow = true;
   inst(box(0.36, 0.05, 0.02), apLed, aps, (o, a) => { o.position.set(a.x - Math.sign(a.x) * 0.32, a.y + 0.2, a.z); o.rotation.y = Math.PI / 2; });
   // traffic signals
@@ -527,7 +527,7 @@ export function buildCity(T, H) {
     list.forEach((v, i) => paint.instanceColor.setXYZ(i, v.col.r, v.col.g, v.col.b));
     vmesh[k] = { list, ms: [paint, mk2(merge(d.glass), vglassM, true), mk2(merge(d.dark), vdarkM, true), mk2(merge([fr, re]), lampM)] };
   });
-  const lidar = new T.InstancedMesh(merge([cyl(0.16, 0.18, 0.14, 16, 0, 1.79, -0.2), tint(cyl(0.165, 0.165, 0.05, 16, 0, 1.8, -0.2), 0x2b4bff)]), new T.MeshStandardMaterial({ vertexColors: true, color: lin(0x22252a), roughness: 0.3, metalness: 0.5 }), 3);
+  const lidar = new T.InstancedMesh(merge([cyl(0.16, 0.18, 0.14, 16, 0, 1.79, -0.2), tint(cyl(0.165, 0.165, 0.05, 16, 0, 1.8, -0.2), 0x64A4DE)]), new T.MeshStandardMaterial({ vertexColors: true, color: lin(0x22252a), roughness: 0.3, metalness: 0.5 }), 3);
   lidar.frustumCulled = false; scene.add(lidar);
   const vblob = new T.InstancedMesh(planeGeo, new T.MeshBasicMaterial({ color: 0x000000, map: softTex, transparent: true, opacity: 0.5, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 }), allV.length);
   vblob.frustumCulled = false; vblob.renderOrder = 1; scene.add(vblob);
@@ -587,7 +587,7 @@ export function buildCity(T, H) {
       const m = new T.Mesh(new T.PlaneGeometry(L, 2.3), fm.clone()); m.material.map = t; m.position.set((a + c) / 2, 1.2, (b + d) / 2); m.rotation.y = Math.atan2(-(d - b), c - a); gsGroup.add(m);
     });
   }
-  const feedMat = beamMat(0x3c5bff, false, 0.26);
+  const feedMat = beamMat(0x64A4DE, false, 0.26);
   const feeds = dishes.map((ds) => { const b = mkBeam(feedMat, ds.D * 0.06); scene.add(b); return b; });
   const feedLines = () => dishes.map((ds, i) => { ds.elv.updateWorldMatrix(true, false); const a = ds.elv.localToWorld(V3(0, ds.D * 0.5, 0)); const dir = ds.elv.localToWorld(V3(0, 1000, 0)).sub(ds.elv.localToWorld(V3(0, 0, 0))).normalize(); placeBeam(feeds[i], a, a.clone().addScaledVector(dir, 1400)); return a; });
 
@@ -603,8 +603,8 @@ export function buildCity(T, H) {
     const cam = new T.Mesh(new T.SphereGeometry(0.1, 16, 10), gr); cam.position.set(0, -0.2, 0.35); drone.add(cam);
     drone.traverse((o) => { if (o.isMesh) o.castShadow = true; }); drone.scale.setScalar(1.5); scene.add(drone); }
   const droneBase = V3(-4, 26, -38);
-  const upMat = beamMat(0x5a78ff, false, 0.2); const upBeam = mkBeam(upMat, 0.16); scene.add(upBeam);
-  const daMat = beamMat(0x2340ff, false, 0.32); const daBeam = mkBeam(daMat, 0.07); scene.add(daBeam);
+  const upMat = beamMat(0x64A4DE, false, 0.2); const upBeam = mkBeam(upMat, 0.16); scene.add(upBeam);
+  const daMat = beamMat(0x4A93D6, false, 0.32); const daBeam = mkBeam(daMat, 0.07); scene.add(daBeam);
 
   // ---------------------------------------------------------------- XR plaza: smart pole, MEC, robot, bus stop, benches
   const XR = V3(31.2, 0.155, 32.0), HOLO = V3(31.0, 0.155, 28.3);
@@ -618,7 +618,7 @@ export function buildCity(T, H) {
     pole.traverse((o) => { if (o.isMesh) o.castShadow = true; }); }
   const smallCell = V3(39.4, 6.9, 25.4);
   const mec = new T.Group(); mec.position.set(37.2, 0.155, 26.6); scene.add(mec);
-  const mecLed = new T.MeshBasicMaterial({ color: lin(0x2b4bff), toneMapped: false });
+  const mecLed = new T.MeshBasicMaterial({ color: lin(0x64A4DE), toneMapped: false });
   { const vent = canvasTex(128, 256, (g, w, h) => { g.fillStyle = '#8f969e'; g.fillRect(0, 0, w, h); g.fillStyle = '#6d737a'; for (let y = 20; y < 120; y += 9) g.fillRect(16, y, w - 32, 4); g.fillStyle = '#c4c9cf'; g.fillRect(8, 150, w - 16, 3); }, true);
     const cm = new T.MeshStandardMaterial({ color: lin(0x9aa1a9), roughness: 0.5, metalness: 0.4, envMap: cenv }), vm = new T.MeshStandardMaterial({ map: vent, roughness: 0.5, metalness: 0.4, envMap: cenv });
     const cab = new T.Mesh(new T.BoxGeometry(1.0, 1.75, 0.7), [cm, cm, cm, cm, vm, cm]); cab.position.y = 0.875; cab.rotation.y = -Math.PI / 2; mec.add(cab);
@@ -649,9 +649,9 @@ export function buildCity(T, H) {
   // ---------------------------------------------------------------- people (asset: people.json, built by tools/build_people.py)
   const holoMat = new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.NormalBlending, uniforms: { t: { value: 0 }, op: { value: 1 } },
     vertexShader: 'uniform float t; varying float vY; void main(){ vY = position.y; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = clamp(2.1 * (9.0 / -mv.z), 1.0, 4.0); gl_Position = projectionMatrix * mv; }',
-    fragmentShader: 'uniform float t; uniform float op; varying float vY; void main(){ vec2 c = gl_PointCoord - 0.5; if (dot(c, c) > 0.25) discard; float scan = 0.55 + 0.45 * smoothstep(0.0, 0.08, abs(fract(vY * 1.4 - t * 0.6) - 0.5)); gl_FragColor = vec4(vec3(0.16, 0.42, 1.0) * (0.85 + 0.4 * scan), op * (0.38 + 0.4 * scan)); }' });
-  const holoBase = new T.Mesh(new T.RingGeometry(0.62, 0.72, 64).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: lin(0x2b4bff), transparent: true, opacity: 0.9, toneMapped: false })); holoBase.position.copy(HOLO).add(V3(0, 0.02, 0)); scene.add(holoBase);
-  const holoDisc = new T.Mesh(new T.CircleGeometry(0.62, 64).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: lin(0x2b4bff), transparent: true, opacity: 0.12, depthWrite: false })); holoDisc.position.copy(HOLO).add(V3(0, 0.018, 0)); scene.add(holoDisc);
+    fragmentShader: 'uniform float t; uniform float op; varying float vY; void main(){ vec2 c = gl_PointCoord - 0.5; if (dot(c, c) > 0.25) discard; float scan = 0.55 + 0.45 * smoothstep(0.0, 0.08, abs(fract(vY * 1.4 - t * 0.6) - 0.5)); gl_FragColor = vec4(vec3(0.2, 0.5, 0.86) * (0.85 + 0.4 * scan), op * (0.38 + 0.4 * scan)); }' });
+  const holoBase = new T.Mesh(new T.RingGeometry(0.62, 0.72, 64).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: lin(0x64A4DE), transparent: true, opacity: 0.9, toneMapped: false })); holoBase.position.copy(HOLO).add(V3(0, 0.02, 0)); scene.add(holoBase);
+  const holoDisc = new T.Mesh(new T.CircleGeometry(0.62, 64).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: lin(0x64A4DE), transparent: true, opacity: 0.12, depthWrite: false })); holoDisc.position.copy(HOLO).add(V3(0, 0.018, 0)); scene.add(holoDisc);
   let holo = null, user = null;
   const headset = new T.Group();
   { const shell = new T.MeshStandardMaterial({ color: lin(0xf2f3f4), roughness: 0.32, metalness: 0.05, envMap: cenv });
@@ -708,22 +708,22 @@ export function buildCity(T, H) {
   if (peopleUrl) loadPeople();
 
   // ---------------------------------------------------------------- beams, labels
-  const focusMat = beamMat(0x2340ff, false, 0.45), dimMat = beamMat(0x5d74ff, false, 0.16), v2xMat = beamMat(0xff2d3f, false, 0.6);
+  const focusMat = beamMat(0x4A93D6, false, 0.45), dimMat = beamMat(0x64A4DE, false, 0.16), v2xMat = beamMat(0xff2d3f, false, 0.6);
   const fBeams = []; for (let i = 0; i < 6; i++) { const b = mkBeam(focusMat, 0.15); scene.add(b); fBeams.push(b); }
   const dBeams = []; for (let i = 0; i < 12; i++) { const b = mkBeam(dimMat, 0.06); scene.add(b); dBeams.push(b); }
   const vBeams = [mkBeam(v2xMat, 0.16), mkBeam(v2xMat, 0.16)]; vBeams.forEach((b) => scene.add(b));
   const focusRing = new T.Mesh(new T.RingGeometry(2.2, 2.7, 64), new T.MeshBasicMaterial({ color: 0xff2d3f, transparent: true, depthWrite: false, side: T.DoubleSide, toneMapped: false })); focusRing.rotation.x = -Math.PI / 2; scene.add(focusRing);
   const focusDisk = new T.Mesh(new T.CircleGeometry(2.1, 48), new T.MeshBasicMaterial({ color: 0xff2d3f, transparent: true, opacity: 0.16, depthWrite: false, toneMapped: false })); focusDisk.rotation.x = -Math.PI / 2; scene.add(focusDisk);
   const focusGlow = new T.Sprite(new T.SpriteMaterial({ map: glowTex, color: 0xff3a4c, transparent: true, depthWrite: false, toneMapped: false })); focusGlow.scale.setScalar(3.8); scene.add(focusGlow);
-  const xrMat = beamMat(0x2340ff, false, 0.32); const xrBeam = mkBeam(xrMat, 0.03); scene.add(xrBeam);
+  const xrMat = beamMat(0x4A93D6, false, 0.32); const xrBeam = mkBeam(xrMat, 0.03); scene.add(xrBeam);
   const robMat = beamMat(0xff2d3f, false, 0.45); const robBeam = mkBeam(robMat, 0.03); scene.add(robBeam);
   const mecMat = beamMat(0x0b0d12, false, 0.35); const mecBeam = mkBeam(mecMat, 0.025); scene.add(mecBeam);
   const L = {
-    gs: mkLabel('NTN GATEWAY · 위성 지상국', '#ff2d3f'), feed: mkLabel('FEEDER LINK → LEO', '#1f3bff'),
-    ap: mkLabel('CELL-FREE AP', '#1f3bff'), focus: mkLabel('BEAM FOCUS · ZERO-INTERFERENCE', '#ff2d3f'),
-    v2x: mkLabel('C-V2X PLATOON', '#ff2d3f'), uav: mkLabel('UAV · U2X', '#1f3bff'), up: mkLabel('NTN UPLINK → LEO', '#1f3bff'),
-    xr: mkLabel('XR USER · HMD', '#1f3bff'), holo: mkLabel('VOLUMETRIC VIDEO · POINT CLOUD', '#1f3bff'), rob: mkLabel('PHYSICAL AI · DELIVERY ROBOT', '#ff2d3f'),
-    mec: mkLabel('MEC · EDGE SERVER', '#0B0D12'), sc: mkLabel('SMALL CELL', '#1f3bff'),
+    gs: mkLabel('NTN GATEWAY · 위성 지상국', '#ff2d3f'), feed: mkLabel('FEEDER LINK → LEO', '#64A4DE'),
+    ap: mkLabel('CELL-FREE AP', '#64A4DE'), focus: mkLabel('BEAM FOCUS · ZERO-INTERFERENCE', '#ff2d3f'),
+    v2x: mkLabel('C-V2X PLATOON', '#ff2d3f'), uav: mkLabel('UAV · U2X', '#64A4DE'), up: mkLabel('NTN UPLINK → LEO', '#64A4DE'),
+    xr: mkLabel('XR USER · HMD', '#64A4DE'), holo: mkLabel('VOLUMETRIC VIDEO · POINT CLOUD', '#64A4DE'), rob: mkLabel('PHYSICAL AI · DELIVERY ROBOT', '#ff2d3f'),
+    mec: mkLabel('MEC · EDGE SERVER', '#0B0D12'), sc: mkLabel('SMALL CELL', '#64A4DE'),
   };
   Object.values(L).forEach((s) => scene.add(s));
 
@@ -806,7 +806,7 @@ export function buildCity(T, H) {
     const head = user ? user.localToWorld(headset.position.clone()) : XR.clone().add(V3(0, 1.62, 0));
     placeBeam(xrBeam, smallCell, head); placeBeam(robBeam, smallCell, robot.position.clone().add(V3(0, 0.8, 0))); placeBeam(mecBeam, V3(37.2, 1.75, 26.6), smallCell.clone().add(V3(0, -0.5, 0)));
     holoMat.uniforms.t.value = t; if (holo) holo.rotation.y = -0.5 + Math.sin(t * 0.25) * 0.06;
-    holoBase.scale.setScalar(1 + 0.04 * Math.sin(t * 3)); apLed.color.setHSL(0.64, 1, 0.45 + 0.12 * Math.sin(t * 5)); mecLed.color.setHSL(0.64, 1, 0.45 + 0.15 * Math.sin(t * 7));
+    holoBase.scale.setScalar(1 + 0.04 * Math.sin(t * 3)); apLed.color.setHSL(0.58, 0.65, 0.55 + 0.1 * Math.sin(t * 5)); mecLed.color.setHSL(0.58, 0.65, 0.55 + 0.12 * Math.sin(t * 7));
     // opacities by chapter
     const gGS = ss(0.545, 0.575, p) * (1 - ss(0.615, 0.64, p)), g2 = ss(0.655, 0.685, p) * (1 - ss(0.765, 0.79, p)), g3 = ss(0.79, 0.815, p) * (1 - ss(0.875, 0.895, p)), g4 = ss(0.925, 0.955, p);
     feedMat.uniforms.op.value = ss(0.53, 0.57, p) * (1 - ss(0.66, 0.7, p));

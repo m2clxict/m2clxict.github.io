@@ -1,0 +1,32 @@
+---
+import { u } from '../lib/url';
+interface Props { n: { date: string; category: string; title: string; detail?: string | null; link?: string | null; image?: string | null; alt?: string | null }; i?: number; detail?: boolean }
+const { n, i = 0, detail = false } = Astro.props;
+const CAT: Record<string, string> = { award: 'AWARD', grant: 'GRANT', conference: 'CONFERENCE', notice: 'NOTICE', paper: 'PAPER' };
+const date = n.date.split('-').join('. ');
+// 사진(image)이 없으면 연구 분야 그림 5장(3D 장면)을 순서대로 돌려 씁니다. 이웃한 카드끼리 겹치지 않습니다.
+const src = u(n.image || `/images/news/default-${(i % 5) + 1}.jpg`);
+const alt = n.image ? (n.alt || n.title) : '';
+---
+<article class="nc rv">
+  <p class="cat">{CAT[n.category]}</p>
+  <h3>{n.link ? <a href={n.link} target={n.link.startsWith('http') ? '_blank' : undefined} rel="noopener">{n.title}</a> : n.title}</h3>
+  {detail && n.detail && <p class="det">{n.detail}</p>}
+  <p class="date">{date}</p>
+  <div class="ph"><img src={src} alt={alt} loading="lazy" decoding="async" /></div>
+</article>
+<style>
+  .nc { position: relative; display: flex; flex-direction: column; min-width: 0; padding-top: 22px; border-top: 2px solid var(--ink); }
+  .cat { margin: 0; font: 700 13px/1 var(--en); letter-spacing: .04em; color: var(--ink); }
+  h3 { margin: 22px 0 0; font-size: 19px; font-weight: 500; line-height: 1.55; letter-spacing: -.02em; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  h3 a { color: inherit; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s; }
+  h3 a::after { content: ""; position: absolute; inset: 0; }
+  .nc:hover h3 a { background-size: 100% 1px; }
+  .det { margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: var(--mute); }
+  .date { margin: 14px 0 0; font: 500 14px/1 var(--en); color: var(--mute); }
+  .ph { margin-top: auto; padding-top: 28px; }
+  .ph img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--bg2); transition: transform .5s ease; }
+  .ph { overflow: hidden; }
+  .nc:hover .ph img { transform: scale(1.035); }
+  @media (prefers-reduced-motion: reduce) { .ph img, h3 a { transition: none; } }
+</style>

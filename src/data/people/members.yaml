@@ -8,6 +8,7 @@
   since: "2023.03"
   interests: [6G/B6G, AI/ML, 3D Streaming, XR, Link Adaptation]
   email: thalsi@mju.ac.kr
+  contact: true        # 홈 Join Us 에 문의 연락처로 표시
   photo: ""
 
 - id: kim-jeonghyun

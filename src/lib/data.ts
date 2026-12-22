@@ -122,6 +122,7 @@ export const members = load(
     program: z.enum(['phd', 'integrated', 'ms', 'undergrad']),
     department: opt, since: z.union([z.string(), z.number()]).optional().nullable().transform((v) => (v ? String(v) : undefined)),
     interests: z.array(str).default([]), email: opt, photo: opt,
+    contact: z.boolean().optional(), // true 이면 홈 Join Us 에 연락처로 표시
   })),
 );
 export const alumni = load(
@@ -138,6 +139,8 @@ export const news = load(
     title: str.min(1),
     detail: opt,
     link: opt,
+    image: opt, // 예: /images/news/2026-06-ksic.jpg (public/images/news/ 에 사진을 넣고 경로를 적습니다)
+    alt: opt, // 사진 설명(시각장애인용). 없으면 제목을 씁니다.
   })),
 ).sort((a, b) => b.date.localeCompare(a.date));
 

@@ -68,7 +68,7 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
   .two { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 32px 72px; }
   .two > .label { align-self: start; }
   .name { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .nm { display: flex; flex-direction: column; gap: 6px; padding: 28px 24px; border: 1px solid var(--line2); border-radius: 12px; background: #fff; }
+  .nm { display: flex; flex-direction: column; gap: 6px; padding: 28px 24px; border: 1px solid var(--line2); border-radius: 0; background: #fff; }
   .nm b { font: 700 clamp(44px, 5vw, 72px)/1 var(--en); letter-spacing: -.03em; color: var(--blue); }
   .nm:first-child b { color: var(--red); }
   .nm .en { margin-top: 10px; font: 600 18px/1.3 var(--en); }
@@ -80,7 +80,7 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
   .dirs { list-style: none; margin: 0; padding: 0; }
   .dirs li { display: flex; gap: 24px; align-items: baseline; padding: 20px 0; border-top: 1px solid var(--line2); }
   .dirs li:last-child { border-bottom: 1px solid var(--line2); }
-  .dirs span { color: var(--blue); font-size: 14px; }
+  .dirs span { color: var(--blue-t); font-size: 14px; }
   .dirs b { font: 600 clamp(18px, 1.8vw, 22px)/1.4 var(--en); }
   .contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 32px 40px; align-items: start; }
   .contact h3 { margin: 0 0 10px; font-size: 12px; letter-spacing: .16em; color: var(--mute); }

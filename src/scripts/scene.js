@@ -38,7 +38,7 @@ export function buildScene(THREE, canvas, opts) {
     g.fillStyle = dark ? '#FFFFFF' : '#0B0D12'; g.textBaseline = 'middle'; g.fillText(text, 40, h / 2 + 1);
     const tx = new T.CanvasTexture(c); tx.encoding = T.sRGBEncoding; tx.minFilter = T.LinearFilter; tx.generateMipmaps = false;
     const m = new T.SpriteMaterial({ map: tx, transparent: true, depthTest: false, depthWrite: false, sizeAttenuation: false, toneMapped: false });
-    const s = new T.Sprite(m); s.center.set(-0.08, 0.5); s.renderOrder = 999; s.userData = { w, h }; labels.push(s); return s;
+    const s = new T.Sprite(m); s.center.set(-0.08, 0.5); s.renderOrder = 999; s.userData = { w, h }; if (opts.hideLabels) s.visible = false; labels.push(s); return s;
   };
   const sizeLabels = () => { const k = 2 * Math.tan(camera.fov * d2r / 2) / vh; labels.forEach((s) => s.scale.set(k * s.userData.w / 2, k * s.userData.h / 2, 1)); };
   const beamVS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
@@ -147,18 +147,18 @@ export function buildScene(THREE, canvas, opts) {
   const miniGeo = new T.BoxGeometry(0.007, 0.0035, 0.0035);
   const minis = new T.InstancedMesh(miniGeo, new T.MeshBasicMaterial({ color: 0xffffff }), NT); space.add(minis);
   const satGlowGeo = new T.BufferGeometry(); const sgp = new Float32Array(NT * 3); satGlowGeo.setAttribute('position', new T.BufferAttribute(sgp, 3));
-  const satGlowMat = new T.PointsMaterial({ size: 12, sizeAttenuation: false, map: glowTex, color: 0x9fb8ff, transparent: true, depthWrite: false, blending: T.AdditiveBlending, toneMapped: false });
+  const satGlowMat = new T.PointsMaterial({ size: 12, sizeAttenuation: false, map: glowTex, color: 0x9CC8EE, transparent: true, depthWrite: false, blending: T.AdditiveBlending, toneMapped: false });
   const satGlow = new T.Points(satGlowGeo, satGlowMat); satGlow.frustumCulled = false; space.add(satGlow);
-  const ringMat = new T.LineBasicMaterial({ color: 0x7f9bff, transparent: true, opacity: 0.25, depthWrite: false, toneMapped: false });
+  const ringMat = new T.LineBasicMaterial({ color: 0x7FB6E6, transparent: true, opacity: 0.25, depthWrite: false, toneMapped: false });
   const rings = new T.Group(); space.add(rings);
   for (let i = 0; i < NP; i++) { const raan = i * Math.PI / NP * 2 + 0.3, ps = []; for (let k = 0; k <= 160; k++) { const a = k / 160 * Math.PI * 2, x = Math.cos(a) * rO, y0 = Math.sin(a) * rO, y = y0 * Math.cos(inc), z = y0 * Math.sin(inc); ps.push(V3(x * Math.cos(raan) + z * Math.sin(raan), y, -x * Math.sin(raan) + z * Math.cos(raan))); } rings.add(new T.Line(new T.BufferGeometry().setFromPoints(ps), ringMat)); }
   const islGeo = new T.BufferGeometry(); const islP = new Float32Array(NT * 2 * 2 * 3); islGeo.setAttribute('position', new T.BufferAttribute(islP, 3));
-  const islMat = new T.LineBasicMaterial({ color: 0x7f9bff, transparent: true, opacity: 0.6, depthWrite: false, blending: T.AdditiveBlending, toneMapped: false });
+  const islMat = new T.LineBasicMaterial({ color: 0x7FB6E6, transparent: true, opacity: 0.6, depthWrite: false, blending: T.AdditiveBlending, toneMapped: false });
   const isl = new T.LineSegments(islGeo, islMat); isl.frustumCulled = false; space.add(isl);
   const gwMarker = new T.Sprite(new T.SpriteMaterial({ map: glowTex, color: 0xff4a5a, transparent: true, depthWrite: false, blending: T.AdditiveBlending, toneMapped: false })); gwMarker.position.copy(K).multiplyScalar(1.003); gwMarker.scale.setScalar(0.05); space.add(gwMarker);
-  const downMat = beamMat(0x8fb0ff, true, 0.22);
+  const downMat = beamMat(0x8EC0EA, true, 0.22);
   const downs = []; for (let i = 0; i < 5; i++) { const b = mkBeam(downMat, 0.0028); space.add(b); downs.push(b); }
-  const lbSat = mkLabel('LEO CONSTELLATION · ISL', '#7f9bff', true); space.add(lbSat);
+  const lbSat = mkLabel('LEO CONSTELLATION · ISL', '#7FB6E6', true); space.add(lbSat);
   const lbGw = mkLabel('NTN-GW · YONGIN, KOREA', '#ff4a5a', true); space.add(lbGw);
   lbGw.position.copy(K).multiplyScalar(1.004);
 

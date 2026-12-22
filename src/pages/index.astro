@@ -2,11 +2,14 @@
 import Base from '../layouts/Base.astro';
 import HomeHero from '../components/HomeHero.astro';
 import { u } from '../lib/url';
-import { research, news, stats, professor } from '../lib/data';
+import { research, news, stats, professor, members, programLabel } from '../lib/data';
+import NewsCard from '../components/NewsCard.astro';
 const ongoing = research.featured.filter((f) => f.status === 'ongoing');
 const latest = news.slice(0, 4);
-const CAT: Record<string, [string, string]> = { award: ['AWARD', 'red'], grant: ['GRANT', 'blue'], conference: ['CONFERENCE', 'gray'], notice: ['NOTICE', 'gray'], paper: ['PAPER', 'blue'] };
-const fmt = (d: string) => d.replace(/-/g, '.');
+const contacts = [
+  { name: professor.name_ko, role: '지도교수', email: professor.email },
+  ...members.filter((m) => m.contact && m.email).map((m) => ({ name: m.name, role: programLabel(m.program).ko, email: m.email! })),
+];
 const statement = [['우리는', 8], ['연결의', 12], ['한계를', 16], ['', 0], ['지능으로', 20], ['다시', 24], ['설계합니다.', 28]] as const;
 const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
 ---
@@ -65,20 +68,14 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="section alt news">
     <div class="wrap">
-      <div class="head-row">
-        <div><p class="label">News</p><h2 class="h-en">Latest News</h2></div>
-        <a class="more" href={u('/news')}>View all <Fragment set:html={arrow} /></a>
+      <div class="nhead">
+        <h2 class="h-en">News</h2>
+        <a class="vm" href={u('/news')}>VIEW MORE <span aria-hidden="true"><Fragment set:html={arrow} /></span></a>
       </div>
-      <div class="grid-auto" style="--min:260px">
-        {latest.map((n) => (
-          <article class="card rv">
-            <div class="ctop"><span class:list={['pill', CAT[n.category][1]]}>{CAT[n.category][0]}</span><span class="mono date">{fmt(n.date)}</span></div>
-            <h3>{n.title}</h3>
-            {n.detail && <p>{n.detail}</p>}
-          </article>
-        ))}
+      <div class="ngrid">
+        {latest.map((n, i) => <NewsCard n={n} i={i} />)}
       </div>
     </div>
   </section>
@@ -90,12 +87,26 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
         <h2>We are recruiting<br />students at all levels.</h2>
         <p class="jp">학부연구생 · 석사과정 · 박사과정 연구원을 모집합니다. 6G, AI/ML, 위성통신, XR 미디어에 관심이 있다면 언제든 연락 주세요.</p>
       </div>
-      <a class="btn mail" href={`mailto:${professor.email}`}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>{professor.email}</a>
+      <ul class="contacts">
+        {contacts.map((c) => (
+          <li><a href={`mailto:${c.email}`}><span class="who"><b>{c.name}</b><span>{c.role}</span></span><span class="em"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>{c.email}</span></a></li>
+        ))}
+      </ul>
     </div>
   </section>
 </Base>
 
 <style>
+  .nhead { display: flex; flex-direction: column; align-items: center; gap: 22px; margin-bottom: clamp(48px, 6vw, 80px); text-align: center; }
+  .nhead h2 { margin: 0; font: 400 clamp(48px, 6vw, 84px)/1 var(--en); letter-spacing: -.04em; }
+  .vm { display: inline-flex; align-items: center; gap: 10px; font: 600 15px/1 var(--en); color: var(--ink); }
+  .vm span { display: inline-flex; width: 24px; height: 24px; align-items: center; justify-content: center; border-radius: 50%; background: var(--ink); color: #fff; }
+  .vm span :global(svg) { width: 14px; height: 14px; }
+  .vm:hover { color: var(--blue-t); }
+  .vm:hover span { background: var(--blue-t); }
+  .ngrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; }
+  @media (max-width: 1080px) { .ngrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .ngrid { grid-template-columns: 1fr; } }
   .about { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 40px 72px; }
   .about > .label { align-self: start; }
   @media (max-width: 860px) { .about { grid-template-columns: 1fr; } }
@@ -107,7 +118,7 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
 
   .areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); column-gap: 40px; }
   .area { display: flex; flex-direction: column; gap: 18px; min-height: 230px; padding: 32px 24px 44px 0; border-top: 1px solid var(--line); }
-  .area .num { font: 600 15px/1 var(--en); color: var(--blue); }
+  .area .num { font: 600 15px/1 var(--en); color: var(--blue-t); }
   .area h3 { margin: 0; font: 500 26px/1.25 var(--en); letter-spacing: -.02em; }
   .area .chips { margin-top: auto; }
 
@@ -122,17 +133,18 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
   .pbody p { margin: 10px 0 0; font-size: 14px; line-height: 1.6; color: var(--mute); }
   .go { flex: none; width: 52px; height: 52px; border-radius: 50%; border: 1px solid #C9CED8; display: flex; align-items: center; justify-content: center; transition: background .2s; }
 
-  .card { display: flex; flex-direction: column; gap: 18px; min-height: 280px; padding: 28px; background: #fff; border: 1px solid var(--line2); border-radius: 8px; }
-  .ctop { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  .date { font-size: 14px; color: var(--mute); }
-  .card h3 { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.5; letter-spacing: -.02em; }
-  .card p { margin: auto 0 0; font-size: 14px; line-height: 1.6; color: var(--mute); }
 
-  .join { background: var(--blue); color: #fff; padding: clamp(80px, 9vw, 128px) 0; }
+  .join { background: var(--blue); color: var(--ink); padding: clamp(80px, 9vw, 128px) 0; }
   .jin { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 40px; }
-  .jl { margin: 0 0 24px; font: 600 13px/1 var(--en); letter-spacing: .16em; color: #DCE2FF; }
+  .jl { margin: 0 0 24px; font: 600 13px/1 var(--en); letter-spacing: .16em; color: #14263A; }
   .join h2 { margin: 0; font: 600 clamp(40px, 5vw, 72px)/1.04 var(--en); letter-spacing: -.04em; }
-  .jp { margin: 28px 0 0; max-width: 620px; font-size: 18px; line-height: 1.75; color: #E8ECFF; }
-  .mail { height: 60px; padding: 0 30px; background: #fff; color: var(--blue); font-size: 17px; }
-  .mail:hover { color: var(--blue); background: #E8ECFF; }
+  .jp { margin: 28px 0 0; max-width: 620px; font-size: 18px; line-height: 1.75; color: #14263A; }
+  .contacts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; flex: 0 1 420px; min-width: 0; }
+  .contacts a { display: flex; flex-direction: column; gap: 12px; padding: 22px 26px; background: var(--ink); color: #fff; }
+  .contacts a:hover { background: #fff; color: var(--ink); }
+  .who { display: flex; align-items: baseline; gap: 10px; font-size: 15px; }
+  .who b { font-size: 17px; }
+  .who span { font: 500 13px/1 var(--en); letter-spacing: .02em; opacity: .7; }
+  .em { display: flex; align-items: center; gap: 10px; font: 600 clamp(18px, 1.8vw, 22px)/1.2 var(--en); letter-spacing: -.01em; overflow-wrap: anywhere; }
+  .em svg { flex: none; }
 </style>

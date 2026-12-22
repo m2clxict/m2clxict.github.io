@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageTop from '../components/PageTop.astro';
+import NewsCard from '../components/NewsCard.astro';
 import { news } from '../lib/data';
-const CAT: Record<string, [string, string]> = { award: ['AWARD', 'red'], grant: ['GRANT', 'blue'], conference: ['CONFERENCE', 'gray'], notice: ['NOTICE', 'gray'], paper: ['PAPER', 'blue'] };
 const years = [...new Set(news.map((n) => n.date.slice(0, 4)))];
 ---
 <Base title="News" current="news">
@@ -12,18 +12,9 @@ const years = [...new Set(news.map((n) => n.date.slice(0, 4)))];
       {years.map((y) => (
         <div class="yr">
           <h2 class="mono">{y}</h2>
-          <ul>
-            {news.filter((n) => n.date.startsWith(y)).map((n) => (
-              <li class="rv">
-                <span class="mono d">{n.date.replace(/-/g, '.')}</span>
-                <div>
-                  <span class:list={['pill', CAT[n.category][1]]}>{CAT[n.category][0]}</span>
-                  <h3>{n.link ? <a href={n.link}>{n.title}</a> : n.title}</h3>
-                  {n.detail && <p>{n.detail}</p>}
-                </div>
-              </li>
-            ))}
-          </ul>
+          <div class="ngrid">
+            {news.filter((n) => n.date.startsWith(y)).map((n) => <NewsCard n={n} i={news.indexOf(n)} detail />)}
+          </div>
         </div>
       ))}
     </div>
@@ -31,14 +22,9 @@ const years = [...new Set(news.map((n) => n.date.slice(0, 4)))];
 </Base>
 
 <style>
-  .yr { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 0 24px; border-top: 1px solid var(--line); }
-  .yr h2 { margin: 0; padding-top: 26px; font-size: 22px; font-weight: 600; }
-  ul { list-style: none; margin: 0; padding: 0; }
-  li { display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 26px 0; border-bottom: 1px solid var(--line2); }
-  li:last-child { border-bottom: 0; }
-  .d { flex: 0 0 110px; font-size: 14px; color: var(--mute); padding-top: 4px; }
-  li > div { flex: 1 1 460px; min-width: 0; }
-  h3 { margin: 12px 0 0; font-size: 19px; line-height: 1.5; letter-spacing: -.015em; }
-  p { margin: 6px 0 0; color: var(--mute); line-height: 1.6; }
-  @media (max-width: 700px) { .yr { grid-template-columns: 1fr; } }
+  .yr + .yr { margin-top: clamp(56px, 7vw, 96px); }
+  .yr h2 { margin: 0 0 28px; font-size: 26px; font-weight: 600; }
+  .ngrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 24px; }
+  @media (max-width: 1080px) { .ngrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .ngrid { grid-template-columns: 1fr; } }
 </style>
