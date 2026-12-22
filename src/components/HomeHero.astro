@@ -3,7 +3,7 @@ import { u } from '../lib/url';
 // 스크롤 장면별 문구 — 수정하려면 이 배열만 고치면 됩니다. dark: 우주 배경(흰 글씨) 여부
 const chapters = [
   { n: '01', en: 'TN-NTN & SATELLITE', dark: true, title: '지상망이 닿지 않는 곳까지,<br>저궤도 위성이 잇습니다.', body: '3GPP NTN 기반 저궤도(LEO) 위성과 지상국을 연동합니다. 게이트웨이 간 초기 접속 부하 분산, 위성의 처리 부담을 줄이는 VNF-Split, 다중 위성·게이트웨이 네트워크 슬라이싱을 연구합니다.', tag: 'ETRI · LEO 위성 지상국 · 2025–2026' },
-  { n: '02', en: '6G/B6G & PHYSICAL AI', dark: false, title: '기지국의 경계가 사라지고,<br>빔이 사용자를 따라갑니다.', body: 'Cell-Free massive MIMO에서 AI가 단말 위치와 이동을 예측하고, 여러 AP의 빔을 한 점에 모아 간섭 없는(Zero-Interference) 전송을 만듭니다.', tag: 'NRF · AI 빔 포커싱 · 2026–2030' },
+  { n: '02', en: '6G/B6G & PHYSICAL AI', dark: false, title: '기지국의 경계가 사라지고,<br>빔이 사용자를 따라갑니다.', body: 'Cell-Free massive MIMO에서 AI가 단말 위치와 이동을 예측하고,<br>여러 AP의 빔을 한 점에 모아 간섭 없는(Zero-Interference) 전송을 만듭니다.', tag: 'NRF · AI 빔 포커싱 · 2026–2030' },
   { n: '03', en: 'V2X · UAV · NATIVE AIR INTERFACE', dark: false, title: '도로 위 차량부터 하늘의 드론까지,<br>모든 것이 서로 연결됩니다.', body: 'C-V2X 협력 전송과 UAV(U2X) 연결, 그리고 기지국 에너지를 크게 줄이면서 6G KPI를 지키는 AI/ML-defined Native Air Interface를 연구합니다.', tag: 'NRF · 6G Air Interface · 2024–2027' },
   { n: '04', en: 'AR/VR/XR · MEC · PHYSICAL AI', dark: false, title: '사람에게는 실감 미디어를,<br>사물에게는 지연 없는 연결을.', body: 'XR 헤드셋을 쓴 사용자에게는 포인트 클라우드·360° 영상을, 배송 로봇 같은 물리 단말에는 제어 데이터를 끊김 없이 보냅니다. MEC 캐싱과 클라우드 협업 렌더링, 다중 에이전트 강화학습 기반 연산 오프로딩을 연구합니다.', tag: 'IITP · 3D 디지털미디어 스트리밍 · 2023–2025' },
 ];
@@ -34,7 +34,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <div class:list={['chap', { dark: c.dark }]} style={`--o:var(--o${i + 1},0)`}>
         <p class="clabel"><span>{c.n}</span><span class="ln" />{c.en}</p>
         <h2 set:html={c.title} />
-        <p class="cbody">{c.body}</p>
+        <p class="cbody" set:html={c.body} />
         <p class="ctag">{c.tag}</p>
       </div>
     ))}
