@@ -32,6 +32,14 @@ media_libraries:
     config:
       # 올린 사진 파일 이름의 공백·괄호 등을 하이픈으로 바꿔 저장 (예: '수상 (1).jpg' → '수상-1.jpg')
       slugify_filename: true
+      # 휴대폰 원본 사진(수 MB)도 올릴 때 자동으로 줄여서 저장: 긴 변 최대 1600px, WebP, 화질 82
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 1600
+          height: 1600
+      max_file_size: 26214400 # 25MB 넘는 파일은 거부
 
 output:
   omit_empty_optional_fields: true
@@ -97,7 +105,7 @@ collections:
                   - { label: 공지, value: notice }
               - { name: title, label: 제목, widget: string }
               - { name: detail, label: 한 줄 설명, widget: string, required: false, hint: "예: 곽희주·정태영 연구원 논문 2편 발표" }
-              - { name: image, label: 대표 사진, widget: image, required: false, media_folder: /public/images/news, public_folder: /images/news, hint: "비워 두면 홈과 News 페이지에서 사진 없이 표시됩니다. 파일 이름은 영문·숫자·하이픈만 쓰세요." }
+              - { name: image, label: 대표 사진, widget: image, required: false, media_folder: /public/images/news, public_folder: /images/news, hint: "비워 두면 홈과 News 페이지에서 사진 없이 표시됩니다. 휴대폰 사진 그대로 올려도 자동으로 줄여 저장됩니다." }
               - { name: alt, label: 사진 설명, widget: string, required: false, hint: "사진에 무엇이 있는지 짧게(화면 낭독기용). 예: 학회 현수막 앞 연구실 구성원 네 명" }
               - name: gallery
                 label: 추가 사진
