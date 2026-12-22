@@ -205,7 +205,7 @@ export function buildScene(THREE, canvas, opts) {
   // =====================================================================
   // FRAME
   // =====================================================================
-  let prog = 0;
+  let prog = 0, drawn = false;
   const tmp = new T.Object3D();
   const render = (t) => {
     const p = prog, inCity = p >= 0.515;
@@ -245,7 +245,7 @@ export function buildScene(THREE, canvas, opts) {
       cityW.update(t, p, camera, narrow);
       renderer.render(cityW.scene, camera);
     }
-    dirty = false;
+    dirty = false; drawn = true;
   };
   return {
     setProgress: (p) => { if (Math.abs(p - prog) > 1e-5) { prog = p; dirty = true; } },
@@ -253,6 +253,7 @@ export function buildScene(THREE, canvas, opts) {
     render,
     prepareCity: () => { prepareCity(); },
     cityReady: () => !!cityW,
+    hasFrame: () => drawn,
     needs: () => dirty,
     dispose: () => { renderer.dispose(); pm.dispose(); },
   };

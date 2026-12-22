@@ -1,18 +1,39 @@
 // 홈 첫 화면: 스크롤 진행도에 맞춰 3D 장면·문구·헤더 색을 바꿉니다.
 const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
+// 스크롤 순서: 도시(Physical AI·XR) → V2X·UAV → Cell-Free → 위성 지상국 → 대기권 → 저궤도 위성(NTN).
+// 3D 장면은 원래 '궤도 → 도시' 순서(p: 0→1)로 만들어져 있어서, 스크롤 q 를 장면 p 로 거꾸로 바꿔 씁니다.
+// [q, p] 지점 사이는 직선으로 잇습니다. 각 장의 설명 카드가 머무는 구간을 넉넉히 잡았습니다.
+const KNOTS = [[0, 1], [0.08, 1], [0.16, 0.975], [0.26, 0.955], [0.34, 0.895], [0.44, 0.815], [0.52, 0.79], [0.62, 0.685], [0.7, 0.6], [0.78, 0.5], [0.86, 0.41], [0.92, 0.3], [1, 0.2]];
+export const toScene = (q) => {
+  for (let i = 1; i < KNOTS.length; i++) {
+    const [q1, p1] = KNOTS[i];
+    if (q <= q1) { const [q0, p0] = KNOTS[i - 1]; return p0 + (p1 - p0) * ((q - q0) / Math.max(1e-6, q1 - q0)); }
+  }
+  return KNOTS[KNOTS.length - 1][1];
+};
+
 export function initStage({ track, stage, canvas, base }) {
   const root = document.documentElement;
   const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
   let sc = null, lp = -1, last = 0, cw = 0, ch = 0, raf = 0;
   const t0 = performance.now();
 
-  const vars = (p, r) => {
-    const o = [1 - ss(0.05, 0.11, p), ss(0.15, 0.2, p) * (1 - ss(0.36, 0.41, p)), ss(0.655, 0.685, p) * (1 - ss(0.765, 0.79, p)), ss(0.79, 0.815, p) * (1 - ss(0.875, 0.895, p)), ss(0.925, 0.955, p)];
+  const vars = (q, r) => {
+    const p = toScene(q);
+    // --o0: 첫 화면 문구, --o1~4: 장 카드 (01 XR·Physical AI, 02 V2X·UAV, 03 Cell-Free, 04 NTN)
+    const o = [
+      1 - ss(0.06, 0.1, q),
+      ss(0.925, 0.955, p) * ss(0.11, 0.15, q),
+      ss(0.79, 0.815, p) * (1 - ss(0.875, 0.895, p)),
+      ss(0.655, 0.685, p) * (1 - ss(0.765, 0.79, p)),
+      ss(0.15, 0.2, p) * (1 - ss(0.36, 0.41, p)),
+    ];
     o.forEach((v, i) => stage.style.setProperty('--o' + i, v.toFixed(3)));
-    // rail: NTN stays lit while the ground station is on screen
+    // 오른쪽 목차(rail): 첫 화면 동안은 01, 위성 지상국이 보이는 동안은 04(NTN)가 켜져 있습니다.
     const gs = ss(0.545, 0.575, p) * (1 - ss(0.615, 0.64, p));
-    o.forEach((v, i) => stage.style.setProperty('--r' + i, (i === 1 ? Math.max(v, gs) : v).toFixed(3)));
+    const rl = [Math.max(o[0], o[1]), o[2], o[3], Math.max(o[4], gs, ss(0.5, 0.42, p))];
+    rl.forEach((v, i) => stage.style.setProperty('--r' + i, v.toFixed(3)));
     stage.style.setProperty('--veil', (ss(0.43, 0.505, p) * (1 - ss(0.52, 0.555, p))).toFixed(3));
     root.style.setProperty('--dk', (1 - ss(0.49, 0.52, p)).toFixed(3));
     root.style.setProperty('--hb', r.bottom < 90 || p > 0.515 ? '1' : '0');
@@ -22,8 +43,8 @@ export function initStage({ track, stage, canvas, base }) {
   let ps = -1, prev = 0;
   // 아직 준비되지 않은 장면까지 스크롤했으면 '불러오는 중' 표시를 띄웁니다.
   const waitUI = () => {
-    const p = lp < 0 ? 0 : lp;
-    const wait = (!sc && p > 0.04) || (sc && p >= 0.47 && !sc.cityReady());
+    const q = lp < 0 ? 0 : lp, p = toScene(q);
+    const wait = (!sc && q > 0.04) || (sc && p >= 0.47 && !sc.cityReady());
     if (stage.dataset.wait !== (wait ? '1' : '0')) stage.dataset.wait = wait ? '1' : '0';
   };
   const tick = (now) => {
@@ -39,10 +60,12 @@ export function initStage({ track, stage, canvas, base }) {
     if (!sc || !(r.bottom > 0 && r.top < window.innerHeight)) return;
     const w = stage.clientWidth;
     if (w !== cw || sh !== ch) { cw = w; ch = sh; sc.resize(w, sh); }
-    sc.setProgress(ps);
+    sc.setProgress(toScene(ps));
     if (mq.matches && !sc.needs()) return;
     last = now;
     sc.render(mq.matches ? 12 : (now - t0) / 1000 + 12);
+    // 실제로 한 장면이 그려진 뒤에 캔버스를 보이게 합니다(그 전에는 첫 장면 사진이 보임).
+    if (canvas.style.opacity !== '1' && sc.hasFrame()) canvas.style.opacity = '1';
   };
   raf = requestAnimationFrame(tick);
 
@@ -55,8 +78,7 @@ export function initStage({ track, stage, canvas, base }) {
       sc = mod.buildScene(THREE, canvas, {
         urls: { day: base + '/textures/earth_day.webp', night: base + '/textures/earth_night.webp', spec: base + '/textures/earth_spec.webp', clouds: base + '/textures/earth_clouds.webp', people: base + '/models/people.json' },
       });
-      canvas.style.opacity = '1';
-      // 도시 장면은 무거워서, 우주 장면을 먼저 보여 준 뒤 잠깐 쉬었다가 만듭니다.
+      // 첫 화면이 도시라서, 첫 렌더 때 도시를 만듭니다(그동안은 첫 장면 사진이 보임). 아래는 혹시 그 전에 쉬는 시간이 생기면 미리 만드는 것.
       const later = window.requestIdleCallback || ((f) => setTimeout(f, 200));
       requestAnimationFrame(() => requestAnimationFrame(() => later(() => { sc.prepareCity(); waitUI(); }, { timeout: 1200 })));
     } catch (e) { console.warn('3D scene disabled:', e); }

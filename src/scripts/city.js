@@ -724,6 +724,12 @@ export function buildCity(T, H) {
   const focusGlow = new T.Sprite(new T.SpriteMaterial({ map: glowTex, color: 0xff3a4c, transparent: true, depthWrite: false, toneMapped: false })); focusGlow.scale.setScalar(3.8); scene.add(focusGlow);
   const xrMat = beamMat(0x4A93D6, false, 0.32); const xrBeam = mkBeam(xrMat, 0.03); scene.add(xrBeam);
   const robMat = beamMat(0xff2d3f, false, 0.45); const robBeam = mkBeam(robMat, 0.03); scene.add(robBeam);
+  // 첫 장면(Physical AI)용: 광장에 배송 로봇 2대와 저공 드론 1대를 더 둡니다. 모두 스몰셀과 빔으로 연결됩니다.
+  const robots2 = [robot.clone(), robot.clone()]; robots2.forEach((r) => scene.add(r));
+  const drone2 = drone.clone(true); drone2.scale.setScalar(1.05); scene.add(drone2);
+  const rotors2 = []; drone2.traverse((o) => { if (o.isMesh && o.geometry.type === 'CircleGeometry') rotors2.push(o); });
+  const rob2Beams = robots2.map(() => { const b = mkBeam(robMat, 0.03); scene.add(b); return b; });
+  const dr2Mat = beamMat(0x4A93D6, false, 0.32); const dr2Beam = mkBeam(dr2Mat, 0.03); scene.add(dr2Beam);
   const mecMat = beamMat(0x0b0d12, false, 0.35); const mecBeam = mkBeam(mecMat, 0.025); scene.add(mecBeam);
   const L = {
     gs: mkLabel('NTN GATEWAY · 위성 지상국', '#ff2d3f'), feed: mkLabel('FEEDER LINK → LEO', '#64A4DE'),
@@ -736,6 +742,7 @@ export function buildCity(T, H) {
 
   // ---------------------------------------------------------------- camera keyframes
   // t: target, d: distance, az/el: degrees (az 0 = from +z / south)
+  const INTRO = { x: 34, y: 2, z: 24, d: 30, az: -66, el: 17 }, INTRON = { x: 37, y: 8, z: 30, d: 38, az: -66, el: 22 };
   const CW = [
     { p: 0.515, t: V3(-70, 0, 70), d: 1250, az: 8, el: 84 },
     { p: 0.56, t: V3(-200, 6, 228), d: 150, az: -40, el: 26 },
@@ -746,9 +753,12 @@ export function buildCity(T, H) {
     { p: 0.8, t: V3(3, 11, -30), d: 72, az: 6, el: 11 },
     { p: 0.87, t: V3(6, 9, -22), d: 64, az: 16, el: 10 },
     { p: 0.95, t: V3(32.5, 1.6, 27.0), d: 17.5, az: -68, el: 9 },
-    { p: 1.0, t: V3(32.5, 1.5, 27.0), d: 14.5, az: -80, el: 6 },
+    { p: 0.975, t: V3(32.5, 1.5, 27.0), d: 14.5, az: -80, el: 6 },
+    // 첫 화면(Physical AI): 광장과 대로를 함께 내려다보는 넓은 장면
+    { p: 1.0, t: V3(INTRO.x, INTRO.y, INTRO.z), d: INTRO.d, az: INTRO.az, el: INTRO.el },
   ];
   const CN = CW.map((k) => Object.assign({}, k));
+  Object.assign(CN[10], { t: V3(INTRON.x, INTRON.y, INTRON.z), d: INTRON.d, az: INTRON.az, el: INTRON.el });
   CN[1].d = 190; CN[2].d = 150;
   Object.assign(CN[4], { d: 230, az: 8, el: 40 }); Object.assign(CN[5], { d: 165, az: 6, el: 32 }); Object.assign(CN[6], { d: 115, el: 17 }); Object.assign(CN[7], { d: 100, el: 15 });
   Object.assign(CN[8], { t: V3(31.4, 2.5, 29.9), d: 14, az: -76, el: 11 }); Object.assign(CN[9], { t: V3(31.4, 2.5, 29.9), d: 12.2, az: -86, el: 10 });
@@ -834,10 +844,18 @@ export function buildCity(T, H) {
     const rz = 30.8 + 2.3 * Math.sin(t * 0.2); robot.position.set(39.2, 0.155, rz); robot.rotation.y = Math.cos(t * 0.2) > 0 ? -Math.PI / 2 : Math.PI / 2;
     const head = user ? user.localToWorld(headset.position.clone()) : XR.clone().add(V3(0, 1.62, 0));
     placeBeam(xrBeam, smallCell, head); placeBeam(robBeam, smallCell, robot.position.clone().add(V3(0, 0.8, 0))); placeBeam(mecBeam, V3(37.2, 1.75, 26.6), smallCell.clone().add(V3(0, -0.5, 0)));
+    // 추가 로봇: 하나는 광장 안쪽을 앞뒤로, 하나는 사용자 오른쪽 보도를 가로로 오갑니다.
+    { const a = robots2[0], b = robots2[1];
+      const z2 = 28.6 + 3.2 * Math.sin(t * 0.17 + 1.3); a.position.set(43.6, 0.155, z2); a.rotation.y = Math.cos(t * 0.17 + 1.3) > 0 ? -Math.PI / 2 : Math.PI / 2;
+      const x3 = 37 + 3.0 * Math.sin(t * 0.21 + 0.4); b.position.set(x3, 0.155, 36.4); b.rotation.y = Math.cos(t * 0.21 + 0.4) > 0 ? 0 : Math.PI;
+      robots2.forEach((r, k) => placeBeam(rob2Beams[k], smallCell, r.position.clone().add(V3(0, 0.8, 0)))); }
+    { const d2 = V3(36.5 + Math.sin(t * 0.35) * 1.6, 6.2 + Math.sin(t * 1.1) * 0.25, 31.5 + Math.cos(t * 0.27) * 2.2);
+      drone2.position.copy(d2); drone2.rotation.y = 0.6 + Math.sin(t * 0.25) * 0.4; rotors2.forEach((r, k) => { r.rotation.z = t * 25 + k; });
+      placeBeam(dr2Beam, smallCell, d2.clone().add(V3(0, 0.2, 0))); }
     holoMat.uniforms.t.value = t; if (holo) holo.rotation.y = -0.5 + Math.sin(t * 0.25) * 0.06;
     holoBase.scale.setScalar(1 + 0.04 * Math.sin(t * 3)); apLed.color.setHSL(0.58, 0.65, 0.55 + 0.1 * Math.sin(t * 5)); mecLed.color.setHSL(0.58, 0.65, 0.55 + 0.12 * Math.sin(t * 7));
     // opacities by chapter
-    const gGS = ss(0.545, 0.575, p) * (1 - ss(0.615, 0.64, p)), g2 = ss(0.655, 0.685, p) * (1 - ss(0.765, 0.79, p)), g3 = ss(0.79, 0.815, p) * (1 - ss(0.875, 0.895, p)), g4 = ss(0.925, 0.955, p);
+    const gGS = ss(0.545, 0.575, p) * (1 - ss(0.615, 0.64, p)), g2 = ss(0.655, 0.685, p) * (1 - ss(0.765, 0.79, p)), g3 = ss(0.79, 0.815, p) * (1 - ss(0.875, 0.895, p)), g4 = ss(0.925, 0.955, p) * (1 - ss(0.982, 0.996, p)); // 첫 화면(넓은 장면)에서는 라벨을 숨김
     feedMat.uniforms.op.value = ss(0.53, 0.57, p) * (1 - ss(0.66, 0.7, p));
     L.gs.material.opacity = gGS; L.gs.position.copy(G0).add(V3(-26, 22, -4));
     L.feed.material.opacity = gGS; if (gsA[0]) L.feed.position.copy(gsA[0]).add(V3(-6, 30, -10));
@@ -848,13 +866,14 @@ export function buildCity(T, H) {
     L.v2x.material.opacity = g3; L.v2x.position.set(lead.x + 0.6, 3.4, lead.z + 12);
     L.uav.material.opacity = g3; L.uav.position.copy(dp).add(V3(1.6, 0.5, 0));
     L.up.material.opacity = g3; L.up.position.copy(dp).add(V3(0.6, 20, 0));
-    const x4 = ss(0.9, 0.95, p); xrMat.uniforms.op.value = x4; robMat.uniforms.op.value = x4; mecMat.uniforms.op.value = x4;
+    const x4 = ss(0.9, 0.95, p); xrMat.uniforms.op.value = x4; robMat.uniforms.op.value = x4; mecMat.uniforms.op.value = x4; dr2Mat.uniforms.op.value = x4;
     holoMat.uniforms.op.value = 0.35 + 0.65 * x4;
     const g4n = narrow ? 0 : g4;
     L.xr.center.x = 1.08; L.mec.center.x = 1.08; L.focus.center.x = narrow ? 0.5 : -0.08; L.holo.center.x = narrow ? 0.25 : -0.08;
     L.xr.material.opacity = g4; L.xr.position.copy(head).add(V3(0, 0.45, 0));
     L.holo.material.opacity = g4; L.holo.position.copy(HOLO).add(V3(0, 2.25, -0.4));
-    L.rob.material.opacity = g4n; L.rob.center.x = 0.5; L.rob.position.copy(robot.position).add(V3(0, 2.75, 0));
+    // 첫 화면에서도 'PHYSICAL AI' 라벨은 보이게 둡니다.
+    L.rob.material.opacity = narrow ? 0 : ss(0.925, 0.955, p); L.rob.center.x = 0.5; L.rob.position.copy(robot.position).add(V3(0, 2.75, 0));
     L.mec.material.opacity = g4n; L.mec.position.set(37.2, 2.3, 26.6);
     L.sc.material.opacity = g4n; L.sc.position.copy(smallCell).add(V3(0, 0.9, 0));
     ps.gs = gGS;

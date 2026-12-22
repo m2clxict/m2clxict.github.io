@@ -51,7 +51,7 @@
 | 재학생 | `src/data/people/members.yaml` |
 | 졸업생 | `src/data/people/alumni.yaml` |
 | 교수님 이력 | `src/data/people/professor.yaml` |
-| 홈 첫 화면 문구(스크롤 장면 설명) | `src/components/HomeHero.astro` 맨 위 `chapters` |
+| 홈 첫 화면 문구(스크롤 장면 설명) | `src/data/home.yaml` (관리자 페이지 → 페이지 문구 → 홈 첫 화면) |
 
 ---
 
@@ -183,6 +183,6 @@ migration/           ← 옛 구글 사이트에서 옮겨 온 원문과 변환 
 ## 6. 메뉴와 3D 장면 고치기 (개발자용)
 
 - **상단 메뉴**: `src/lib/nav.ts` 한 파일에서 메뉴 순서·이름·하위 메뉴(Publications 6개, People 3개)를 바꿉니다.
-- **홈 3D 장면**: 우주 부분은 `src/scripts/scene.js`, 지상(위성 지상국·도시·차량·XR 광장)은 `src/scripts/city.js` 입니다. 장(章)별 문구는 `src/components/HomeHero.astro` 의 `chapters` 에 있습니다.
+- **홈 3D 장면**: 우주 부분은 `src/scripts/scene.js`, 지상(위성 지상국·도시·차량·XR 광장)은 `src/scripts/city.js` 입니다. 장(章)별 문구는 `src/data/home.yaml` 에 있습니다. 스크롤 순서는 도시(Physical AI·XR) → V2X·UAV → Cell-Free → 위성 지상국 → 대기권 → 저궤도 위성이고, 3D 장면은 원래 궤도→도시 방향(p 0→1)으로 만들어져 있어 `src/scripts/stage.js` 의 `KNOTS` 표가 스크롤 위치를 장면 위치로 거꾸로 바꿔 줍니다. 첫 화면 카메라는 `city.js` 의 `INTRO`(데스크톱)·`INTRON`(휴대폰), 첫 화면 대기 이미지는 `public/hero_poster.jpg` 입니다.
 - **사람 모델**(`public/models/people.json`): 외부 캐릭터를 쓰지 않고 `tools/build_people.py` 로 직접 만든 모델입니다. 옷 색 등을 바꾸려면 `PAL` 을 고치고 `pip install numpy scikit-image fast-simplification` 후 `python3 tools/build_people.py public/models/people.json` 을 실행하세요.
 - **어느 폴더에서나 열리는 미리보기 빌드**: `PREVIEW=1 npm run build && python3 tools/relativize.py preview-dist`

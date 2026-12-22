@@ -111,8 +111,8 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
 <style>
   .info { margin-top: clamp(56px, 6vw, 88px); }
   .info-h { margin: 0 0 8px; font: 600 clamp(24px, 2.4vw, 32px)/1.2 var(--en); letter-spacing: -.02em; }
-  .pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; }
-  .pillar { display: flex; flex-direction: column; gap: 14px; padding: 28px 8px 8px 0; border-top: 1px solid var(--line); margin-top: 20px; }
+  .pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
+  .pillar { display: flex; flex-direction: column; gap: 14px; padding: 28px 28px 30px; background: var(--bg2); }
   .pillar .num { font: 600 15px/1 var(--en); color: var(--blue-t); }
   .pillar h4 { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.45; letter-spacing: -.02em; }
   .pillar p { margin: 0; font-size: 16px; line-height: 1.75; color: var(--ink2); }
@@ -129,14 +129,14 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
   .stats b { display: block; font: 600 44px/1 var(--en); letter-spacing: -.03em; }
   .stats span { display: block; margin-top: 10px; font: 500 13px/1.35 var(--en); letter-spacing: .03em; color: var(--mute); }
 
-  .areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); column-gap: 40px; }
-  .area { display: flex; flex-direction: column; gap: 18px; min-height: 230px; padding: 32px 24px 44px 0; border-top: 1px solid var(--line); }
+  .areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; }
+  .area { display: flex; flex-direction: column; gap: 18px; min-height: 230px; padding: 30px 28px 32px; background: #fff; border: 1px solid var(--card-line); }
   .area .num { font: 600 15px/1 var(--en); color: var(--blue-t); }
   .area h3 { margin: 0; font: 500 26px/1.25 var(--en); letter-spacing: -.02em; }
   .area .chips { margin-top: auto; }
 
-  .prow { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px; padding: 36px 0; border-top: 1px solid var(--line); color: var(--ink); }
-  .prow.last { border-bottom: 1px solid var(--line); }
+  .prow { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px; padding: 30px 32px; margin-top: 12px; background: var(--bg2); color: var(--ink); transition: background .2s; }
+  .prow:hover { background: var(--blue-l); }
   .prow:hover { color: var(--ink); }
   .prow:hover .go { background: var(--ink); color: #fff; border-color: var(--ink); }
   .pmeta { flex: 0 0 220px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }

@@ -1,7 +1,7 @@
 /* People 페이지 공통 스타일 */
 /* 교수·멤버 사진은 같은 크기(--pw, 4:5)를 씁니다. */
 .ppl { --pw: 200px; }
-.ppl .prof { display: grid; grid-template-columns: var(--pw) minmax(0, 1fr); gap: 40px 56px; align-items: start; }
+.ppl .prof { display: grid; grid-template-columns: var(--pw) minmax(0, 1fr); gap: 40px 56px; align-items: start; padding: 36px; background: #fff; border: 1px solid var(--card-line); }
 .ppl .photo img, .ppl .ph, .ppl .pic img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 28%; border-radius: 0; background: var(--bg2); }
 .ppl .ph { display: flex; align-items: center; justify-content: center; background: #E9ECF2; color: #8A93A3; font: 600 44px/1 var(--en); }
 .ppl .contact { display: grid; gap: 10px; margin: 28px 0 0; }
@@ -18,8 +18,8 @@
 .ppl .act summary { display: flex; justify-content: space-between; align-items: center; cursor: pointer; list-style: none; padding: 14px 0; border-top: 1px solid var(--line); }
 .ppl .act summary h3 { margin: 0; }
 .ppl .act summary span { font-size: 13px; color: var(--mute); }
-.ppl .mlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 500px), 1fr)); gap: 0 56px; border-bottom: 1px solid var(--line2); }
-.ppl .mem { display: grid; grid-template-columns: var(--pw) minmax(0, 1fr); gap: 28px; align-items: start; padding: 32px 0; border-top: 1px solid var(--line2); }
+.ppl .mlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 500px), 1fr)); gap: 20px; }
+.ppl .mem { display: grid; grid-template-columns: var(--pw) minmax(0, 1fr); gap: 28px; align-items: start; padding: 24px; background: #fff; border: 1px solid var(--card-line); }
 .ppl .mem .info { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .ppl .mem h3 { margin: 0; font-size: 22px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .ppl .mem h3 span { font-size: 14px; font-weight: 500; color: var(--mute); }
@@ -30,10 +30,10 @@
 .ppl .ri p { margin: 0; line-height: 1.6; }
 .ppl .ri .mono { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--blue-t); margin-bottom: 2px; }
 .ppl .mail { margin-top: 10px; font-size: 14px; color: var(--ink2); overflow-wrap: anywhere; }
-.ppl .alum { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0 32px; }
-.ppl .alum li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 14px 0; border-top: 1px solid var(--line2); }
+.ppl .alum { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.ppl .alum li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 14px 18px; background: #fff; border: 1px solid var(--card-line); }
 .ppl .alum b { font-size: 16px; }
 .ppl .alum span { color: var(--mute); font-size: 14px; }
 .ppl .alum small { width: 100%; color: var(--mute); }
 @media (max-width: 760px) { .ppl .prof { grid-template-columns: 1fr; } .ppl .photo { max-width: var(--pw); } .ppl .k { flex-basis: 110px; } }
-@media (max-width: 560px) { .ppl { --pw: 120px; } .ppl .mem { gap: 18px; padding: 24px 0; } .ppl .photo { max-width: 160px; } }
+@media (max-width: 560px) { .ppl { --pw: 120px; } .ppl .mem { gap: 18px; padding: 18px; } .ppl .prof { padding: 22px; } .ppl .photo { max-width: 160px; } }
