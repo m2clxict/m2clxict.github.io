@@ -27,20 +27,38 @@ const [col, file] = route ? route[0].split('/') : [];
 const href = route ? `${u('/admin/')}#/collections/${col}/entries/${file}` : u('/admin/');
 const label = route ? route[1] : '관리자';
 ---
-<a class="efab" href={href} hidden aria-label={label} title={label}>
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z" /><path d="M13.5 6.5l4 4" /></svg>
-  <span>{label}</span>
-</a>
+<div class="efab-w" hidden>
+  <a class="efab" href={href} aria-label={label} title={label}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z" /><path d="M13.5 6.5l4 4" /></svg>
+    <span>{label}</span>
+  </a>
+  <button class="efab-x" type="button" aria-label="관리자 모드 끄기" title="관리자 모드 끄기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+</div>
 <script>
-  // 관리자 페이지(Sveltia CMS)는 로그인 정보를 이 사이트의 localStorage 'sveltia-cms.user' 에 둡니다.
-  // 있는지 여부만 확인하며, 토큰 값은 읽지 않습니다.
-  try { if (localStorage.getItem('sveltia-cms.user')) document.querySelector<HTMLElement>('.efab')?.removeAttribute('hidden'); } catch {}
+  // 연필 버튼은 "관리자 모드"일 때만 보입니다:
+  //  1) 관리자 페이지에 로그인되어 있고(localStorage 'sveltia-cms.user' 에 로그인 정보가 있음 — 값은 쓰지 않고 있는지만 봄)
+  //  2) 최근 3시간 안에 /admin 을 열었음(관리자 페이지가 'xict-admin-mode' 에 시각을 남김)
+  // X 를 누르면 관리자 모드가 꺼지고, 다시 /admin 에 들어가면 켜집니다.
+  const KEY = 'xict-admin-mode', TTL = 3 * 60 * 60 * 1000;
+  try {
+    const user = JSON.parse(localStorage.getItem('sveltia-cms.user') || 'null');
+    const at = Number(localStorage.getItem(KEY) || 0);
+    const w = document.querySelector<HTMLElement>('.efab-w');
+    if (w && user && typeof user.token === 'string' && user.token && Date.now() - at < TTL) {
+      w.removeAttribute('hidden');
+      w.querySelector('.efab-x')?.addEventListener('click', () => { try { localStorage.removeItem(KEY); } catch {} w.setAttribute('hidden', ''); });
+    }
+  } catch {}
 </script>
 <style>
-  .efab { position: fixed; z-index: 60; right: 24px; bottom: 24px; display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 22px 0 18px; background: var(--ink); color: #fff; font: 700 15px/1 var(--ko, inherit); text-decoration: none; box-shadow: 0 8px 26px rgba(17, 20, 26, .28); transition: background .2s, transform .2s; }
-  .efab[hidden] { display: none; }
-  .efab:hover { background: var(--blue-t); color: #fff; transform: translateY(-2px); }
-  .efab:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-  .efab svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-  @media (max-width: 640px) { .efab { right: 16px; bottom: 16px; width: 56px; padding: 0; justify-content: center; border-radius: 50%; } .efab span { display: none; } }
+  .efab-w { position: fixed; z-index: 60; right: 24px; bottom: 24px; display: flex; align-items: center; box-shadow: 0 8px 26px rgba(17, 20, 26, .28); }
+  .efab-w[hidden] { display: none; }
+  .efab { display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 20px 0 18px; background: var(--ink); color: #fff; font: 700 15px/1 var(--ko, inherit); text-decoration: none; transition: background .2s; }
+  .efab:hover { background: var(--blue-t); color: #fff; }
+  .efab:focus-visible, .efab-x:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .efab svg, .efab-x svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .efab-x { width: 44px; height: 56px; display: grid; place-items: center; padding: 0; border: 0; border-left: 1px solid rgba(255, 255, 255, .2); border-radius: 0; background: var(--ink); color: #C9D0DB; cursor: pointer; transition: background .2s, color .2s; }
+  .efab-x svg { width: 18px; height: 18px; }
+  .efab-x:hover { background: #2a2f38; color: #fff; }
+  @media (max-width: 640px) { .efab-w { right: 16px; bottom: 16px; } .efab { padding: 0 16px; } .efab span { display: none; } }
 </style>

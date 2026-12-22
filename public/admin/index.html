@@ -10,5 +10,10 @@
   <body>
     <!-- Sveltia CMS: 설정은 같은 폴더의 config.yml. 버전을 올릴 때는 아래 주소의 숫자만 바꾸세요. -->
     <script src="https://cdn.jsdelivr.net/npm/@sveltia/cms@5.16.0/dist/sveltia-cms.js"></script>
+    <script>
+      // 관리자 모드 표시: 이 페이지를 연 뒤 3시간 동안 사이트에 연필 버튼이 뜹니다(열려 있는 동안 계속 연장).
+      const mark = () => { try { localStorage.setItem('xict-admin-mode', String(Date.now())); } catch (e) {} };
+      mark(); setInterval(mark, 60000);
+    </script>
   </body>
 </html>
