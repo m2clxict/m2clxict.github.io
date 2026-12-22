@@ -1,0 +1,46 @@
+---
+// 연필 버튼(글쓰기/수정): 관리자 페이지에 로그인한 사람에게만 보입니다.
+// 누르면 지금 보고 있는 페이지의 내용을 고치는 관리자 화면으로 바로 갑니다.
+import { u } from '../lib/url';
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+const path = Astro.url.pathname.replace(BASE, '').replace(/\/$/, '') || '/';
+const PUB: Record<string, string> = {
+  'international-journals': 'intl-journals', 'international-conferences': 'intl-conferences',
+  'domestic-journals': 'dom-journals', 'domestic-conferences': 'dom-conferences',
+  'international-patents': 'intl-patents', 'domestic-patents': 'dom-patents',
+};
+const route = (() => {
+  if (path === '/') return ['pages/home', '첫 화면 문구 수정'];
+  if (path.startsWith('/news')) return ['content/news', '소식 쓰기'];
+  if (path === '/about') return ['pages/lab', '소개 수정'];
+  if (path === '/research') return ['pages/research', '연구 수정'];
+  if (path === '/projects') return ['research/projects', '과제 추가'];
+  if (path === '/people/professor') return ['pages/professor', '교수님 정보 수정'];
+  if (path === '/people/alumni') return ['content/alumni', '졸업생 추가'];
+  if (path.startsWith('/people')) return ['content/members', '구성원 수정'];
+  const m = path.match(/^\/publications\/([a-z-]+)/);
+  if (m && PUB[m[1]]) return [`research/${PUB[m[1]]}`, '논문 추가'];
+  if (path.startsWith('/publications')) return ['research/intl-journals', '논문 추가'];
+  return null;
+})();
+const [col, file] = route ? route[0].split('/') : [];
+const href = route ? `${u('/admin/')}#/collections/${col}/entries/${file}` : u('/admin/');
+const label = route ? route[1] : '관리자';
+---
+<a class="efab" href={href} hidden aria-label={label} title={label}>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z" /><path d="M13.5 6.5l4 4" /></svg>
+  <span>{label}</span>
+</a>
+<script>
+  // 관리자 페이지(Sveltia CMS)는 로그인 정보를 이 사이트의 localStorage 'sveltia-cms.user' 에 둡니다.
+  // 있는지 여부만 확인하며, 토큰 값은 읽지 않습니다.
+  try { if (localStorage.getItem('sveltia-cms.user')) document.querySelector<HTMLElement>('.efab')?.removeAttribute('hidden'); } catch {}
+</script>
+<style>
+  .efab { position: fixed; z-index: 60; right: 24px; bottom: 24px; display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 22px 0 18px; background: var(--ink); color: #fff; font: 700 15px/1 var(--ko, inherit); text-decoration: none; box-shadow: 0 8px 26px rgba(17, 20, 26, .28); transition: background .2s, transform .2s; }
+  .efab[hidden] { display: none; }
+  .efab:hover { background: var(--blue-t); color: #fff; transform: translateY(-2px); }
+  .efab:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .efab svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  @media (max-width: 640px) { .efab { right: 16px; bottom: 16px; width: 56px; padding: 0; justify-content: center; border-radius: 50%; } .efab span { display: none; } }
+</style>
