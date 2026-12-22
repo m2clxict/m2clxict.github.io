@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageTop from '../components/PageTop.astro';
 import { u } from '../lib/url';
-import { research, stats, professor } from '../lib/data';
+import { research, stats, professor, lab } from '../lib/data';
 const name = [
   ['x', 'eXtended', '확장'],
   ['I', 'Intelligence', '지능'],
@@ -29,6 +29,18 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
 
   <section class="section alt">
     <div class="wrap two">
+      <p class="label">Lab information</p>
+      <div>
+        <p class="labname">이동통신 연구실 <span aria-hidden="true">—</span> 확장지능 초연결 연구실</p>
+        <ol class="dirs principles">
+          {lab.principles.map((x, i) => <li class="rv"><span class="mono">{String(i + 1).padStart(2, '0')}</span><div><b>{x.title}</b><p>{x.body}</p></div></li>)}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two">
       <p class="label">At a glance</p>
       <div class="stats">
         <div><b>{stats.since}</b><span>명지대학교에서 시작</span></div>
@@ -39,7 +51,7 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
     </div>
   </section>
 
-  <section class="section">
+  <section class="section alt">
     <div class="wrap two">
       <p class="label">Research directions</p>
       <div>
@@ -51,7 +63,7 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
     </div>
   </section>
 
-  <section class="section alt" id="contact">
+  <section class="section" id="contact">
     <div class="wrap two">
       <p class="label">Contact &amp; location</p>
       <div class="contact">
@@ -78,6 +90,11 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
   .stats b { font: 600 clamp(36px, 4vw, 56px)/1 var(--en); letter-spacing: -.03em; }
   .stats span { color: var(--ink2); }
   .dirs { list-style: none; margin: 0; padding: 0; }
+  .labname { margin: 0 0 32px; font: 700 clamp(24px, 2.6vw, 34px)/1.35 var(--ko); letter-spacing: -.03em; }
+  .labname span { color: var(--blue); }
+  .principles li { align-items: flex-start; }
+  .principles b { display: block; font-size: clamp(18px, 1.8vw, 22px); }
+  .principles p { margin: 8px 0 0; color: var(--ink2); line-height: 1.75; }
   .dirs li { display: flex; gap: 24px; align-items: baseline; padding: 20px 0; border-top: 1px solid var(--line2); }
   .dirs li:last-child { border-bottom: 1px solid var(--line2); }
   .dirs span { color: var(--blue-t); font-size: 14px; }

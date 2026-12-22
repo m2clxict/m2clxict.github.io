@@ -130,6 +130,9 @@ export const alumni = load(
   z.array(z.object({ name: str, degree: opt, year: z.union([z.string(), z.number()]).optional().nullable(), affiliation: opt })),
 );
 
+// ---------- lab information ----------
+export const lab = load('lab.yaml', z.object({ principles: z.array(z.object({ title: str, body: str })) }));
+
 // ---------- news ----------
 export const news = load(
   'news.yaml',

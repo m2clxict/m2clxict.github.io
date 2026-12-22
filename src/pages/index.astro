@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import HomeHero from '../components/HomeHero.astro';
 import { u } from '../lib/url';
-import { research, news, stats, professor, members, programLabel } from '../lib/data';
+import { research, news, stats, professor, members, programLabel, lab } from '../lib/data';
 import NewsCard from '../components/NewsCard.astro';
 const ongoing = research.featured.filter((f) => f.status === 'ongoing');
 const latest = news.slice(0, 4);
@@ -29,6 +29,18 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
           <div><b>{stats.intlJournals}</b><span>International Journals</span></div>
           <div><b>{stats.projects}</b><span>Funded Projects</span></div>
           <div><b>{stats.patents}</b><span>Patents</span></div>
+        </div>
+        <div class="info">
+          <h3 class="info-h">Lab Information</h3>
+          <div class="pillars">
+            {lab.principles.map((x, i) => (
+              <article class="pillar rv">
+                <span class="num">{String(i + 1).padStart(2, '0')}</span>
+                <h4>{x.title}</h4>
+                <p>{x.body}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </div>
@@ -70,9 +82,9 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
 
   <section class="section alt news">
     <div class="wrap">
-      <div class="nhead">
-        <h2 class="h-en">News</h2>
-        <a class="vm" href={u('/news')}>VIEW MORE <span aria-hidden="true"><Fragment set:html={arrow} /></span></a>
+      <div class="head-row">
+        <div><p class="label">News</p><h2 class="h-en">Latest News</h2></div>
+        <a class="more" href={u('/news')}>All news <Fragment set:html={arrow} /></a>
       </div>
       <div class="ngrid">
         {latest.map((n, i) => <NewsCard n={n} i={i} />)}
@@ -97,13 +109,14 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
 </Base>
 
 <style>
-  .nhead { display: flex; flex-direction: column; align-items: center; gap: 22px; margin-bottom: clamp(48px, 6vw, 80px); text-align: center; }
-  .nhead h2 { margin: 0; font: 400 clamp(48px, 6vw, 84px)/1 var(--en); letter-spacing: -.04em; }
-  .vm { display: inline-flex; align-items: center; gap: 10px; font: 600 15px/1 var(--en); color: var(--ink); }
-  .vm span { display: inline-flex; width: 24px; height: 24px; align-items: center; justify-content: center; border-radius: 50%; background: var(--ink); color: #fff; }
-  .vm span :global(svg) { width: 14px; height: 14px; }
-  .vm:hover { color: var(--blue-t); }
-  .vm:hover span { background: var(--blue-t); }
+  .info { margin-top: clamp(56px, 6vw, 88px); }
+  .info-h { margin: 0 0 8px; font: 600 clamp(24px, 2.4vw, 32px)/1.2 var(--en); letter-spacing: -.02em; }
+  .pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; }
+  .pillar { display: flex; flex-direction: column; gap: 14px; padding: 28px 8px 8px 0; border-top: 1px solid var(--line); margin-top: 20px; }
+  .pillar .num { font: 600 15px/1 var(--en); color: var(--blue-t); }
+  .pillar h4 { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.45; letter-spacing: -.02em; }
+  .pillar p { margin: 0; font-size: 16px; line-height: 1.75; color: var(--ink2); }
+  @media (max-width: 900px) { .pillars { grid-template-columns: 1fr; } }
   .ngrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; }
   @media (max-width: 1080px) { .ngrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) { .ngrid { grid-template-columns: 1fr; } }
