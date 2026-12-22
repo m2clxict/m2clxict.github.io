@@ -6,7 +6,7 @@ title: Professor, Department of Information & Communications Engineering, Myongj
 email: cwyou@mju.ac.kr
 office: Y5622, 5th Engineering Building
 office_hour: By appointment
-photo: ""   # 예: /images/people/cwyou.jpg (public/images/people/ 에 사진을 넣고 경로를 적으세요)
+photo: /images/people/cwyou.jpg
 
 career:
   - { period: "2006 – present", org: "Myongji University" }

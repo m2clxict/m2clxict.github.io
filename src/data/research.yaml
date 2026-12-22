@@ -14,7 +14,7 @@ areas:
     tags: []
 
 # 연구 과제 상세 (Research 페이지). status: ongoing | completed
-# 그림은 public/images/research/ 에 있습니다. 지금은 임시 그림이며, 같은 파일 이름으로 덮어쓰면 바로 바뀝니다.
+# 그림은 public/images/research/ 에 두고 figures 목록에 경로를 적습니다(여러 장 가능, 적은 순서대로 표시).
 featured:
   - status: ongoing
     funder: 한국연구재단 (NRF)
@@ -27,7 +27,8 @@ featured:
       - 단말의 이동 패턴 예측 및 미래 시점 빔 포커스 형성 기술 개발
       - 빔 포커스에서 하향 링크 데이터 전송을 위한 송신 전력 및 빔 클러스터 형성 기술 개발
       - 중첩된 빔 포커스에서 zero-interference 달성을 위한 크로스 레이어 간섭 제어 기술 개발
-    figure: /images/research/cellfree-beamfocus.jpg   # 임시 그림. 같은 이름의 파일로 바꾸면 교체됩니다.
+    figures:
+      - /images/research/cellfree-beamfocus-1.png
 
   - status: ongoing
     funder: 한국연구재단 (NRF)
@@ -38,7 +39,8 @@ featured:
       - 기지국 관점의 에너지 초절감 달성과 동시에 6G가 요구하는 핵심 KPI들을 만족하고, 그들 간의 균형 및 다양한 Trade-off가 가능한 새로운 구조의 Air Interface 설계
       - 개발된 Air Interface의 실질적 동작에 필요한 기본 핵심 기술들과 최적 운용 방안 개발
       - Air Interface 및 관련 기술들에 대한 더 깊고 적극적인 AI/ML 기술들의 Embedding을 통해 AI/ML-Defined Native Air Interface (AI/ML-AI) 개념에 최대한 접근
-    figure: /images/research/energy-air-interface.jpg   # 임시 그림. 같은 이름의 파일로 바꾸면 교체됩니다.
+    figures:
+      - /images/research/energy-air-interface-1.png
 
   - status: ongoing
     funder: ETRI
@@ -50,7 +52,8 @@ featured:
       - NTN-GW 에서 동작하는 NTN-SAT 간 초기 접속 부하 분산 알고리즘 개발
       - NTN-SAT 의 스토리지 및 프로세싱 부하 경감을 위한 VNF-Split 기술 개발
       - 다중 NTN-GW, NTN-SAT를 고려한 위성 네트워크 슬라이스 형성 및 orchestration 기술 개발
-    figure: /images/research/leo-network-slice.jpg   # 임시 그림. 같은 이름의 파일로 바꾸면 교체됩니다.
+    figures:
+      - /images/research/leo-network-slice-1.png
 
   - status: completed
     funder: IITP
@@ -62,7 +65,9 @@ featured:
       - 사용자 디바이스 성능과 미디어 속성을 반영한 최적 스트리밍 기술
       - 사용자의 시점 변화 반영 최소화를 위한 클라우드 협업 렌더링 기술
       - Low delay HLS 등을 적용한 3차원 디지털 미디어 초저지연 스트리밍 기술
-    figure: /images/research/3d-media-streaming.jpg   # 임시 그림. 같은 이름의 파일로 바꾸면 교체됩니다.
+    figures:
+      - /images/research/3d-media-streaming-1.png
+      - /images/research/3d-media-streaming-2.jpg
 
   - status: completed
     funder: IITP
@@ -71,4 +76,7 @@ featured:
     keywords: [6G, 인공지능, 초연결, 초저지연, 초공간]
     goals:
       - 6G 시스템의 주요 요구사항인 초연결(100 devices/m²), 초저지연(0.1 ms), 초고속(사용자 체감 1 Gbps), 초공간(위성-셀룰러 통합 3차원 공간)을 지원하기 위해 AI/ML 기반의 자율형·분산형·적응형 매체접근제어 계층 핵심 기술 개발
-    figure: /images/research/star-mac.jpg   # 임시 그림. 같은 이름의 파일로 바꾸면 교체됩니다.
+    figures:
+      - /images/research/star-mac-1.jpg
+      - /images/research/star-mac-2.jpg
+      - /images/research/star-mac-3.jpg

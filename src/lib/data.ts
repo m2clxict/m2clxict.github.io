@@ -95,6 +95,7 @@ export const research = load(
         keywords: z.array(str).default([]),
         goals: z.array(str).default([]),
         figure: opt,
+        figures: z.array(str).default([]),
       }),
     ),
   }),
@@ -142,8 +143,9 @@ export const news = load(
     title: str.min(1),
     detail: opt,
     link: opt,
-    image: opt, // 예: /images/news/2026-06-ksic.jpg (public/images/news/ 에 사진을 넣고 경로를 적습니다)
+    image: opt, // 대표 사진. 예: /images/news/2026-06-ksic-summer-1.jpg (public/images/news/ 에 사진을 넣고 경로를 적습니다)
     alt: opt, // 사진 설명(시각장애인용). 없으면 제목을 씁니다.
+    gallery: z.array(str).default([]), // 추가 사진들 (News 페이지에 작게 표시)
   })),
 ).sort((a, b) => b.date.localeCompare(a.date));
 

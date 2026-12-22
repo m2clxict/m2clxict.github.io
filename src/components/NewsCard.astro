@@ -1,6 +1,6 @@
 ---
 import { u } from '../lib/url';
-interface Props { n: { date: string; category: string; title: string; detail?: string | null; link?: string | null; image?: string | null; alt?: string | null }; i?: number; detail?: boolean }
+interface Props { n: { date: string; category: string; title: string; detail?: string | null; link?: string | null; image?: string | null; alt?: string | null; gallery?: string[] }; i?: number; detail?: boolean }
 const { n, i = 0, detail = false } = Astro.props;
 const CAT: Record<string, string> = { award: 'AWARD', grant: 'GRANT', conference: 'CONFERENCE', notice: 'NOTICE', paper: 'PAPER' };
 const date = n.date.split('-').join('. ');
@@ -13,7 +13,16 @@ const alt = n.image ? (n.alt || n.title) : '';
   <h3>{n.link ? <a href={n.link} target={n.link.startsWith('http') ? '_blank' : undefined} rel="noopener">{n.title}</a> : n.title}</h3>
   {detail && n.detail && <p class="det">{n.detail}</p>}
   <p class="date">{date}</p>
-  <div class="ph"><img src={src} alt={alt} loading="lazy" decoding="async" /></div>
+  <div class="ph">
+    {detail && n.image
+      ? <a href={src} target="_blank" rel="noopener" aria-label={`${n.title} 사진 크게 보기`}><img src={src} alt={alt} loading="lazy" decoding="async" /></a>
+      : <img src={src} alt={alt} loading="lazy" decoding="async" />}
+  </div>
+  {detail && n.gallery && n.gallery.length > 0 && (
+    <div class="gal">
+      {n.gallery.map((g, k) => <a href={u(g)} target="_blank" rel="noopener" aria-label={`추가 사진 ${k + 1} 크게 보기`}><img src={u(g)} alt="" loading="lazy" decoding="async" /></a>)}
+    </div>
+  )}
 </article>
 <style>
   .nc { position: relative; display: flex; flex-direction: column; min-width: 0; padding-top: 22px; border-top: 2px solid var(--ink); }
@@ -25,7 +34,12 @@ const alt = n.image ? (n.alt || n.title) : '';
   .det { margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: var(--mute); }
   .date { margin: 14px 0 0; font: 500 14px/1 var(--en); color: var(--mute); }
   .ph { margin-top: auto; padding-top: 28px; }
-  .ph img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--bg2); transition: transform .5s ease; }
+  .ph img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 30%; background: var(--bg2); transition: transform .5s ease; }
+  .ph a { position: relative; z-index: 1; display: block; }
+  .gal { position: relative; z-index: 1; display: flex; gap: 8px; margin-top: 8px; }
+  .gal a { flex: 0 0 calc((100% - 16px) / 3); }
+  .gal img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; background: var(--bg2); }
+  .gal a:hover img { opacity: .8; }
   .ph { overflow: hidden; }
   .nc:hover .ph img { transform: scale(1.035); }
   @media (prefers-reduced-motion: reduce) { .ph img, h3 a { transition: none; } }
