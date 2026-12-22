@@ -1,5 +1,5 @@
 ---
-// 연필 버튼(글쓰기/수정): 관리자 페이지에 로그인한 사람에게만 보입니다.
+// 연필 버튼(글쓰기/수정, 아이콘만 — 마우스를 올리면 '소식 쓰기' 같은 설명이 뜸): 관리자 페이지에 로그인한 사람에게만 보입니다.
 // 누르면 지금 보고 있는 페이지의 내용을 고치는 관리자 화면으로 바로 갑니다.
 import { u } from '../lib/url';
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -30,7 +30,6 @@ const label = route ? route[1] : '관리자';
 <div class="efab-w" hidden>
   <a class="efab" href={href} aria-label={label} title={label}>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z" /><path d="M13.5 6.5l4 4" /></svg>
-    <span>{label}</span>
   </a>
 </div>
 <script>
@@ -55,9 +54,9 @@ const label = route ? route[1] : '관리자';
 <style>
   .efab-w { position: fixed; z-index: 60; right: 24px; bottom: 24px; display: flex; align-items: center; box-shadow: 0 8px 26px rgba(17, 20, 26, .28); }
   .efab-w[hidden] { display: none; }
-  .efab { display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 20px 0 18px; background: var(--ink); color: #fff; font: 700 15px/1 var(--ko, inherit); text-decoration: none; transition: background .2s; }
+  .efab { display: grid; place-items: center; width: 56px; height: 56px; background: var(--ink); color: #fff; text-decoration: none; transition: background .2s; }
   .efab:hover { background: var(--blue-t); color: #fff; }
   .efab:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
   .efab svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-  @media (max-width: 640px) { .efab-w { right: 16px; bottom: 16px; } .efab { padding: 0 16px; } .efab span { display: none; } }
+  @media (max-width: 640px) { .efab-w { right: 16px; bottom: 16px; } }
 </style>
