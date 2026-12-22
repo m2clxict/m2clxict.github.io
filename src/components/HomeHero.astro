@@ -4,7 +4,7 @@ import { home } from '../lib/data';
 // 문구는 src/data/home.yaml 에 있습니다(관리자 페이지 → 홈 첫 화면).
 const chapters = home.chapters.map((c) => ({ n: c.num, en: c.label, dark: c.dark, title: c.title, body: c.body, tag: c.tag }));
 const I = home.intro;
-const rail = ['PHYSICAL AI · XR', 'V2X · UAV', 'CELL-FREE', 'NTN · ORBIT'];
+const rail = ['PHYSICAL AI', 'V2X · UAV', 'CELL-FREE', 'NTN · ORBIT'];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <section class="track" id="top" data-base={base}>

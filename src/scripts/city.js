@@ -657,6 +657,8 @@ export function buildCity(T, H) {
   const holoMat = new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.NormalBlending, uniforms: { t: { value: 0 }, op: { value: 1 } },
     vertexShader: 'uniform float t; varying float vY; void main(){ vY = position.y; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = clamp(2.1 * (9.0 / -mv.z), 1.0, 4.0); gl_Position = projectionMatrix * mv; }',
     fragmentShader: 'uniform float t; uniform float op; varying float vY; void main(){ vec2 c = gl_PointCoord - 0.5; if (dot(c, c) > 0.25) discard; float scan = 0.55 + 0.45 * smoothstep(0.0, 0.08, abs(fract(vY * 1.4 - t * 0.6) - 0.5)); gl_FragColor = vec4(vec3(0.2, 0.5, 0.86) * (0.85 + 0.4 * scan), op * (0.38 + 0.4 * scan)); }' });
+  // 첫 장이 XR 미디어 대신 Physical AI(P-AIoT) 내용으로 바뀌어 홀로그램은 숨깁니다. 다시 보이려면 true.
+  const SHOW_HOLO = false;
   const holoBase = new T.Mesh(new T.RingGeometry(0.62, 0.72, 64).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: lin(0x64A4DE), transparent: true, opacity: 0.9, toneMapped: false })); holoBase.position.copy(HOLO).add(V3(0, 0.02, 0)); scene.add(holoBase);
   const holoDisc = new T.Mesh(new T.CircleGeometry(0.62, 64).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: lin(0x64A4DE), transparent: true, opacity: 0.12, depthWrite: false })); holoDisc.position.copy(HOLO).add(V3(0, 0.018, 0)); scene.add(holoDisc);
   let holo = null, user = null;
@@ -695,7 +697,7 @@ export function buildCity(T, H) {
       if (a.rhand) { ctrls[1].position.fromArray(a.rhand); user.add(ctrls[1]); }
       headset.traverse((o) => { if (o.isMesh) o.castShadow = true; });
     }
-    if (geos.holo) { holo = new T.Points(geos.holo.g, holoMat); holo.position.copy(HOLO); holo.rotation.y = -0.5; scene.add(holo); }
+    if (geos.holo) { holo = new T.Points(geos.holo.g, holoMat); holo.position.copy(HOLO); holo.rotation.y = -0.5; holo.visible = SHOW_HOLO; scene.add(holo); }
     const pk = Object.keys(geos).filter((k) => k.startsWith('ped'));
     if (pk.length) {
       const spots = [];
@@ -735,8 +737,9 @@ export function buildCity(T, H) {
     gs: mkLabel('NTN GATEWAY · 위성 지상국', '#ff2d3f'), feed: mkLabel('FEEDER LINK → LEO', '#64A4DE'),
     ap: mkLabel('CELL-FREE AP', '#64A4DE'), focus: mkLabel('BEAM FOCUS · ZERO-INTERFERENCE', '#ff2d3f'),
     v2x: mkLabel('C-V2X PLATOON', '#ff2d3f'), uav: mkLabel('UAV · U2X', '#64A4DE'), up: mkLabel('NTN UPLINK → LEO', '#64A4DE'),
-    xr: mkLabel('XR USER · HMD', '#64A4DE'), holo: mkLabel('VOLUMETRIC VIDEO · POINT CLOUD', '#64A4DE'), rob: mkLabel('PHYSICAL AI · DELIVERY ROBOT', '#ff2d3f'),
-    mec: mkLabel('MEC · EDGE SERVER', '#0B0D12'), sc: mkLabel('SMALL CELL', '#64A4DE'),
+    xr: mkLabel('XR USER · HMD', '#64A4DE'), holo: mkLabel('VOLUMETRIC VIDEO · POINT CLOUD', '#64A4DE'), rob: mkLabel('PHYSICAL AI · 배송 로봇', '#ff2d3f'),
+    uav2: mkLabel('UAV · 공중 지원 노드', '#64A4DE'),
+    mec: mkLabel('MEC · 엣지 연산', '#0B0D12'), sc: mkLabel('SMALL CELL · 지상 기지국', '#64A4DE'),
   };
   Object.values(L).forEach((s) => scene.add(s));
 
@@ -853,7 +856,7 @@ export function buildCity(T, H) {
       drone2.position.copy(d2); drone2.rotation.y = 0.6 + Math.sin(t * 0.25) * 0.4; rotors2.forEach((r, k) => { r.rotation.z = t * 25 + k; });
       placeBeam(dr2Beam, smallCell, d2.clone().add(V3(0, 0.2, 0))); }
     holoMat.uniforms.t.value = t; if (holo) holo.rotation.y = -0.5 + Math.sin(t * 0.25) * 0.06;
-    holoBase.scale.setScalar(1 + 0.04 * Math.sin(t * 3)); apLed.color.setHSL(0.58, 0.65, 0.55 + 0.1 * Math.sin(t * 5)); mecLed.color.setHSL(0.58, 0.65, 0.55 + 0.12 * Math.sin(t * 7));
+    holoBase.visible = holoDisc.visible = SHOW_HOLO; holoBase.scale.setScalar(1 + 0.04 * Math.sin(t * 3)); apLed.color.setHSL(0.58, 0.65, 0.55 + 0.1 * Math.sin(t * 5)); mecLed.color.setHSL(0.58, 0.65, 0.55 + 0.12 * Math.sin(t * 7));
     // opacities by chapter
     const gGS = ss(0.545, 0.575, p) * (1 - ss(0.615, 0.64, p)), g2 = ss(0.655, 0.685, p) * (1 - ss(0.765, 0.79, p)), g3 = ss(0.79, 0.815, p) * (1 - ss(0.875, 0.895, p)), g4 = ss(0.925, 0.955, p) * (1 - ss(0.982, 0.996, p)); // 첫 화면(넓은 장면)에서는 라벨을 숨김
     feedMat.uniforms.op.value = ss(0.53, 0.57, p) * (1 - ss(0.66, 0.7, p));
@@ -870,10 +873,11 @@ export function buildCity(T, H) {
     holoMat.uniforms.op.value = 0.35 + 0.65 * x4;
     const g4n = narrow ? 0 : g4;
     L.xr.center.x = 1.08; L.mec.center.x = 1.08; L.focus.center.x = narrow ? 0.5 : -0.08; L.holo.center.x = narrow ? 0.25 : -0.08;
-    L.xr.material.opacity = g4; L.xr.position.copy(head).add(V3(0, 0.45, 0));
-    L.holo.material.opacity = g4; L.holo.position.copy(HOLO).add(V3(0, 2.25, -0.4));
+    L.xr.material.opacity = 0; L.xr.position.copy(head).add(V3(0, 0.45, 0));
+    L.holo.material.opacity = SHOW_HOLO ? g4 : 0; L.holo.position.copy(HOLO).add(V3(0, 2.25, -0.4));
+    L.uav2.material.opacity = g4; L.uav2.center.x = narrow ? 0.5 : -0.08; L.uav2.position.copy(drone2.position).add(V3(0, 1.4, 0));
     // 첫 화면에서도 'PHYSICAL AI' 라벨은 보이게 둡니다.
-    L.rob.material.opacity = narrow ? 0 : ss(0.925, 0.955, p); L.rob.center.x = 0.5; L.rob.position.copy(robot.position).add(V3(0, 2.75, 0));
+    L.rob.material.opacity = ss(0.925, 0.955, p); L.rob.center.x = 0.5; L.rob.position.copy(robot.position).add(V3(0, 2.75, 0));
     L.mec.material.opacity = g4n; L.mec.position.set(37.2, 2.3, 26.6);
     L.sc.material.opacity = g4n; L.sc.position.copy(smallCell).add(V3(0, 0.9, 0));
     ps.gs = gGS;

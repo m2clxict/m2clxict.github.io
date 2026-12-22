@@ -7,14 +7,14 @@ intro:
   line1: Ground to orbit,
   line2: intelligently
   highlight: connected.
-  sub: 지상의 Cell-Free 기지국과 차량·드론, 저궤도 위성을 하나로 잇는 6G 통합 네트워크, 그리고 그 네트워크를 스스로 운용하는 AI를 연구합니다.
+  sub: 피지컬 AI 단말부터 Cell-Free 기지국, 드론, 저궤도 위성까지 하나로 잇는 6G 통합 네트워크, 그리고 그 네트워크를 스스로 운용하는 AI를 연구합니다.
 chapters:
   - num: "01"
-    label: PHYSICAL AI · XR · MEC
+    label: PHYSICAL AI · P-AIoT
     dark: false
-    title: 사람에게는 실감 미디어를,<br>사물에게는 지연 없는 연결을.
-    body: XR 헤드셋을 쓴 사용자에게는 포인트 클라우드·360° 영상을, 배송 로봇·드론 같은 Physical AI 단말에는 제어 데이터를 끊김 없이 보냅니다. MEC 캐싱과 클라우드 협업 렌더링, 다중 에이전트 강화학습 기반 연산 오프로딩을 연구합니다.
-    tag: IITP · 3D 디지털미디어 스트리밍 · 2023–2025
+    title: 스스로 판단하는 Physical AI,<br>지상·공중·위성이 함께 지원합니다.
+    body: 배송 로봇과 점검 로봇, 드론, 자율주행 차량 같은 피지컬 AI 단말이 임무를 끝까지 수행하도록, 지상 기지국·MEC와 UAV 공중 노드, 저궤도 위성이 통신과 연산을 미리 예측해 지원합니다. 임무 중심의 정보 전송, 업링크 병목 완화, 단말 간 지능 전환을 연구합니다.
+    tag: 차세대 연구 · Physical AI × TN-NTN 통합 지원 · 2027–2032 (계획)
   - num: "02"
     label: V2X · UAV · NATIVE AIR INTERFACE
     dark: false
