@@ -6,6 +6,8 @@ backend:
   name: github
   repo: m2clxict/m2clxict.github.io
   branch: main
+  # GitHub OAuth 로그인에는 별도 인증 서버가 필요해서, 지금은 토큰 로그인만 켭니다.
+  auth_methods: [token]
   commit_messages:
     create: "관리자 페이지: {{collection}} 「{{slug}}」 추가"
     update: "관리자 페이지: {{collection}} 「{{slug}}」 수정"
