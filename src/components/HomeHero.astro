@@ -114,9 +114,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .ctag { display: block; margin: 22px 0 0; padding: 0; font: 700 16px/1.4 var(--en); letter-spacing: -.005em; background: none; border: 0; color: var(--blue-t); }
   .chap.dark .ctag { background: none; border: 0; color: var(--blue-on-dark); }
 
-  .rail { position: absolute; z-index: 4; right: clamp(20px, 3vw, 40px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 14px; font: 600 11px/1 var(--en); letter-spacing: .14em; color: rgb(calc(11 + 244 * var(--dk)), calc(13 + 242 * var(--dk)), calc(18 + 237 * var(--dk))); }
-  .rail div { display: flex; align-items: center; justify-content: flex-end; gap: 10px; opacity: calc(.6 + .4 * var(--o)); }
-  .rail .ln { width: calc(12px + 22px * var(--o)); height: 1.5px; }
+  /* 오른쪽 목차: 글자를 키우고 또렷하게 (지금 장은 진하게, 나머지는 반투명) */
+  .rail { position: absolute; z-index: 4; right: clamp(20px, 3vw, 40px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 18px; font: 700 14px/1 var(--en); letter-spacing: .1em; color: rgb(calc(11 + 244 * var(--dk)), calc(13 + 242 * var(--dk)), calc(18 + 237 * var(--dk))); text-shadow: 0 1px 2px rgba(calc(255 - 255 * var(--dk)), calc(255 - 255 * var(--dk)), calc(255 - 255 * var(--dk)), .85), 0 0 12px rgba(calc(255 - 255 * var(--dk)), calc(255 - 255 * var(--dk)), calc(255 - 255 * var(--dk)), .6); }
+  .rail div { display: flex; align-items: center; justify-content: flex-end; gap: 12px; opacity: calc(.74 + .26 * var(--o)); }
+  .rail .ln { width: calc(14px + 26px * var(--o)); height: 2px; }
 
   /* 세로로 긴 화면(반쪽 창, 태블릿): 3D 장면이 아래로 내려가므로 글 상자를 위로 올립니다. scene.js 의 narrow(가로/세로 < 0.9)와 같은 기준입니다. */
   @media (max-aspect-ratio: 9/10) {
