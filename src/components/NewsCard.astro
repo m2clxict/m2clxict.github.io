@@ -24,9 +24,9 @@ const shots = [src, ...(n.gallery || []).map((g) => u(g))];
       </div>
       {shots.length > 1 && (
         <>
-          <button class="nav prev" type="button" aria-label="이전 사진" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
-          <button class="nav next" type="button" aria-label="다음 사진"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
-          <span class="cnt" aria-hidden="true"><b>1</b> / {shots.length}</span>
+          <button class="arr prev" type="button" aria-label="이전 사진"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+          <button class="arr next" type="button" aria-label="다음 사진"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+          <div class="dots" role="tablist" aria-label="사진 선택">{shots.map((_, k) => <button type="button" class:list={["dot", { on: k === 0 }]} aria-label={`사진 ${k + 1}`} aria-current={k === 0 ? "true" : undefined} />)}</div>
         </>
       )}
     </div>
@@ -50,35 +50,35 @@ const shots = [src, ...(n.gallery || []).map((g) => u(g))];
   .track::-webkit-scrollbar { display: none; }
   .track:focus-visible { outline: 2px solid var(--blue-t); outline-offset: 2px; }
   .slide { flex: 0 0 100%; scroll-snap-align: start; display: block; }
-  .nav { position: absolute; top: calc(50% + 14px); transform: translateY(-50%); width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 0; background: rgba(255,255,255,.92); color: var(--ink); cursor: pointer; opacity: 0; transition: opacity .2s, background .2s; }
-  .nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .prev { left: 10px; } .next { right: 10px; }
-  .sl:hover .nav:not(:disabled), .nav:focus-visible { opacity: 1; }
-  .nav:hover { background: var(--ink); color: #fff; }
-  .nav:disabled { opacity: 0 !important; pointer-events: none; }
-  @media (hover: none) { .nav:not(:disabled) { opacity: .9; } }
-  .cnt { position: absolute; right: 10px; bottom: 10px; padding: 5px 9px; background: rgba(17,20,26,.72); color: #fff; font: 500 12px/1 var(--en); letter-spacing: .04em; }
-  .cnt b { font-weight: 700; }
+  /* 화살표: 사진 위 양옆의 반투명 원형 버튼, 항상 보입니다. 마지막 사진 다음은 처음으로 돌아갑니다. */
+  .arr { position: absolute; top: calc(28px + (100% - 28px - 34px) / 2); transform: translateY(-50%); width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgba(20, 24, 32, .45); color: #fff; cursor: pointer; transition: background .2s; }
+  .arr svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .prev { left: 12px; } .next { right: 12px; }
+  .arr:hover, .arr:focus-visible { background: rgba(20, 24, 32, .75); }
+  .arr:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .dots { display: flex; justify-content: center; gap: 8px; height: 34px; align-items: flex-end; }
+  .dot { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: #CBD1DA; cursor: pointer; transition: background .2s; }
+  .dot.on { background: var(--blue-t); }
+  .dot:focus-visible { outline: 2px solid var(--blue-t); outline-offset: 2px; }
   .ph { overflow: hidden; }
   .nc:hover .ph:not(.sl) img { transform: scale(1.035); }
   @media (prefers-reduced-motion: reduce) { .ph img, h3 a { transition: none; } }
 </style>
 <script>
-  // 사진 슬라이드: 화살표로 한 장씩 넘기고, 손가락으로 밀어도 됩니다. 몇 번째 사진인지 표시합니다.
+  // 사진 슬라이드: 양옆 화살표(끝에서 처음으로 돌아감), 아래 점, 손가락 밀기, 키보드 ←→.
   document.querySelectorAll<HTMLElement>('[data-slider]').forEach((el) => {
     const tr = el.querySelector<HTMLElement>('.track')!;
-    const prev = el.querySelector<HTMLButtonElement>('.prev');
-    const next = el.querySelector<HTMLButtonElement>('.next');
-    const cur = el.querySelector('.cnt b');
+    const dots = [...el.querySelectorAll<HTMLButtonElement>('.dot')];
     const n = tr.children.length;
     if (n < 2) return;
     const at = () => Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth));
-    const go = (k: number) => tr.scrollTo({ left: Math.max(0, Math.min(n - 1, k)) * tr.clientWidth });
-    const sync = () => { const k = at(); if (cur) cur.textContent = String(k + 1); if (prev) prev.disabled = k <= 0; if (next) next.disabled = k >= n - 1; };
-    prev?.addEventListener('click', () => go(at() - 1));
-    next?.addEventListener('click', () => go(at() + 1));
+    const go = (k: number) => tr.scrollTo({ left: (((k % n) + n) % n) * tr.clientWidth });
+    const sync = () => { const k = at(); dots.forEach((d, i) => { d.classList.toggle('on', i === k); if (i === k) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); }); };
+    el.querySelector('.prev')?.addEventListener('click', () => go(at() - 1));
+    el.querySelector('.next')?.addEventListener('click', () => go(at() + 1));
+    dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
     tr.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
     tr.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(at() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(at() - 1); } });
-    window.addEventListener('resize', () => go(at()));
+    window.addEventListener('resize', () => tr.scrollTo({ left: at() * tr.clientWidth, behavior: 'auto' }));
   });
 </script>
