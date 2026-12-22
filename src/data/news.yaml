@@ -2,7 +2,10 @@
 # 사진: image(대표 사진), alt(사진 설명), gallery(추가 사진 목록). 사진 파일은 public/images/news/ 에 둡니다.
 # category: award | grant | conference | notice | paper
 
-- date: "2026-06-17"
+- date: 2026-12-22
+  category: conference
+  title: dd
+- date: 2026-06-17
   category: conference
   title: 2026년도 한국통신학회 하계종합학술발표회 발표 (제주 해비치)
   detail: 곽희주·정태영·하민수 연구원 논문 3편 발표
@@ -10,8 +13,7 @@
   alt: 2026년도 한국통신학회 하계종합학술발표회 현수막 앞에 선 연구실 구성원 네 명
   gallery:
     - /images/news/2026-06-ksic-summer-2.jpg
-
-- date: "2026-02-05"
+- date: 2026-02-05
   category: award
   title: 하민수 연구원, 2026년도 한국통신학회 동계종합학술발표회 학부 우수논문상 장려상
   detail: YOLO-ViT를 이용한 차량 외관 손상 탐지 및 분류 모델
@@ -19,8 +21,7 @@
   alt: 학부논문경진대회 수상자들과 함께한 하민수 연구원
   gallery:
     - /images/news/2026-02-award-ha-minsu-2.jpg
-
-- date: "2026-02-04"
+- date: 2026-02-04
   category: conference
   title: 2026년도 한국통신학회 동계종합학술발표회 발표 (모나용평)
   detail: 저궤도 위성 다운링크·업링크 랜덤 액세스·LDPC 복호 성능 분석 등 5편
@@ -28,8 +29,7 @@
   alt: 2026년도 한국통신학회 동계종합학술발표회 현수막 앞에 선 연구실 구성원들
   gallery:
     - /images/news/2026-02-ksic-winter-2.jpg
-
-- date: "2025-02-06"
+- date: 2025-02-06
   category: award
   title: 곽희주 연구원, 2025년도 한국통신학회 동계종합학술발표회 학부 우수논문상 장려상
   detail: 6G 위성통신 시스템의 에너지 절감을 위한 머신러닝 기반 HPA 비선형 왜곡 보정 기법 연구
@@ -37,8 +37,7 @@
   alt: 학부논문경진대회 수상자 단체 사진 속 곽희주 연구원
   gallery:
     - /images/news/2025-02-award-kwak-heeju-2.jpg
-
-- date: "2024-10-04"
+- date: 2024-10-04
   category: award
   title: 곽희주 연구원, 제3회 명지대학교 창의적 SW프로그램 경진대회 장려상
   detail: SW프로그램 개발 부문
@@ -47,13 +46,11 @@
   gallery:
     - /images/news/2024-10-sw-contest-2.jpg
     - /images/news/2024-10-sw-contest-3.jpg
-
-- date: "2024-03-29"
+- date: 2024-03-29
   category: grant
   title: 최민지 연구원, 2024년 석사과정생 연구장려금 지원사업 선정
   detail: 포인트 클라우드 비디오를 위한 저지연 스트리밍 기술 (2024.07 – 2025.06)
-
-- date: "2024-02-01"
+- date: 2024-02-01
   category: award
   title: 최민지 연구원, 2024년도 한국통신학회 동계종합학술발표회 학부 우수논문상 장려상
   detail: 타일 기반 360° 비디오 스트리밍 시스템에 적합한 MEC Caching 기법에 대한 연구
@@ -61,39 +58,33 @@
   alt: 장려상 상장을 든 최민지 연구원
   gallery:
     - /images/news/2024-02-award-choi-minji-2.jpg
-
-- date: "2023-10"
+- date: 2023-10
   category: paper
   title: 박소민 연구원, 한국방송미디어공학회 우수논문 추천
   detail: 3차원 포인트 클라우드의 저지연 스트리밍을 위한 다운샘플링과 압축률의 최적 조합에 대한 연구
-
-- date: "2023-06-22"
+- date: 2023-06-22
   category: award
   title: 박소민 연구원, 2023년도 한국통신학회 하계종합학술발표회 학부 우수논문상 우수상
-  detail: ""
   image: /images/news/2023-06-award-park-somin-1.jpg
   alt: 2023년도 한국통신학회 하계종합학술발표회 학부 우수논문상 시상식
   gallery:
     - /images/news/2023-06-award-park-somin-2.jpg
     - /images/news/2023-06-award-park-somin-3.jpg
-
-- date: "2026-04-15"
+- date: 2026-04-15
   category: conference
   title: 제36회 통신정보 합동학술대회(JCCI 2026) 참가 (여수)
   image: /images/news/2026-04-jcci-1.jpg
   alt: JCCI 2026 현수막 앞에 선 연구실 구성원 두 명
   gallery:
     - /images/news/2026-04-jcci-2.jpg
-
-- date: "2025-02-06"
+- date: 2025-02-06
   category: conference
   title: 2025년도 한국통신학회 동계종합학술발표회 참가 (용평리조트)
   image: /images/news/2025-02-ksic-winter-1.jpg
   alt: 2025년도 한국통신학회 동계종합학술발표회 현수막 앞에 선 연구실 구성원 세 명
   gallery:
     - /images/news/2025-02-ksic-winter-2.jpg
-
-- date: "2024-02-01"
+- date: 2024-02-01
   category: conference
   title: 2024년도 한국통신학회 동계종합학술발표회 참가 (용평리조트)
   image: /images/news/2024-02-ksic-winter-1.jpg
@@ -101,8 +92,7 @@
   gallery:
     - /images/news/2024-02-ksic-winter-2.jpg
     - /images/news/2024-02-ksic-winter-3.jpg
-
-- date: "2023-06-22"
+- date: 2023-06-22
   category: conference
   title: 2023년도 한국통신학회 하계종합학술발표회 참가 (제주)
   image: /images/news/2023-06-ksic-summer-1.jpg
