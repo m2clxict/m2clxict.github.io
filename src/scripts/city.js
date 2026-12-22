@@ -745,7 +745,7 @@ export function buildCity(T, H) {
 
   // ---------------------------------------------------------------- camera keyframes
   // t: target, d: distance, az/el: degrees (az 0 = from +z / south)
-  const INTRO = { x: 34, y: 2, z: 24, d: 30, az: -66, el: 17 }, INTRON = { x: 37, y: 8, z: 30, d: 38, az: -66, el: 22 };
+  const INTRO = { x: 35.5, y: 2, z: 29.5, d: 23, az: -44, el: 30 }, INTRON = { x: 37, y: 8, z: 30, d: 38, az: -66, el: 22 };
   const CW = [
     { p: 0.515, t: V3(-70, 0, 70), d: 1250, az: 8, el: 84 },
     { p: 0.56, t: V3(-200, 6, 228), d: 150, az: -40, el: 26 },
