@@ -1,6 +1,6 @@
 :root {
-  --ink: #0B0D12; --ink2: #2E3440; --mute: #4A5160; --line: #C3C9D4; --line2: #E1E5EC;
-  --bg2: #EDF1F6; --card-line: #DCE2EA; --bg3: #E3E9F1; --blue: #64A4DE; --blue-t: #2C6BA5; --blue-l: #EAF3FB; --blue-on-dark: #9CC8EE; --red: #E5202E; --red-d: #C4111F; --red-l: #FFF0F1;
+  --ink: #0B0D12; --ink2: #2E3440; --mute: #4A5160; --line: #C3C9D4; --line2: #D9DEE6;
+  --bg2: #F4F6FA; --blue: #64A4DE; --blue-t: #2C6BA5; --blue-l: #EAF3FB; --blue-on-dark: #9CC8EE; --red: #E5202E; --red-d: #C4111F; --red-l: #FFF0F1;
   --pad: clamp(20px, 5vw, 72px); --max: 1296px;
   --en: 'Space Grotesk', 'Noto Sans KR', system-ui, sans-serif; --ko: 'Noto Sans KR', system-ui, sans-serif;
   --dk: 0; --hb: 1;
@@ -19,9 +19,6 @@ img { max-width: 100%; display: block; }
 .wrap { max-width: calc(var(--max) + 2 * var(--pad)); margin: 0 auto; padding: 0 var(--pad); }
 .section { padding: clamp(80px, 10vw, 140px) 0; }
 .alt { background: var(--bg2); }
-/* 하위 페이지: 제목 띠는 흰색, 본문은 연한 회청색 바탕 위에 흰 카드 (교수님 피드백: 흰 화면이라 구분이 안 됨) */
-main:has(> .page-top) { background: var(--bg2); }
-main:has(> .page-top) .section.alt { background: var(--bg3); }
 .label { display: flex; gap: 12px; align-items: center; margin: 0 0 22px; font: 600 12px/1 var(--en); letter-spacing: .16em; color: var(--mute); text-transform: uppercase; }
 .label::before { content: ""; width: 28px; height: 2px; background: var(--blue); }
 .h-en { margin: 0; font: 600 clamp(38px, 4.6vw, 64px)/1.04 var(--en); letter-spacing: -.035em; }
@@ -98,8 +95,22 @@ main:has(> .page-top) .section.alt { background: var(--bg3); }
 .subnav a[aria-current="page"] span { color: #B8C0CF; }
 
 /* sub-page title */
-.page-top { padding: 150px 0 56px; background: #fff; border-bottom: 1px solid var(--card-line); }
+/* 하위 페이지 제목 띠: 첫 화면과 같은 짙은 남색. 본문(흰 바탕)과 한눈에 구분됩니다. */
+.page-top { padding: 150px 0 60px; color: #fff; background: radial-gradient(ellipse 60% 120% at 88% 0%, rgba(100, 164, 222, .22), transparent 70%), #0B0D12; }
 .page-top p { margin: 16px 0 0; max-width: 720px; }
+.page-top .label { color: #9CC8EE; }
+.page-top .lead { color: #C3CBD8; }
+.page-top .subnav a { border-color: rgba(255, 255, 255, .28); color: #E4E9F1; }
+.page-top .subnav a:hover { border-color: #fff; color: #fff; }
+.page-top .subnav a span { color: #9AA4B5; }
+.page-top .subnav a[aria-current="page"] { background: #fff; border-color: #fff; color: var(--ink); }
+.page-top .subnav a[aria-current="page"] span { color: var(--mute); }
+
+/* 짙은 띠 섹션 (홈의 연구 분야) */
+.section.dark { background: #0B0D12; color: #fff; }
+.section.dark .label { color: #9CC8EE; }
+.section.dark .more { color: #fff; border-bottom-color: #fff; }
+.section.dark .chip { background: transparent; border-color: rgba(255, 255, 255, .28); color: #DCE3EE; }
 
 /* footer */
 .ftr { background: var(--bg2); padding: 72px 0 40px; }
