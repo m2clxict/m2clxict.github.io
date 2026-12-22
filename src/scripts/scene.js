@@ -5,7 +5,9 @@ import { buildCity } from './city.js';
 export function buildScene(THREE, canvas, opts) {
   const T = THREE, U = opts.urls, reduced = !!opts.reduced;
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  // 휴대폰(터치 화면)은 해상도를 조금 낮춰 부드럽게 돌립니다.
+  const touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, touch ? 1.25 : 1.5));
   renderer.outputEncoding = T.sRGBEncoding;
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.12;
@@ -166,7 +168,9 @@ export function buildScene(THREE, canvas, opts) {
   // =====================================================================
   // CITY (city.js)
   // =====================================================================
-  const cityW = buildCity(T, { renderer, pm, mkLabel, beamMat, mkBeam, placeBeam, glowTex, peopleUrl: U.people, onChange: () => { dirty = true; } });
+  // 도시는 처음 화면을 띄운 뒤에 만듭니다(prepareCity). 그 전에 도시 구간까지 스크롤하면 그때 바로 만듭니다.
+  let cityW = null, cityPending = false;
+  const prepareCity = () => { if (!cityW) { cityW = buildCity(T, { renderer, pm, mkLabel, beamMat, mkBeam, placeBeam, glowTex, peopleUrl: U.people, lowShadow: touch, onChange: () => { dirty = true; } }); sizeLabels(); dirty = true; } return cityW; };
 
   // =====================================================================
   // CAMERA PATHS
@@ -236,6 +240,8 @@ export function buildScene(THREE, canvas, opts) {
     } else {
       if (camera.far !== 9000) { camera.far = 9000; camera.updateProjectionMatrix(); }
       renderer.toneMappingExposure = 0.96;
+      // 도시가 아직 없으면 먼저 '불러오는 중' 표시가 화면에 그려지게 한 박자 쉬고 만듭니다.
+      if (!cityW) { if (!cityPending) { cityPending = true; setTimeout(() => { prepareCity(); }, 60); } return; }
       cityW.update(t, p, camera, narrow);
       renderer.render(cityW.scene, camera);
     }
@@ -245,6 +251,8 @@ export function buildScene(THREE, canvas, opts) {
     setProgress: (p) => { if (Math.abs(p - prog) > 1e-5) { prog = p; dirty = true; } },
     resize: (w, h) => { vw = Math.max(1, w); vh = Math.max(1, h); renderer.setSize(vw, vh, false); camera.aspect = vw / vh; narrow = vw / vh < 0.9; S = mkS(narrow); camera.fov = narrow ? 46 : 32; if (narrow) camera.setViewOffset(vw, vh, 0, -vh * 0.17, vw, vh); else camera.clearViewOffset(); camera.updateProjectionMatrix(); sizeLabels(); dirty = true; },
     render,
+    prepareCity: () => { prepareCity(); },
+    cityReady: () => !!cityW,
     needs: () => dirty,
     dispose: () => { renderer.dispose(); pm.dispose(); },
   };

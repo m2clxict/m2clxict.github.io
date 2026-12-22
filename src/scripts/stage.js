@@ -20,6 +20,12 @@ export function initStage({ track, stage, canvas, base }) {
 
   // 스크롤 위치(p)를 바로 쓰지 않고 부드럽게 따라가게(ps) 해서 휠 한 칸마다 화면이 툭툭 끊기지 않게 합니다.
   let ps = -1, prev = 0;
+  // 아직 준비되지 않은 장면까지 스크롤했으면 '불러오는 중' 표시를 띄웁니다.
+  const waitUI = () => {
+    const p = lp < 0 ? 0 : lp;
+    const wait = (!sc && p > 0.04) || (sc && p >= 0.47 && !sc.cityReady());
+    if (stage.dataset.wait !== (wait ? '1' : '0')) stage.dataset.wait = wait ? '1' : '0';
+  };
   const tick = (now) => {
     raf = requestAnimationFrame(tick);
     const dt = Math.min(0.1, prev ? (now - prev) / 1000 : 0.016); prev = now;
@@ -29,6 +35,7 @@ export function initStage({ track, stage, canvas, base }) {
     if (ps < 0 || mq.matches || Math.abs(p - ps) > 0.25) ps = p;
     else { ps += (p - ps) * (1 - Math.exp(-dt / 0.14)); if (Math.abs(p - ps) < 2e-5) ps = p; }
     if (Math.abs(ps - lp) > 1e-5 || lp < 0) { lp = ps; vars(ps, r); }
+    waitUI();
     if (!sc || !(r.bottom > 0 && r.top < window.innerHeight)) return;
     const w = stage.clientWidth;
     if (w !== cw || sh !== ch) { cw = w; ch = sh; sc.resize(w, sh); }
@@ -42,12 +49,17 @@ export function initStage({ track, stage, canvas, base }) {
   // WebGL 이 없으면 정지 이미지(배경)만 보입니다.
   const gl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
   if (!gl) return;
-  Promise.all([import('three'), import('./scene.js'), document.fonts ? document.fonts.ready : Promise.resolve()]).then(([THREE, mod]) => {
+  // 글꼴을 기다리지 않고 바로 3D 모듈을 받습니다(글꼴은 라벨에만 쓰이고, 나중에 와도 됩니다).
+  Promise.all([import('three'), import('./scene.js')]).then(([THREE, mod]) => {
     try {
       sc = mod.buildScene(THREE, canvas, {
-        urls: { day: base + '/textures/earth_day.jpg', night: base + '/textures/earth_night.png', spec: base + '/textures/earth_spec.jpg', clouds: base + '/textures/earth_clouds.png', people: base + '/models/people.json' },
+        urls: { day: base + '/textures/earth_day.webp', night: base + '/textures/earth_night.webp', spec: base + '/textures/earth_spec.webp', clouds: base + '/textures/earth_clouds.webp', people: base + '/models/people.json' },
       });
       canvas.style.opacity = '1';
+      // 도시 장면은 무거워서, 우주 장면을 먼저 보여 준 뒤 잠깐 쉬었다가 만듭니다.
+      const later = window.requestIdleCallback || ((f) => setTimeout(f, 200));
+      requestAnimationFrame(() => requestAnimationFrame(() => later(() => { sc.prepareCity(); waitUI(); }, { timeout: 1200 })));
     } catch (e) { console.warn('3D scene disabled:', e); }
+    waitUI();
   });
 }

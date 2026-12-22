@@ -46,7 +46,7 @@ export function buildCity(T, H) {
 
   scene.add(new T.HemisphereLight(lin(0xdde8f4), lin(0x7d7f78), 0.75));
   const sunL = new T.DirectionalLight(lin(0xffeed6), 2.35);
-  sunL.castShadow = true; sunL.shadow.mapSize.set(2048, 2048); sunL.shadow.bias = -0.0004; sunL.shadow.normalBias = 0.08;
+  sunL.castShadow = true; sunL.shadow.mapSize.set(H.lowShadow ? 1024 : 2048, H.lowShadow ? 1024 : 2048); sunL.shadow.bias = -0.0004; sunL.shadow.normalBias = 0.08;
   scene.add(sunL); scene.add(sunL.target);
   let shTg = new T.Vector3(1e9, 0, 0), shExt = 0, shDirty = true;
   const setShadow = (tg, ext) => {
