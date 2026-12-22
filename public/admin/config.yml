@@ -25,6 +25,13 @@ app_title: xICT Lab 관리자
 
 media_folder: public/images/uploads
 public_folder: /images/uploads
+# 항목별 사진 폴더(media_folder)는 반드시 '/' 로 시작해야 저장소 기준 경로가 됩니다.
+# ('/' 가 없으면 글 파일(src/data) 기준으로 저장되어 사이트에서 사진이 깨집니다.)
+media_libraries:
+  default:
+    config:
+      # 올린 사진 파일 이름의 공백·괄호 등을 하이픈으로 바꿔 저장 (예: '수상 (1).jpg' → '수상-1.jpg')
+      slugify_filename: true
 
 output:
   omit_empty_optional_fields: true
@@ -90,13 +97,13 @@ collections:
                   - { label: 공지, value: notice }
               - { name: title, label: 제목, widget: string }
               - { name: detail, label: 한 줄 설명, widget: string, required: false, hint: "예: 곽희주·정태영 연구원 논문 2편 발표" }
-              - { name: image, label: 대표 사진, widget: image, required: false, media_folder: public/images/news, public_folder: /images/news, hint: "비워 두면 홈과 News 페이지에서 사진 없이 표시됩니다. 파일 이름은 영문·숫자·하이픈만 쓰세요." }
+              - { name: image, label: 대표 사진, widget: image, required: false, media_folder: /public/images/news, public_folder: /images/news, hint: "비워 두면 홈과 News 페이지에서 사진 없이 표시됩니다. 파일 이름은 영문·숫자·하이픈만 쓰세요." }
               - { name: alt, label: 사진 설명, widget: string, required: false, hint: "사진에 무엇이 있는지 짧게(화면 낭독기용). 예: 학회 현수막 앞 연구실 구성원 네 명" }
               - name: gallery
                 label: 추가 사진
                 widget: list
                 required: false
-                field: { name: src, label: 사진, widget: image, media_folder: public/images/news, public_folder: /images/news }
+                field: { name: src, label: 사진, widget: image, media_folder: /public/images/news, public_folder: /images/news }
               - { name: link, label: 외부 링크, widget: string, required: false }
 
       - name: members
@@ -127,7 +134,7 @@ collections:
               - { name: since, label: 입학, widget: string, required: false, hint: "예: 2026.03" }
               - { name: interests, label: 연구 관심 분야, widget: list, required: false, hint: "쉼표로 구분" }
               - { name: email, label: 이메일, widget: string, required: false }
-              - { name: photo, label: 사진, widget: image, required: false, media_folder: public/images/people, public_folder: /images/people, hint: "세로 증명사진(4:5 정도)" }
+              - { name: photo, label: 사진, widget: image, required: false, media_folder: /public/images/people, public_folder: /images/people, hint: "세로 증명사진(4:5 정도)" }
               - { name: contact, label: 홈 Join Us 에 연락처로 표시, widget: boolean, required: false, default: false }
 
       - name: alumni
@@ -270,7 +277,7 @@ collections:
           - { name: email, label: 이메일, widget: string }
           - { name: office, label: 연구실, widget: string, required: false }
           - { name: office_hour, label: 면담 시간, widget: string, required: false }
-          - { name: photo, label: 사진, widget: image, required: false, media_folder: public/images/people, public_folder: /images/people }
+          - { name: photo, label: 사진, widget: image, required: false, media_folder: /public/images/people, public_folder: /images/people }
           - name: career
             label: 경력
             label_singular: 경력
@@ -349,4 +356,4 @@ collections:
                 label: 그림
                 widget: list
                 required: false
-                field: { name: src, label: 그림, widget: image, media_folder: public/images/research, public_folder: /images/research }
+                field: { name: src, label: 그림, widget: image, media_folder: /public/images/research, public_folder: /images/research }
