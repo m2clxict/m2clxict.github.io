@@ -204,3 +204,145 @@ collections:
               - { name: role, label: 역할, widget: string, required: false, hint: "예: 연구책임, 공동연구" }
               - { name: number, label: 과제 번호, widget: string, required: false }
               - { name: parent, label: 상위 과제, widget: string, required: false }
+
+  - name: pages
+    label: 페이지 문구
+    icon: web
+    files:
+      - name: home
+        label: 홈 첫 화면 (3D 장면 위 글)
+        file: src/data/home.yaml
+        icon: home
+        fields:
+          - name: intro
+            label: 맨 처음 화면
+            widget: object
+            fields:
+              - { name: eyebrow, label: 맨 위 작은 글씨, widget: string }
+              - { name: line1, label: 제목 첫 줄, widget: string }
+              - { name: line2, label: 제목 둘째 줄 (노란 글씨 앞), widget: string }
+              - { name: highlight, label: 노란 글씨, widget: string }
+              - { name: sub, label: 설명, widget: text }
+          - name: chapters
+            label: 스크롤 장면 4개
+            label_singular: 장면
+            widget: list
+            allow_add: false
+            allow_remove: false
+            allow_reorder: false
+            summary: "{{fields.num}} · {{fields.label}}"
+            hint: "장면 순서와 개수는 3D 화면에 맞춰져 있어 글만 고칠 수 있습니다. 줄을 바꿀 자리에 <br> 을 넣으세요."
+            fields:
+              - { name: num, label: 번호, widget: string, readonly: true }
+              - { name: label, label: 작은 영문 제목, widget: string }
+              - { name: dark, label: 우주 배경(흰 글씨), widget: boolean, readonly: true }
+              - { name: title, label: 큰 제목, widget: string }
+              - { name: body, label: 설명, widget: text }
+              - { name: tag, label: 과제 표시 (파란 글씨), widget: string, required: false }
+
+      - name: lab
+        label: 연구실 소개 (Lab Information)
+        file: src/data/lab.yaml
+        icon: info
+        fields:
+          - name: principles
+            label: 연구 원칙
+            label_singular: 원칙
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: 제목, widget: string }
+              - { name: body, label: 설명, widget: text }
+
+      - name: professor
+        label: 교수님
+        file: src/data/people/professor.yaml
+        icon: person
+        fields:
+          - { name: name, label: 영문 이름, widget: string }
+          - { name: name_ko, label: 한글 이름, widget: string }
+          - { name: degree, label: 학위, widget: string }
+          - { name: title, label: 직함, widget: string }
+          - { name: email, label: 이메일, widget: string }
+          - { name: office, label: 연구실, widget: string, required: false }
+          - { name: office_hour, label: 면담 시간, widget: string, required: false }
+          - { name: photo, label: 사진, widget: image, required: false, media_folder: public/images/people, public_folder: /images/people }
+          - name: career
+            label: 경력
+            label_singular: 경력
+            widget: list
+            add_to_top: true
+            collapsed: true
+            summary: "{{fields.period}} · {{fields.org}}"
+            fields: [{ name: period, label: 기간, widget: string }, { name: org, label: 기관, widget: string }]
+          - name: education
+            label: 학력
+            label_singular: 학력
+            widget: list
+            collapsed: true
+            summary: "{{fields.year}} · {{fields.degree}}"
+            fields: [{ name: year, label: 연월, widget: string }, { name: degree, label: 학위, widget: string }, { name: school, label: 학교, widget: string }]
+          - name: activity
+            label: 주요 활동
+            label_singular: 활동
+            widget: list
+            add_to_top: true
+            collapsed: true
+            summary: "{{fields.period}} · {{fields.role}}"
+            fields: [{ name: period, label: 기간, widget: string }, { name: role, label: 역할, widget: string }]
+          - name: awards
+            label: 수상
+            label_singular: 수상
+            widget: list
+            add_to_top: true
+            collapsed: true
+            summary: "{{fields.date}} · {{fields.title}}"
+            fields: [{ name: date, label: 연월, widget: string }, { name: title, label: 내용, widget: string }, { name: by, label: 수여 기관, widget: string, required: false }]
+          - name: membership
+            label: 학회 회원
+            label_singular: 회원
+            widget: list
+            collapsed: true
+            summary: "{{fields.since}} · {{fields.org}}"
+            fields: [{ name: since, label: 가입 연도, widget: string }, { name: org, label: 학회, widget: string }]
+
+      - name: research
+        label: Research 페이지
+        file: src/data/research.yaml
+        icon: biotech
+        fields:
+          - name: areas
+            label: 연구 분야 (홈·Research)
+            label_singular: 분야
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: 분야, widget: string }
+              - { name: tags, label: 키워드, widget: list, required: false, hint: "쉼표로 구분" }
+          - name: featured
+            label: 연구 과제 상세
+            label_singular: 과제
+            widget: list
+            add_to_top: true
+            collapsed: true
+            summary: "{{fields.period}} · {{fields.title}}"
+            fields:
+              - name: status
+                label: 상태
+                widget: select
+                options: [{ label: 진행 중, value: ongoing }, { label: 완료, value: completed }]
+              - { name: funder, label: 지원 기관, widget: string }
+              - { name: title, label: 과제명, widget: string }
+              - { name: subtitle, label: 부제, widget: string, required: false }
+              - { name: period, label: 기간, widget: string, hint: "예: 2026.03.01 – 2030.02.28" }
+              - { name: keywords, label: 키워드, widget: list, required: false, hint: "쉼표로 구분" }
+              - name: goals
+                label: 연구 목표
+                widget: list
+                required: false
+                field: { name: goal, label: 목표, widget: string }
+              - name: figures
+                label: 그림
+                widget: list
+                required: false
+                field: { name: src, label: 그림, widget: image, media_folder: public/images/research, public_folder: /images/research }

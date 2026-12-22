@@ -164,3 +164,12 @@ export const labNames = [
   professor.name, professor.name_ko, 'Cheolwoo YOU', 'YOU, Cheol Woo',
   ...members.flatMap((m) => [m.name, m.name_en].filter(Boolean) as string[]),
 ];
+
+// ---------- home hero ----------
+export const home = load(
+  'home.yaml',
+  z.object({
+    intro: z.object({ eyebrow: str, line1: str, line2: str, highlight: str, sub: str }),
+    chapters: z.array(z.object({ num: ym, label: str, dark: z.boolean().default(false), title: str, body: str, tag: opt })).length(4, '장은 4개여야 합니다(3D 장면과 맞춰져 있음)'),
+  }),
+);
