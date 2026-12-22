@@ -5,12 +5,13 @@ import { buildCity } from './city.js';
 export function buildScene(THREE, canvas, opts) {
   const T = THREE, U = opts.urls, reduced = !!opts.reduced;
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.outputEncoding = T.sRGBEncoding;
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.12;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate = false; // city.js 가 시점이 바뀔 때만 다시 그립니다.
   const camera = new T.PerspectiveCamera(32, 16 / 9, 0.004, 4000);
   const loader = new T.TextureLoader();
   const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
@@ -189,7 +190,9 @@ export function buildScene(THREE, canvas, opts) {
   let S = mkS(false);
   const spacePose = (p) => {
     let i = 0; while (i < S.length - 2 && p > S[i + 1].p) i++;
-    const a = S[i], b = S[i + 1]; const u = ss(a.p, b.p, p);
+    const a = S[i], b = S[i + 1]; const lu = clamp((p - a.p) / (b.p - a.p), 0, 1);
+    // 가운데 키프레임에서는 완전히 멈추지 않게 선형과 섞습니다(처음·끝 구간만 완전 감속).
+    const w = (i === 0 ? 1 : 0.45), u = i === S.length - 2 ? ss(a.p, b.p, p) : lu + (ss(a.p, b.p, p) - lu) * w;
     let pos;
     if (i >= 2) { const ra = a.pos.length(), rb = b.pos.length(); const da = a.pos.clone().normalize(), db = b.pos.clone().normalize(); const q = new T.Quaternion().setFromUnitVectors(da, db); const qi = new T.Quaternion().slerp(q, u); pos = da.applyQuaternion(qi).multiplyScalar(ra + (rb - ra) * Math.pow(u, 1.6)); }
     else { pos = lerpV(a.pos, b.pos, u); if (pos.length() < 1.3) pos.setLength(1.3); }
@@ -204,7 +207,7 @@ export function buildScene(THREE, canvas, opts) {
     const p = prog, inCity = p >= 0.515;
     beamMats.forEach((m) => { m.uniforms.t.value = t; });
     if (!inCity) {
-      if (camera.near !== 0.004) { camera.near = 0.004; camera.far = 4000; camera.updateProjectionMatrix(); }
+      if (camera.near !== 0.004 || camera.far !== 4000) { camera.near = 0.004; camera.far = 4000; camera.updateProjectionMatrix(); }
       renderer.toneMappingExposure = 1.12;
       const pose = spacePose(p);
       camera.position.copy(pose.pos); camera.up.copy(pose.up); camera.lookAt(pose.tgt);
@@ -231,7 +234,7 @@ export function buildScene(THREE, canvas, opts) {
       lbSat.material.opacity = narrow ? 0 : cv * (best.v && best.v.clone().project(camera).x < 0.4 ? 1 : 0); if (best.v) lbSat.position.copy(best.v);
       renderer.render(space, camera);
     } else {
-      if (camera.near !== 0.5) { camera.near = 0.5; camera.far = 9000; camera.updateProjectionMatrix(); }
+      if (camera.far !== 9000) { camera.far = 9000; camera.updateProjectionMatrix(); }
       renderer.toneMappingExposure = 0.96;
       cityW.update(t, p, camera, narrow);
       renderer.render(cityW.scene, camera);

@@ -11,15 +11,17 @@ const sorted = [...members].sort((a, b) => order[a.program] - order[b.program]);
 <section class:list={['ppl', 'section', { alt }]} id="members">
     <div class="wrap">
       <div class="head-row"><div><p class="label">Lab members</p><h2 class="h-en">Lab Members</h2></div><span class="mono" style="color:var(--mute)">{members.length} researchers</span></div>
-      <div class="grid-auto" style="--min:280px">
+      <div class="mlist">
         {sorted.map((m) => (
           <article class="mem rv">
-            {m.photo ? <img src={u(m.photo)} alt={m.name} loading="lazy" /> : <div class="ph sm" aria-hidden="true">{initials(m.name)}</div>}
-            <h3>{m.name}{m.name_en && <span class="mono">{m.name_en}</span>}</h3>
-            <p class="prog">{programLabel(m.program).ko} · <span class="mono">{programLabel(m.program).en}</span></p>
-            <p class="dep">{m.department}{m.since && ` · ${m.since} ~`}</p>
-            {m.interests.length > 0 && <div class="chips">{m.interests.map((t) => <span class="chip">{t}</span>)}</div>}
-            {m.email && <a class="mail mono" href={`mailto:${m.email}`}>{m.email}</a>}
+            <div class="pic">{m.photo ? <img src={u(m.photo)} alt={m.name} loading="lazy" decoding="async" /> : <div class="ph" aria-hidden="true">{initials(m.name)}</div>}</div>
+            <div class="info">
+              <h3>{m.name}{m.name_en && <span class="mono">{m.name_en}</span>}</h3>
+              <p class="prog">{programLabel(m.program).ko} · <span class="mono">{programLabel(m.program).en}</span></p>
+              <p class="dep">{m.department}{m.since && ` · ${m.since} ~`}</p>
+              {m.interests.length > 0 && <div class="ri"><p class="mono">Research interests</p><p>{m.interests.join(', ')}</p></div>}
+              {m.email && <a class="mail mono" href={`mailto:${m.email}`}>{m.email}</a>}
+            </div>
           </article>
         ))}
       </div>

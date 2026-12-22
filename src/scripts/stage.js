@@ -18,22 +18,26 @@ export function initStage({ track, stage, canvas, base }) {
     root.style.setProperty('--hb', r.bottom < 90 || p > 0.515 ? '1' : '0');
   };
 
+  // 스크롤 위치(p)를 바로 쓰지 않고 부드럽게 따라가게(ps) 해서 휠 한 칸마다 화면이 툭툭 끊기지 않게 합니다.
+  let ps = -1, prev = 0;
   const tick = (now) => {
     raf = requestAnimationFrame(tick);
+    const dt = Math.min(0.1, prev ? (now - prev) / 1000 : 0.016); prev = now;
     const r = track.getBoundingClientRect();
     const sh = stage.clientHeight;
     const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - sh)));
-    if (Math.abs(p - lp) > 1e-4 || lp < 0) { lp = p; vars(p, r); }
+    if (ps < 0 || mq.matches || Math.abs(p - ps) > 0.25) ps = p;
+    else { ps += (p - ps) * (1 - Math.exp(-dt / 0.14)); if (Math.abs(p - ps) < 2e-5) ps = p; }
+    if (Math.abs(ps - lp) > 1e-5 || lp < 0) { lp = ps; vars(ps, r); }
     if (!sc || !(r.bottom > 0 && r.top < window.innerHeight)) return;
     const w = stage.clientWidth;
     if (w !== cw || sh !== ch) { cw = w; ch = sh; sc.resize(w, sh); }
-    sc.setProgress(p);
-    if (mq.matches ? !sc.needs() : now - last < 22) return;
+    sc.setProgress(ps);
+    if (mq.matches && !sc.needs()) return;
     last = now;
     sc.render(mq.matches ? 12 : (now - t0) / 1000 + 12);
   };
   raf = requestAnimationFrame(tick);
-  window.addEventListener('scroll', () => { const r = track.getBoundingClientRect(); vars(lp < 0 ? 0 : lp, r); }, { passive: true });
 
   // WebGL 이 없으면 정지 이미지(배경)만 보입니다.
   const gl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();

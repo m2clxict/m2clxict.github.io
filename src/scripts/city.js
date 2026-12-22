@@ -48,7 +48,10 @@ export function buildCity(T, H) {
   const sunL = new T.DirectionalLight(lin(0xffeed6), 2.35);
   sunL.castShadow = true; sunL.shadow.mapSize.set(2048, 2048); sunL.shadow.bias = -0.0004; sunL.shadow.normalBias = 0.08;
   scene.add(sunL); scene.add(sunL.target);
+  let shTg = new T.Vector3(1e9, 0, 0), shExt = 0, shDirty = true;
   const setShadow = (tg, ext) => {
+    if (!shDirty && tg.distanceToSquared(shTg) < 1e-4 && Math.abs(ext - shExt) < 1e-3) return;
+    shTg.copy(tg); shExt = ext; shDirty = false; renderer.shadowMap.needsUpdate = true;
     sunL.target.position.copy(tg); sunL.position.copy(tg).addScaledVector(SUN, 700);
     const c = sunL.shadow.camera; c.left = -ext; c.right = ext; c.top = ext; c.bottom = -ext; c.near = 150; c.far = 1500; c.updateProjectionMatrix();
   };
@@ -121,7 +124,7 @@ export function buildCity(T, H) {
   // ground
   const ground = new T.Mesh(new T.PlaneGeometry(12000, 12000), wmat({ color: lin(0x9fa398), roughness: 1, envMapIntensity: 0.3 },
     'diffuseColor.rgb *= 0.85 + 0.25 * fbm(vWP.xz * 0.004) + 0.08 * vn(vWP.xz * 0.08);'));
-  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  ground.rotation.x = -Math.PI / 2; ground.position.y = -0.06; ground.receiveShadow = true; scene.add(ground);
 
   { // distant mountains (haze hides detail)
     const RS = 36, AS = 200, pos = [], col = [], idx = [];
@@ -395,6 +398,9 @@ export function buildCity(T, H) {
   // ground planes (instanced per material)
   const planeGeo = new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
   const pmat = { asphalt, paver, lot: lotM, grass, granite };
+  // 겹쳐 놓인 바닥 층(땅 < 대지·잔디 < 도로 < 차선)이 멀리서 깜빡이지 않도록 깊이 오프셋을 줍니다.
+  const layer = (m, k) => { m.polygonOffset = true; m.polygonOffsetFactor = -k; m.polygonOffsetUnits = -k * 2; };
+  layer(lotM, 1); layer(grass, 1); layer(asphalt, 2); layer(granite, 2);
   Object.keys(planes).forEach((k) => { const m = inst(planeGeo, pmat[k], planes[k], (o, r) => { o.position.set((r[0] + r[2]) / 2, r[4], (r[1] + r[3]) / 2); o.scale.set(r[2] - r[0], 1, r[3] - r[1]); }); m.receiveShadow = true; });
   // raised sidewalks + median
   const sidewalks = curbs.filter((c) => c[4] !== 'median');
@@ -422,7 +428,7 @@ export function buildCity(T, H) {
     });
     for (let x = 22; x < XMAX; x += 9) { mark(x, zc, 4.5, 0.14, 1); mark(-x, zc, 4.5, 0.14, 1); }
   });
-  { const wm = new T.MeshStandardMaterial({ color: lin(0xf2f2ee), roughness: 0.7 }), ym = new T.MeshStandardMaterial({ color: lin(0xf0c030), roughness: 0.7 });
+  { const wm = new T.MeshStandardMaterial({ color: lin(0xf2f2ee), roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 }), ym = new T.MeshStandardMaterial({ color: lin(0xf0c030), roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 });
     inst(planeGeo, wm, marks.filter((m) => !m[4]), (o, m) => { o.position.set(m[0], 0.03, m[1]); o.scale.set(m[2], 1, m[3]); }).receiveShadow = true;
     inst(planeGeo, ym, marks.filter((m) => m[4]), (o, m) => { o.position.set(m[0], 0.03, m[1]); o.scale.set(m[2], 1, m[3]); }).receiveShadow = true; }
 
@@ -446,7 +452,8 @@ export function buildCity(T, H) {
   const leafM = wmat({ vertexColors: true, roughness: 0.88, envMapIntensity: 0.35 }, 'diffuseColor.rgb *= 0.72 + 0.5 * vn(vWP.xz * 2.2 + vWP.y * 2.7);');
   const barkM = new T.MeshStandardMaterial({ color: lin(0x6f6152), roughness: 0.95 });
   const trees = [];
-  const tree = (x, z, s, kind) => { if (inGS(x, z) && kind !== 'gs') return; trees.push([x, z, s || rr(0.85, 1.2), kind]); };
+  // XR 광장 앞 보도(마지막 장면 카메라가 내려오는 길목)는 비워 둡니다.
+  const tree = (x, z, s, kind) => { if (inGS(x, z) && kind !== 'gs') return; if (x > 8 && x < 20 && z > 20 && z < 48) return; trees.push([x, z, s || rr(0.85, 1.2), kind]); };
   for (let z = ZMIN; z < ZMAX; z += 9) { if (ZC.some((zc) => Math.abs(z - zc) < 13)) continue; [-14.2, 14.2].forEach((x) => tree(x + rr(-0.2, 0.2), z + rr(-0.5, 0.5))); tree(0, z + 4.5, rr(0.7, 0.85)); }
   ZC.forEach((zc) => { for (let x = 24; x < XMAX; x += 11) [-1, 1].forEach((s) => { tree(s * x, zc - 9.2); tree(s * x, zc + 9.2); }); });
   for (let i = 0; i < 70; i++) tree(rr(PARK.x0 + 4, PARK.x1 - 4), rr(PARK.z0 + 4, PARK.z1 - 4), rr(1.0, 1.6));
@@ -522,10 +529,10 @@ export function buildCity(T, H) {
     const d = VT[k], list = allV.filter((v) => v.ty === k);
     const fr = merge(d.front.map((g) => tint(g, 0xfffbe8))), re = merge(d.rear.map((g) => tint(g, 0xff2a2a)));
     const mk2 = (geo, mat, sh) => { const m = new T.InstancedMesh(geo, mat, list.length); m.frustumCulled = false; if (sh) m.castShadow = true; scene.add(m); return m; };
-    const paint = mk2(merge(d.paint), paintM, true);
+    const paint = mk2(merge(d.paint), paintM, false);
     paint.instanceColor = new T.InstancedBufferAttribute(new Float32Array(list.length * 3), 3);
     list.forEach((v, i) => paint.instanceColor.setXYZ(i, v.col.r, v.col.g, v.col.b));
-    vmesh[k] = { list, ms: [paint, mk2(merge(d.glass), vglassM, true), mk2(merge(d.dark), vdarkM, true), mk2(merge([fr, re]), lampM)] };
+    vmesh[k] = { list, ms: [paint, mk2(merge(d.glass), vglassM, false), mk2(merge(d.dark), vdarkM, false), mk2(merge([fr, re]), lampM)] };
   });
   const lidar = new T.InstancedMesh(merge([cyl(0.16, 0.18, 0.14, 16, 0, 1.79, -0.2), tint(cyl(0.165, 0.165, 0.05, 16, 0, 1.8, -0.2), 0x64A4DE)]), new T.MeshStandardMaterial({ vertexColors: true, color: lin(0x22252a), roughness: 0.3, metalness: 0.5 }), 3);
   lidar.frustumCulled = false; scene.add(lidar);
@@ -601,7 +608,7 @@ export function buildCity(T, H) {
       const rot = new T.Mesh(new T.CircleGeometry(0.42, 32), new T.MeshBasicMaterial({ color: 0x9aa4b4, transparent: true, opacity: 0.3, side: T.DoubleSide, depthWrite: false })); rot.rotation.x = -Math.PI / 2; rot.position.set(p[0] * 0.78, 0.16, p[1] * 0.78); drone.add(rot); rotors.push(rot);
     });
     const cam = new T.Mesh(new T.SphereGeometry(0.1, 16, 10), gr); cam.position.set(0, -0.2, 0.35); drone.add(cam);
-    drone.traverse((o) => { if (o.isMesh) o.castShadow = true; }); drone.scale.setScalar(1.5); scene.add(drone); }
+    drone.scale.setScalar(1.5); scene.add(drone); }
   const droneBase = V3(-4, 26, -38);
   const upMat = beamMat(0x64A4DE, false, 0.2); const upBeam = mkBeam(upMat, 0.16); scene.add(upBeam);
   const daMat = beamMat(0x4A93D6, false, 0.32); const daBeam = mkBeam(daMat, 0.07); scene.add(daBeam);
@@ -634,7 +641,7 @@ export function buildCity(T, H) {
     [-0.26, 0, 0.26].forEach((x) => [-1, 1].forEach((s) => { const w = new T.Mesh(new T.CylinderGeometry(0.1, 0.1, 0.07, 16).rotateX(Math.PI / 2), dark); w.position.set(x, 0.1, s * 0.27); robot.add(w); }));
     const mast = new T.Mesh(new T.CylinderGeometry(0.008, 0.008, 1.1, 6), dark); mast.position.set(-0.3, 1.25, 0.15); robot.add(mast);
     const flag = new T.Mesh(new T.PlaneGeometry(0.22, 0.14), new T.MeshStandardMaterial({ color: lin(0xff5a1f), side: T.DoubleSide })); flag.position.set(-0.19, 1.72, 0.15); robot.add(flag);
-    robot.traverse((o) => { if (o.isMesh) o.castShadow = true; }); }
+    }
   { const shel = new T.Group(); shel.position.set(16.8, 0.15, 48); scene.add(shel);
     const gl = new T.MeshStandardMaterial({ color: lin(0xcfe0ea), roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.35, envMap: cenv });
     const roof = new T.Mesh(new T.BoxGeometry(2.0, 0.12, 6.5), metal); roof.position.y = 2.7; shel.add(roof);
@@ -703,7 +710,7 @@ export function buildCity(T, H) {
         m.castShadow = true; pedMats.push(m);
       });
     }
-    onChange();
+    shDirty = true; onChange();
   }).catch((e) => console.warn('people asset', e));
   if (peopleUrl) loadPeople();
 
@@ -745,14 +752,35 @@ export function buildCity(T, H) {
   CN[1].d = 190; CN[2].d = 150;
   Object.assign(CN[4], { d: 230, az: 8, el: 40 }); Object.assign(CN[5], { d: 165, az: 6, el: 32 }); Object.assign(CN[6], { d: 115, el: 17 }); Object.assign(CN[7], { d: 100, el: 15 });
   Object.assign(CN[8], { t: V3(31.4, 2.5, 29.9), d: 14, az: -76, el: 11 }); Object.assign(CN[9], { t: V3(31.4, 2.5, 29.9), d: 12.2, az: -86, el: 10 });
+  // 광장으로 내려가기 전 경유점: 가로수 위로 지나가게 높이를 유지합니다.
+  CW.splice(8, 0, { p: 0.915, t: V3(26, 3, 18), d: 36, az: -48, el: 21 });
+  CN.splice(8, 0, { p: 0.915, t: V3(27, 3, 20), d: 34, az: -52, el: 22 });
+  // 카메라 경로: 키프레임마다 멈추지 않도록 단조 3차 보간(Fritsch–Butland)으로 잇습니다. 처음과 끝만 멈춥니다.
+  const spline = (K) => {
+    const ch = K.map((k) => [k.t.x, k.t.y, k.t.z, Math.log(k.d), k.az, k.el]);
+    const ps = K.map((k) => k.p), n = K.length;
+    const m = ch.map(() => [0, 0, 0, 0, 0, 0]);
+    for (let c = 0; c < 6; c++) for (let i = 1; i < n - 1; i++) {
+      const h0 = ps[i] - ps[i - 1], h1 = ps[i + 1] - ps[i];
+      const d0 = (ch[i][c] - ch[i - 1][c]) / h0, d1 = (ch[i + 1][c] - ch[i][c]) / h1;
+      m[i][c] = d0 * d1 <= 0 ? 0 : (3 * (h0 + h1)) / ((2 * h1 + h0) / d0 + (h1 + 2 * h0) / d1);
+    }
+    return (p) => {
+      p = clamp(p, ps[0], ps[n - 1]);
+      let i = 0; while (i < n - 2 && p > ps[i + 1]) i++;
+      const h = ps[i + 1] - ps[i], t = (p - ps[i]) / h, t2 = t * t, t3 = t2 * t;
+      const a0 = 2 * t3 - 3 * t2 + 1, a1 = t3 - 2 * t2 + t, b0 = -2 * t3 + 3 * t2, b1 = t3 - t2;
+      return ch[i].map((v, c) => a0 * v + a1 * h * m[i][c] + b0 * ch[i + 1][c] + b1 * h * m[i + 1][c]);
+    };
+  };
+  const pathW = spline(CW), pathN = spline(CN);
   let KF = CW;
-  const tmpV = V3(0, 0, 0);
   const pose = (p) => {
-    let i = 0; while (i < KF.length - 2 && p > KF[i + 1].p) i++;
-    const a = KF[i], b = KF[i + 1], u = ss(a.p, b.p, p);
-    const tg = a.t.clone().lerp(b.t, u), d = Math.exp(Math.log(a.d) + (Math.log(b.d) - Math.log(a.d)) * u), az = (a.az + (b.az - a.az) * u) * d2r, el = (a.el + (b.el - a.el) * u) * d2r;
+    const [tx, ty, tz, ld, az0, el0] = (KF === CN ? pathN : pathW)(p);
+    const tg = V3(tx, ty, tz), d = Math.exp(ld), az = az0 * d2r, el = el0 * d2r;
     return { pos: tg.clone().add(V3(d * Math.cos(el) * Math.sin(az), d * Math.sin(el), d * Math.cos(el) * Math.cos(az))), tgt: tg, d };
   };
+
 
   // ---------------------------------------------------------------- per-frame update
   const o3 = new T.Object3D();
@@ -768,6 +796,7 @@ export function buildCity(T, H) {
     KF = narrow ? CN : CW;
     const ps = pose(p);
     camera.position.copy(ps.pos); camera.up.set(0, 1, 0); camera.lookAt(ps.tgt); camera.updateMatrixWorld();
+    const nr = clamp(ps.d * 0.01, 0.3, 8); if (Math.abs(camera.near - nr) > 1e-3) { camera.near = nr; camera.updateProjectionMatrix(); }
     sky.position.copy(camera.position);
     scene.fog.density = 0.00062 * clamp(1 - (camera.position.y - 120) / 1300, 0.3, 1);
     setShadow(ps.tgt, clamp(ps.d * 0.9, 22, 520));
@@ -831,6 +860,6 @@ export function buildCity(T, H) {
     ps.gs = gGS;
     return ps;
   };
-  void tmpV;
+
   return { scene, update, setNarrow: () => {} };
 }
