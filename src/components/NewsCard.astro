@@ -4,7 +4,7 @@ interface Props { n: { date: string; category: string; title: string; detail?: s
 const { n, i = 0, detail = false } = Astro.props;
 const CAT: Record<string, string> = { award: 'AWARD', grant: 'GRANT', conference: 'CONFERENCE', notice: 'NOTICE', paper: 'PAPER' };
 const date = n.date.split('-').join('. ');
-// 사진(image)이 없으면 연구 분야 그림 5장(3D 장면)을 순서대로 돌려 씁니다. 이웃한 카드끼리 겹치지 않습니다.
+// 사진(image)이 없으면: News 페이지에서는 사진 자리를 비워 두고, 홈 카드에서만 기본 그림 5장을 돌려 씁니다.
 const src = u(n.image || `/images/news/default-${(i % 5) + 1}.jpg`);
 const alt = n.image ? (n.alt || n.title) : '';
 // News 페이지: 대표 사진 + 추가 사진을 한 줄 슬라이드로 보여 줍니다(옆으로 넘기기).
@@ -30,7 +30,7 @@ const shots = [src, ...(n.gallery || []).map((g) => u(g))];
         </>
       )}
     </div>
-  ) : (
+  ) : detail ? null : (
     <div class="ph"><img src={src} alt={alt} loading="lazy" decoding="async" /></div>
   )}
 </article>

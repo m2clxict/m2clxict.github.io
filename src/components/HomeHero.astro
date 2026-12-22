@@ -58,6 +58,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .veil { position: absolute; inset: 0; background: #EEF3FA; opacity: var(--veil, 0); pointer-events: none; }
 
   .ch0 { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; padding-bottom: 40px; opacity: var(--o0, 1); transform: translateY(calc((1 - var(--o0, 1)) * -40px)); }
+  /* 밝은 지구 위에서도 글씨가 보이도록 글 뒤에 어두운 그라데이션을 깝니다. */
+  .ch0::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: -180px; bottom: 0; pointer-events: none;
+    background: linear-gradient(to top, rgba(3, 7, 16, .86) 0%, rgba(3, 7, 16, .62) 55%, rgba(3, 7, 16, 0) 100%), linear-gradient(to right, rgba(3, 7, 16, .55) 0%, rgba(3, 7, 16, 0) 62%); }
+  .ch0 h1, .ch0 .sub, .ch0 .eyebrow { text-shadow: 0 2px 22px rgba(0, 0, 0, .55), 0 1px 3px rgba(0, 0, 0, .5); }
   .eyebrow { margin: 0 0 20px; font: 600 13px/1.5 var(--en); letter-spacing: .16em; color: #AEB9CE; }
   h1 { margin: 0; font: 500 clamp(40px, 5.4vw, 80px)/1.0 var(--en); letter-spacing: -.035em; color: #fff; }
   h1 span { color: #FFD23F; }
@@ -104,6 +108,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   @media (max-width: 760px) {
     .rail, .hint { display: none; }
     .ch0 { top: 92px; bottom: auto; }
+    .ch0::before { top: -92px; bottom: -160px; background: linear-gradient(to bottom, rgba(3, 7, 16, .86) 0%, rgba(3, 7, 16, .6) 60%, rgba(3, 7, 16, 0) 100%); }
     h1 { font-size: 40px; }
     .chap { top: 92px; transform: none; }
   }
