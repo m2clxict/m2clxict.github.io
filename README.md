@@ -55,6 +55,19 @@
 
 홈 화면에는 날짜가 가장 최근인 4개가 자동으로 나옵니다.
 
+### Research 페이지 과제 그림 바꾸기
+`public/images/research/` 의 그림은 지금 임시 그림입니다. 같은 파일 이름으로 덮어쓰면 바로 바뀝니다.
+
+| 과제 | 파일 |
+|---|---|
+| Cell-Free Massive MIMO 빔 포커싱 (NRF, 2026–2030) | `cellfree-beamfocus.jpg` |
+| 기지국 에너지 초절감 Air Interface (NRF, 2024–2027) | `energy-air-interface.jpg` |
+| 저궤도 위성 네트워크 슬라이스 (ETRI, 2025–2026) | `leo-network-slice.jpg` |
+| 스트리밍 3차원 디지털미디어 (IITP, 2023–2025) | `3d-media-streaming.jpg` |
+| 6G STAR-MAC (IITP, 2021–2025) | `star-mac.jpg` |
+
+파일 형식이나 이름을 바꾸려면 `src/data/research.yaml` 의 `figure:` 경로도 같이 고치세요.
+
 ### 국제 저널 논문 추가 (`international-journals.yaml` 맨 위에)
 ```yaml
 - title: Paper Title Here

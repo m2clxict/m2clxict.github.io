@@ -8,7 +8,7 @@ const years = [...new Set(done.map((p) => p.end.slice(0, 4)))].sort((a, b) => b.
 const per = (p: { start: string; end: string }) => `${p.start.slice(0, 7)} – ${p.end.slice(0, 7)}`;
 ---
 <Base title="Projects" current="projects">
-  <PageTop label="Projects" title="Funded Projects" lead={`2007년부터 수행한 연구과제 ${projects.length}건입니다. 진행 중 여부는 종료일 기준으로 자동 표시됩니다.`} />
+  <PageTop label="Projects" title="Funded Projects" />
 
   <section class="section">
     <div class="wrap">
