@@ -8,6 +8,23 @@
 
 ---
 
+## 0. 가장 쉬운 방법: 관리자 페이지 (`/admin`)
+
+사이트 맨 아래 **관리자** 링크(또는 `https://m2clxict.github.io/admin/`)로 들어가면 뉴스·재학생·졸업생·논문·특허·과제를
+양식에 맞춰 쓰고 사진도 끌어다 올릴 수 있습니다. 저장하면 GitHub 에 커밋되고 **1~2분 뒤** 사이트에 반영됩니다.
+
+- 로그인은 GitHub 계정으로 합니다. 이 저장소에 **Collaborator** 로 추가된 계정만 저장할 수 있습니다
+  (저장소 Settings → Collaborators → Add people).
+- 로그인 화면에서 **Sign In with Token**(토큰으로 로그인)을 고르고 GitHub 토큰을 붙여넣습니다. 토큰은 그 브라우저에만 저장됩니다.
+  - 저장소 주인(m2clxict) 계정: GitHub → Settings → Developer settings → **Fine-grained tokens** →
+    Repository access: *Only select repositories* → `m2clxict.github.io`, Permissions → **Contents: Read and write**.
+  - 다른 멤버(Collaborator) 계정: 남의 개인 계정 저장소에는 fine-grained 토큰을 쓸 수 없으므로
+    **Tokens (classic)** → scope 는 **public_repo** 만 체크. 만료일(예: 1년)을 꼭 정하세요.
+  - 토큰은 비밀번호와 같습니다. 메신저·메일로 주고받지 말고 각자 만드세요. 공용 PC 에서는 쓰고 나서 로그아웃하세요.
+- 저장할 때마다 커밋이 하나씩 생깁니다. 형식이 틀리면 배포만 실패하고 사이트는 이전 상태로 남습니다(Actions 탭에 ❌).
+- 첫 화면 문구(3D 장면 위 글), 교수님 이력, Research 페이지는 관리자 페이지에 없습니다. 아래 1번 방법으로 고치세요.
+- 설정 파일: `public/admin/config.yml`. 데이터 항목을 바꾸면 `src/lib/data.ts` 도 같이 바꿔야 합니다.
+
 ## 1. 내용 수정하는 법 (GitHub 웹에서, 설치 불필요)
 
 1. GitHub 에서 고칠 파일을 엽니다. 예: `src/data/news.yaml`
@@ -19,6 +36,8 @@
    - ❌ 이면 *Details* 를 눌러 로그에서 `[데이터 오류]` 줄을 찾으세요. 어느 파일의 몇 번째 항목이 틀렸는지 적혀 있습니다.
 
 > 형식이 틀린 내용은 사이트에 절대 반영되지 않습니다. 겁내지 말고 고쳐 보세요.
+>
+> 첫 화면 문구(`src/components/HomeHero.astro`)에서 줄을 바꾸고 싶으면 그 자리에 `<br>` 을 넣으세요.
 
 ### 어떤 파일을 고치나요?
 

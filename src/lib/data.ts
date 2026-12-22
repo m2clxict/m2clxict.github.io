@@ -11,7 +11,8 @@ function load<T extends z.ZodTypeAny>(rel: string, schema: T): z.infer<T> {
   const file = path.join(DATA, rel);
   let raw: unknown;
   try {
-    raw = yaml.load(fs.readFileSync(file, 'utf8'));
+    // CORE_SCHEMA: 날짜처럼 보이는 값(2026-06-17)도 글자 그대로 읽습니다. 관리자 페이지(CMS)가 따옴표 없이 저장해도 안전합니다.
+    raw = yaml.load(fs.readFileSync(file, 'utf8'), { schema: yaml.CORE_SCHEMA });
   } catch (e: any) {
     throw new Error(`\n[데이터 오류] src/data/${rel} 의 YAML 문법이 잘못되었습니다.\n${e.message}\n`);
   }

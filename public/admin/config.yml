@@ -1,0 +1,205 @@
+# 관리자 페이지(/admin) 설정 — Sveltia CMS
+# 이 페이지에서 저장하면 GitHub 저장소에 커밋되고, 1~2분 뒤 사이트에 반영됩니다.
+# 항목 이름(name)은 src/lib/data.ts 의 데이터 형식과 같아야 합니다. 필드를 추가하면 data.ts 에도 추가하세요.
+
+backend:
+  name: github
+  repo: m2clxict/m2clxict.github.io
+  branch: main
+  commit_messages:
+    create: "관리자 페이지: {{collection}} 「{{slug}}」 추가"
+    update: "관리자 페이지: {{collection}} 「{{slug}}」 수정"
+    delete: "관리자 페이지: {{collection}} 「{{slug}}」 삭제"
+    uploadMedia: "관리자 페이지: 사진 업로드 {{path}}"
+    deleteMedia: "관리자 페이지: 사진 삭제 {{path}}"
+
+site_url: https://m2clxict.github.io
+display_url: https://m2clxict.github.io
+logo_url: /favicon.svg
+app_title: xICT Lab 관리자
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+output:
+  omit_empty_optional_fields: true
+
+# 논문·특허 항목 (여러 파일에서 함께 씁니다)
+fieldsets:
+  paper:
+    - { name: title, label: 제목, widget: string }
+    - { name: authors, label: 저자, widget: string, hint: "쉼표로 구분. 예: Heeju Kwak, Somin Park, Cheolwoo You" }
+    - { name: venue, label: 학술지·학회, widget: string, hint: "권·호·쪽·발표 월까지 한 줄로. 예: IEEE Access, Vol. 12, pp. 1-10, May 2026" }
+    - { name: year, label: 연도, widget: number, value_type: int, min: 1980, max: 2100 }
+    - { name: month, label: 월, widget: number, value_type: int, min: 1, max: 12, required: false }
+    - { name: index, label: 색인, widget: select, options: [SCI, SCIE, Scopus], required: false }
+    - name: status
+      label: 상태
+      widget: select
+      required: false
+      options: [{ label: 심사 중, value: under-review }, { label: 게재 승인, value: accepted }]
+    - { name: doi, label: DOI, widget: string, required: false, hint: "예: 10.1109/JIOT.2026.3754442" }
+    - { name: url, label: 링크, widget: string, required: false }
+
+  patent:
+    - { name: title, label: 발명의 명칭, widget: string }
+    - { name: title_en, label: 영문 명칭, widget: string, required: false }
+    - { name: number, label: 번호, widget: string, hint: "등록·출원 번호" }
+    - { name: date, label: 날짜, widget: string, pattern: ['^\d{4}\.\d{2}\.\d{2}$', "YYYY.MM.DD 형식으로 적어 주세요"] }
+    - name: status
+      label: 상태
+      widget: select
+      options: [{ label: 등록, value: granted }, { label: 출원, value: filed }, { label: PCT, value: pct }]
+    - { name: office, label: 특허청, widget: string, required: false }
+    - { name: inventors, label: 발명자, widget: string, required: false }
+
+collections:
+  - name: content
+    label: 소식 · 구성원
+    icon: newspaper
+    files:
+      - name: news
+        label: 뉴스
+        file: src/data/news.yaml
+        icon: campaign
+        fields:
+          - name: items
+            label: 뉴스
+            label_singular: 뉴스
+            widget: list
+            root: true
+            add_to_top: true
+            collapsed: true
+            summary: "{{fields.date}} · {{fields.title}}"
+            fields:
+              - { name: date, label: 날짜, widget: datetime, type: date, format: YYYY-MM-DD }
+              - name: category
+                label: 분류
+                widget: select
+                default: conference
+                options:
+                  - { label: 학회 발표, value: conference }
+                  - { label: 수상, value: award }
+                  - { label: 논문 게재, value: paper }
+                  - { label: 연구비 선정, value: grant }
+                  - { label: 공지, value: notice }
+              - { name: title, label: 제목, widget: string }
+              - { name: detail, label: 한 줄 설명, widget: string, required: false, hint: "예: 곽희주·정태영 연구원 논문 2편 발표" }
+              - { name: image, label: 대표 사진, widget: image, required: false, media_folder: public/images/news, public_folder: /images/news, hint: "비워 두면 기본 이미지가 들어갑니다. 파일 이름은 영문·숫자·하이픈만 쓰세요." }
+              - { name: alt, label: 사진 설명, widget: string, required: false, hint: "사진에 무엇이 있는지 짧게(화면 낭독기용). 예: 학회 현수막 앞 연구실 구성원 네 명" }
+              - name: gallery
+                label: 추가 사진
+                widget: list
+                required: false
+                field: { name: src, label: 사진, widget: image, media_folder: public/images/news, public_folder: /images/news }
+              - { name: link, label: 외부 링크, widget: string, required: false }
+
+      - name: members
+        label: 재학생
+        file: src/data/people/members.yaml
+        icon: group
+        fields:
+          - name: items
+            label: 재학생
+            label_singular: 학생
+            widget: list
+            root: true
+            collapsed: true
+            summary: "{{fields.name}} · {{fields.program}}"
+            fields:
+              - { name: id, label: ID, widget: string, pattern: ['^[a-z0-9-]+$', "영문 소문자·숫자·하이픈만. 예: hong-gildong"] }
+              - { name: name, label: 이름, widget: string }
+              - { name: name_en, label: 영문 이름, widget: string, required: false }
+              - name: program
+                label: 과정
+                widget: select
+                options:
+                  - { label: 박사과정, value: phd }
+                  - { label: 석박통합과정, value: integrated }
+                  - { label: 석사과정, value: ms }
+                  - { label: 학부연구생, value: undergrad }
+              - { name: department, label: 학과, widget: string, required: false }
+              - { name: since, label: 입학, widget: string, required: false, hint: "예: 2026.03" }
+              - { name: interests, label: 연구 관심 분야, widget: list, required: false, hint: "쉼표로 구분" }
+              - { name: email, label: 이메일, widget: string, required: false }
+              - { name: photo, label: 사진, widget: image, required: false, media_folder: public/images/people, public_folder: /images/people, hint: "세로 증명사진(4:5 정도)" }
+              - { name: contact, label: 홈 Join Us 에 연락처로 표시, widget: boolean, required: false, default: false }
+
+      - name: alumni
+        label: 졸업생
+        file: src/data/people/alumni.yaml
+        icon: school
+        fields:
+          - name: items
+            label: 졸업생
+            label_singular: 졸업생
+            widget: list
+            root: true
+            add_to_top: true
+            collapsed: true
+            summary: "{{fields.name}} · {{fields.affiliation}}"
+            fields:
+              - { name: name, label: 이름, widget: string }
+              - name: degree
+                label: 학위
+                widget: select
+                required: false
+                options: [{ label: 박사, value: PhD }, { label: 석사, value: MS }, { label: 학사, value: BS }]
+              - { name: year, label: 졸업연도, widget: string, required: false }
+              - { name: affiliation, label: 현 소속, widget: string, required: false }
+
+  - name: research
+    label: 논문 · 특허 · 과제
+    icon: science
+    files:
+      - name: intl-journals
+        label: 국제 저널
+        file: src/data/publications/international-journals.yaml
+        fields:
+          - { name: items, label: 국제 저널, label_singular: 논문, widget: list, root: true, add_to_top: true, collapsed: true, summary: "{{fields.year}} · {{fields.title}}", fields: [{ include: paper }] }
+      - name: intl-conferences
+        label: 국제 학회
+        file: src/data/publications/international-conferences.yaml
+        fields:
+          - { name: items, label: 국제 학회, label_singular: 논문, widget: list, root: true, add_to_top: true, collapsed: true, summary: "{{fields.year}} · {{fields.title}}", fields: [{ include: paper }] }
+      - name: dom-journals
+        label: 국내 저널
+        file: src/data/publications/domestic-journals.yaml
+        fields:
+          - { name: items, label: 국내 저널, label_singular: 논문, widget: list, root: true, add_to_top: true, collapsed: true, summary: "{{fields.year}} · {{fields.title}}", fields: [{ include: paper }] }
+      - name: dom-conferences
+        label: 국내 학회
+        file: src/data/publications/domestic-conferences.yaml
+        fields:
+          - { name: items, label: 국내 학회, label_singular: 논문, widget: list, root: true, add_to_top: true, collapsed: true, summary: "{{fields.year}} · {{fields.title}}", fields: [{ include: paper }] }
+      - name: intl-patents
+        label: 국제 특허
+        file: src/data/publications/international-patents.yaml
+        fields:
+          - { name: items, label: 국제 특허, label_singular: 특허, widget: list, root: true, add_to_top: true, collapsed: true, summary: "{{fields.date}} · {{fields.title}}", fields: [{ include: patent }] }
+      - name: dom-patents
+        label: 국내 특허
+        file: src/data/publications/domestic-patents.yaml
+        fields:
+          - { name: items, label: 국내 특허, label_singular: 특허, widget: list, root: true, add_to_top: true, collapsed: true, summary: "{{fields.date}} · {{fields.title}}", fields: [{ include: patent }] }
+      - name: projects
+        label: 연구 과제
+        file: src/data/projects.yaml
+        fields:
+          - name: items
+            label: 연구 과제
+            label_singular: 과제
+            widget: list
+            root: true
+            add_to_top: true
+            collapsed: true
+            summary: "{{fields.start}} · {{fields.title}}"
+            fields:
+              - { name: title, label: 과제명, widget: string }
+              - { name: start, label: 시작일, widget: string, pattern: ['^\d{4}\.\d{2}\.\d{2}$', "YYYY.MM.DD 형식으로 적어 주세요"] }
+              - { name: end, label: 종료일, widget: string, pattern: ['^\d{4}\.\d{2}\.\d{2}$', "YYYY.MM.DD 형식으로 적어 주세요"], hint: "종료일이 지나면 자동으로 '종료'로 표시됩니다." }
+              - { name: funder, label: 지원 기관, widget: string }
+              - { name: program, label: 사업명, widget: string, required: false }
+              - { name: role, label: 역할, widget: string, required: false, hint: "예: 연구책임, 공동연구" }
+              - { name: number, label: 과제 번호, widget: string, required: false }
+              - { name: parent, label: 상위 과제, widget: string, required: false }

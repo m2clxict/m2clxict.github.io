@@ -7,21 +7,31 @@ const date = n.date.split('-').join('. ');
 // 사진(image)이 없으면 연구 분야 그림 5장(3D 장면)을 순서대로 돌려 씁니다. 이웃한 카드끼리 겹치지 않습니다.
 const src = u(n.image || `/images/news/default-${(i % 5) + 1}.jpg`);
 const alt = n.image ? (n.alt || n.title) : '';
+// News 페이지: 대표 사진 + 추가 사진을 한 줄 슬라이드로 보여 줍니다(옆으로 넘기기).
+const shots = [src, ...(n.gallery || []).map((g) => u(g))];
 ---
 <article class="nc rv">
   <p class="cat">{CAT[n.category]}</p>
   <h3>{n.link ? <a href={n.link} target={n.link.startsWith('http') ? '_blank' : undefined} rel="noopener">{n.title}</a> : n.title}</h3>
   {detail && n.detail && <p class="det">{n.detail}</p>}
   <p class="date">{date}</p>
-  <div class="ph">
-    {detail && n.image
-      ? <a href={src} target="_blank" rel="noopener" aria-label={`${n.title} 사진 크게 보기`}><img src={src} alt={alt} loading="lazy" decoding="async" /></a>
-      : <img src={src} alt={alt} loading="lazy" decoding="async" />}
-  </div>
-  {detail && n.gallery && n.gallery.length > 0 && (
-    <div class="gal">
-      {n.gallery.map((g, k) => <a href={u(g)} target="_blank" rel="noopener" aria-label={`추가 사진 ${k + 1} 크게 보기`}><img src={u(g)} alt="" loading="lazy" decoding="async" /></a>)}
+  {detail && n.image ? (
+    <div class="ph sl" data-slider>
+      <div class="track" tabindex="0" aria-label={`${n.title} 사진 ${shots.length}장`}>
+        {shots.map((s, k) => (
+          <a class="slide" href={s} target="_blank" rel="noopener" aria-label={`사진 ${k + 1} 크게 보기`}><img src={s} alt={k === 0 ? alt : ''} loading="lazy" decoding="async" /></a>
+        ))}
+      </div>
+      {shots.length > 1 && (
+        <>
+          <button class="nav prev" type="button" aria-label="이전 사진" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+          <button class="nav next" type="button" aria-label="다음 사진"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+          <span class="cnt" aria-hidden="true"><b>1</b> / {shots.length}</span>
+        </>
+      )}
     </div>
+  ) : (
+    <div class="ph"><img src={src} alt={alt} loading="lazy" decoding="async" /></div>
   )}
 </article>
 <style>
@@ -35,12 +45,40 @@ const alt = n.image ? (n.alt || n.title) : '';
   .date { margin: 14px 0 0; font: 500 14px/1 var(--en); color: var(--mute); }
   .ph { margin-top: auto; padding-top: 28px; }
   .ph img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 30%; background: var(--bg2); transition: transform .5s ease; }
-  .ph a { position: relative; z-index: 1; display: block; }
-  .gal { position: relative; z-index: 1; display: flex; gap: 8px; margin-top: 8px; }
-  .gal a { flex: 0 0 calc((100% - 16px) / 3); }
-  .gal img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; background: var(--bg2); }
-  .gal a:hover img { opacity: .8; }
+  .sl { position: relative; z-index: 1; }
+  .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .track::-webkit-scrollbar { display: none; }
+  .track:focus-visible { outline: 2px solid var(--blue-t); outline-offset: 2px; }
+  .slide { flex: 0 0 100%; scroll-snap-align: start; display: block; }
+  .nav { position: absolute; top: calc(50% + 14px); transform: translateY(-50%); width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 0; background: rgba(255,255,255,.92); color: var(--ink); cursor: pointer; opacity: 0; transition: opacity .2s, background .2s; }
+  .nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .prev { left: 10px; } .next { right: 10px; }
+  .sl:hover .nav:not(:disabled), .nav:focus-visible { opacity: 1; }
+  .nav:hover { background: var(--ink); color: #fff; }
+  .nav:disabled { opacity: 0 !important; pointer-events: none; }
+  @media (hover: none) { .nav:not(:disabled) { opacity: .9; } }
+  .cnt { position: absolute; right: 10px; bottom: 10px; padding: 5px 9px; background: rgba(17,20,26,.72); color: #fff; font: 500 12px/1 var(--en); letter-spacing: .04em; }
+  .cnt b { font-weight: 700; }
   .ph { overflow: hidden; }
-  .nc:hover .ph img { transform: scale(1.035); }
+  .nc:hover .ph:not(.sl) img { transform: scale(1.035); }
   @media (prefers-reduced-motion: reduce) { .ph img, h3 a { transition: none; } }
 </style>
+<script>
+  // 사진 슬라이드: 화살표로 한 장씩 넘기고, 손가락으로 밀어도 됩니다. 몇 번째 사진인지 표시합니다.
+  document.querySelectorAll<HTMLElement>('[data-slider]').forEach((el) => {
+    const tr = el.querySelector<HTMLElement>('.track')!;
+    const prev = el.querySelector<HTMLButtonElement>('.prev');
+    const next = el.querySelector<HTMLButtonElement>('.next');
+    const cur = el.querySelector('.cnt b');
+    const n = tr.children.length;
+    if (n < 2) return;
+    const at = () => Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth));
+    const go = (k: number) => tr.scrollTo({ left: Math.max(0, Math.min(n - 1, k)) * tr.clientWidth });
+    const sync = () => { const k = at(); if (cur) cur.textContent = String(k + 1); if (prev) prev.disabled = k <= 0; if (next) next.disabled = k >= n - 1; };
+    prev?.addEventListener('click', () => go(at() - 1));
+    next?.addEventListener('click', () => go(at() + 1));
+    tr.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+    tr.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(at() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(at() - 1); } });
+    window.addEventListener('resize', () => go(at()));
+  });
+</script>
