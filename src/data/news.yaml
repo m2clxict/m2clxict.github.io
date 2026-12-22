@@ -2,9 +2,6 @@
 # 사진: image(대표 사진), alt(사진 설명), gallery(추가 사진 목록). 사진 파일은 public/images/news/ 에 둡니다.
 # category: award | grant | conference | notice | paper
 
-- date: 2026-12-22
-  category: conference
-  title: dd
 - date: 2026-06-17
   category: conference
   title: 2026년도 한국통신학회 하계종합학술발표회 발표 (제주 해비치)
