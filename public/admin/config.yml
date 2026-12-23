@@ -17,8 +17,8 @@ backend:
     uploadMedia: "관리자 페이지: 사진 업로드 {{path}}"
     deleteMedia: "관리자 페이지: 사진 삭제 {{path}}"
 
-site_url: https://m2clxict.github.io
-display_url: https://m2clxict.github.io
+site_url: https://xict.mju.ac.kr
+display_url: https://xict.mju.ac.kr
 logo:
   src: /favicon.svg
 app_title: xICT Lab 관리자
