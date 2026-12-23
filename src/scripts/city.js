@@ -794,8 +794,8 @@ export function buildCity(T, H) {
     const pk = Object.keys(geos).filter((k) => k.startsWith('ped'));
     if (pk.length) {
       const spots = [];
-      for (let z = ZMIN + 40; z < ZMAX - 40; z += rr(5, 14)) { if (ZC.some((zc) => Math.abs(z - zc) < 12)) continue; [-1, 1].forEach((s) => { if (rnd() < 0.55) spots.push([s * rr(15.2, 18.4), z, rnd() < 0.5 ? 0 : Math.PI]); }); }
-      ZC.forEach((zc) => [-1, 1].forEach((s) => { for (let k = 0; k < 3; k++) spots.push([s * rr(13.5, 18), zc + s * rr(11.5, 13), s > 0 ? Math.PI / 2 : -Math.PI / 2]); }));
+      for (let z = ZMIN + 40; z < ZMAX - 40; z += rr(5, 14)) { if (ZC.some((zc) => Math.abs(z - zc) < 12)) continue; [-1, 1].forEach((s) => { if (rnd() < 0.16) spots.push([s * rr(15.2, 18.4), z, rnd() < 0.5 ? 0 : Math.PI]); }); }
+      ZC.forEach((zc) => [-1, 1].forEach((s) => { for (let k = 0; k < 1; k++) spots.push([s * rr(13.5, 18), zc + s * rr(11.5, 13), s > 0 ? Math.PI / 2 : -Math.PI / 2]); }));
       // 화단·벤치·정류장·MEC·폴·로봇 동선 안에는 사람을 세우지 않습니다.
       const blocked = [[23, 13, 2.1], [23, 47, 2.1], [41, 13, 2.1], [41, 47, 2.1], [34, 13, 2.1], [35, 20, 1.6, 0.9], [35, 41, 1.6, 0.9], [16.8, 48, 3.6, 1.4], [37.2, 26.6, 1.2], [39.4, 25.4, 0.9],
         [39.2, 30.8, 3.4, 0.8], [43.6, 28.6, 4.2, 0.8], [37, 36.4, 0.8, 4], [41.6, 33.2, 2.8, 0.9]];
@@ -828,6 +828,9 @@ export function buildCity(T, H) {
   const focusDisk = new T.Mesh(new T.CircleGeometry(2.1, 48), new T.MeshBasicMaterial({ color: 0xff2d3f, transparent: true, opacity: 0.16, depthWrite: false, toneMapped: false })); focusDisk.rotation.x = -Math.PI / 2; scene.add(focusDisk);
   const focusGlow = new T.Sprite(new T.SpriteMaterial({ map: glowTex, color: 0xff3a4c, transparent: true, depthWrite: false, toneMapped: false })); focusGlow.scale.setScalar(3.8); scene.add(focusGlow);
   const xrMat = beamMat(0x4A93D6, false, 0.32); const xrBeam = mkBeam(xrMat, 0.03); scene.add(xrBeam);
+  // 동행인의 휴대폰과 스몰셀을 잇는 링크 (휴대폰 위치: 동행인 기준 (0, 1.27, 0.305), 방향 -2.25)
+  const phoneBeam = mkBeam(xrMat, 0.022); scene.add(phoneBeam);
+  const phonePos = V3(0, 1.27, 0.305).applyAxisAngle(V3(0, 1, 0), -2.25).add(V3(XR.x + 1.15, 0.155, XR.z - 0.55));
   const robMat = beamMat(0xff2d3f, false, 0.45); const robBeam = mkBeam(robMat, 0.03); scene.add(robBeam);
   // 첫 장면(Physical AI)용: 광장에 배송 로봇 2대와 저공 드론 1대를 더 둡니다. 모두 스몰셀과 빔으로 연결됩니다.
   const R2 = [mkRobot(), mkRobot()], robots2 = R2.map((r) => r.g); robots2.forEach((r) => scene.add(r));
@@ -949,7 +952,7 @@ export function buildCity(T, H) {
     const rz = 30.8 + 2.3 * Math.sin(t * 0.2); robot.position.set(39.2, 0.155, rz); robot.rotation.y = Math.cos(t * 0.2) > 0 ? -Math.PI / 2 : Math.PI / 2; R0.step(t);
     { const dz = 33.2 + 1.9 * Math.sin(t * 0.16), vz = Math.cos(t * 0.16); dog.g.position.set(41.6, 0.155, dz); dog.g.rotation.y = vz > 0 ? -Math.PI / 2 : Math.PI / 2; dog.step(t, Math.abs(vz) > 0.08); }
     const head = user ? user.localToWorld(headset.position.clone()) : XR.clone().add(V3(0, 1.62, 0));
-    placeBeam(xrBeam, smallCell, head); placeBeam(robBeam, smallCell, robot.position.clone().add(V3(0, 0.8, 0))); placeBeam(mecBeam, V3(37.2, 1.75, 26.6), smallCell.clone().add(V3(0, -0.5, 0)));
+    placeBeam(xrBeam, smallCell, head); placeBeam(phoneBeam, smallCell, phonePos); placeBeam(robBeam, smallCell, robot.position.clone().add(V3(0, 0.8, 0))); placeBeam(mecBeam, V3(37.2, 1.75, 26.6), smallCell.clone().add(V3(0, -0.5, 0)));
     // 추가 로봇: 하나는 광장 안쪽을 앞뒤로, 하나는 사용자 오른쪽 보도를 가로로 오갑니다.
     { const a = robots2[0], b = robots2[1];
       const z2 = 28.6 + 3.2 * Math.sin(t * 0.17 + 1.3); a.position.set(43.6, 0.155, z2); a.rotation.y = Math.cos(t * 0.17 + 1.3) > 0 ? -Math.PI / 2 : Math.PI / 2;
