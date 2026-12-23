@@ -599,16 +599,44 @@ export function buildCity(T, H) {
   const feedLines = () => dishes.map((ds, i) => { ds.elv.updateWorldMatrix(true, false); const a = ds.elv.localToWorld(V3(0, ds.D * 0.5, 0)); const dir = ds.elv.localToWorld(V3(0, 1000, 0)).sub(ds.elv.localToWorld(V3(0, 0, 0))).normalize(); placeBeam(feeds[i], a, a.clone().addScaledVector(dir, 1400)); return a; });
 
   // ---------------------------------------------------------------- drone
-  const drone = new T.Group(); const rotors = [];
-  { const dk = new T.MeshStandardMaterial({ color: lin(0xe9ebee), roughness: 0.35, metalness: 0.2, envMap: cenv }); const gr = new T.MeshStandardMaterial({ color: lin(0x2a2e35), roughness: 0.4, metalness: 0.5, envMap: cenv });
-    const body = new T.Mesh(new T.SphereGeometry(0.42, 24, 14).scale(1.0, 0.42, 1.35), dk); drone.add(body);
-    [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach((p) => {
-      drone.add(strut(V3(p[0] * 0.18, 0, p[1] * 0.22), V3(p[0] * 0.78, 0.05, p[1] * 0.78), 0.035, gr));
-      const hub = new T.Mesh(new T.CylinderGeometry(0.07, 0.08, 0.14, 12), gr); hub.position.set(p[0] * 0.78, 0.08, p[1] * 0.78); drone.add(hub);
-      const rot = new T.Mesh(new T.CircleGeometry(0.42, 32), new T.MeshBasicMaterial({ color: 0x9aa4b4, transparent: true, opacity: 0.3, side: T.DoubleSide, depthWrite: false })); rot.rotation.x = -Math.PI / 2; rot.position.set(p[0] * 0.78, 0.16, p[1] * 0.78); drone.add(rot); rotors.push(rot);
+  // 쿼드콥터: 몸체·암·모터·2엽 프로펠러(회전)·착륙 다리·짐벌 카메라, 배송용은 소포 상자를 매답니다.
+  const mkDrone = (parcel) => {
+    const g = new T.Group(), props = [];
+    const shellM = new T.MeshStandardMaterial({ color: lin(0xeef0f2), roughness: 0.32, metalness: 0.1, envMap: cenv });
+    const darkM = new T.MeshStandardMaterial({ color: lin(0x2b2f36), roughness: 0.45, metalness: 0.4, envMap: cenv });
+    const bladeM = new T.MeshStandardMaterial({ color: lin(0x1c1f24), roughness: 0.5 });
+    const discM = new T.MeshBasicMaterial({ color: 0x8c95a3, transparent: true, opacity: 0.16, side: T.DoubleSide, depthWrite: false });
+    const body = new T.Mesh(new T.SphereGeometry(0.3, 28, 16).scale(1.25, 0.42, 0.95), shellM); g.add(body);
+    const top = new T.Mesh(new T.SphereGeometry(0.2, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2).scale(1.3, 0.55, 0.9), darkM); top.position.y = 0.08; g.add(top);
+    const gps = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 0.03, 16), shellM); gps.position.set(-0.12, 0.2, 0); g.add(gps);
+    [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(([sx, sz], k) => {
+      const tip = V3(sx * 0.62, 0.04, sz * 0.62);
+      g.add(strut(V3(sx * 0.16, 0.02, sz * 0.12), tip, 0.028, shellM));
+      const motor = new T.Mesh(new T.CylinderGeometry(0.055, 0.06, 0.09, 16), darkM); motor.position.copy(tip).add(V3(0, 0.05, 0)); g.add(motor);
+      const led = new T.Mesh(new T.SphereGeometry(0.022, 8, 6), new T.MeshBasicMaterial({ color: sx > 0 ? 0xff3344 : 0x33ff88, toneMapped: false })); led.position.copy(tip).add(V3(0, -0.02, 0)); g.add(led);
+      const pr = new T.Group(); pr.position.copy(tip).add(V3(0, 0.11, 0));
+      const blade = new T.Mesh(new T.BoxGeometry(0.5, 0.008, 0.045), bladeM); blade.rotation.x = 0.12; pr.add(blade);
+      const hub = new T.Mesh(new T.CylinderGeometry(0.025, 0.025, 0.03, 10), darkM); pr.add(hub);
+      const disc = new T.Mesh(new T.CircleGeometry(0.26, 32).rotateX(-Math.PI / 2), discM); pr.add(disc);
+      pr.userData.dir = (sx * sz > 0) ? 1 : -1; g.add(pr); props.push(pr);
     });
-    const cam = new T.Mesh(new T.SphereGeometry(0.1, 16, 10), gr); cam.position.set(0, -0.2, 0.35); drone.add(cam);
-    drone.scale.setScalar(1.5); scene.add(drone); }
+    [-1, 1].forEach((sz) => {
+      g.add(strut(V3(0.1, -0.05, sz * 0.12), V3(0.16, -0.34, sz * 0.24), 0.013, darkM));
+      g.add(strut(V3(-0.1, -0.05, sz * 0.12), V3(-0.16, -0.34, sz * 0.24), 0.013, darkM));
+      const skid = new T.Mesh(new T.CylinderGeometry(0.016, 0.016, 0.62, 8).rotateZ(Math.PI / 2), darkM); skid.position.set(0, -0.34, sz * 0.24); g.add(skid);
+    });
+    const gim = new T.Mesh(new T.SphereGeometry(0.06, 14, 10), darkM); gim.position.set(0.3, -0.1, 0); g.add(gim);
+    const lens = new T.Mesh(new T.CircleGeometry(0.03, 14).rotateY(Math.PI / 2), new T.MeshStandardMaterial({ color: 0x0a1a2c, roughness: 0.05, metalness: 0.8 })); lens.position.set(0.362, -0.1, 0); g.add(lens);
+    if (parcel) {
+      const box = new T.Mesh(new T.BoxGeometry(0.34, 0.26, 0.3), new T.MeshStandardMaterial({ color: lin(0xb88a5a), roughness: 0.85 })); box.position.y = -0.62; g.add(box);
+      const tape = new T.Mesh(new T.BoxGeometry(0.345, 0.04, 0.305), new T.MeshStandardMaterial({ color: lin(0x64A4DE), roughness: 0.6 })); tape.position.y = -0.56; g.add(tape);
+      [-1, 1].forEach((sx) => [-1, 1].forEach((sz) => g.add(strut(V3(sx * 0.05, -0.08, sz * 0.05), V3(sx * 0.15, -0.49, sz * 0.13), 0.004, darkM))));
+    }
+    g.traverse((o) => { if (o.isMesh && o.material !== discM) o.castShadow = true; });
+    return { g, props };
+  };
+  const spinProps = (props, t) => props.forEach((pr) => { pr.rotation.y = pr.userData.dir * t * 31; });
+  const { g: drone, props: rotors } = mkDrone(false); drone.scale.setScalar(1.9); scene.add(drone);
   const droneBase = V3(-4, 26, -38);
   const upMat = beamMat(0x64A4DE, false, 0.2); const upBeam = mkBeam(upMat, 0.16); scene.add(upBeam);
   const daMat = beamMat(0x4A93D6, false, 0.32); const daBeam = mkBeam(daMat, 0.07); scene.add(daBeam);
@@ -631,17 +659,82 @@ export function buildCity(T, H) {
     const cab = new T.Mesh(new T.BoxGeometry(1.0, 1.75, 0.7), [cm, cm, cm, cm, vm, cm]); cab.position.y = 0.875; cab.rotation.y = -Math.PI / 2; mec.add(cab);
     const led = new T.Mesh(new T.BoxGeometry(0.02, 0.04, 0.5), mecLed); led.position.set(-0.36, 1.5, 0); mec.add(led);
     mec.traverse((o) => { if (o.isMesh) o.castShadow = true; }); }
-  const robot = new T.Group(); scene.add(robot);
-  { const shell = new T.MeshStandardMaterial({ color: lin(0xf4f5f6), roughness: 0.3, metalness: 0.05, envMap: cenv, envMapIntensity: 1.0 });
-    const dark = new T.MeshStandardMaterial({ color: lin(0x23262b), roughness: 0.6 });
-    const body = new T.Mesh(new T.CapsuleGeometry(0.28, 0.32, 6, 18).rotateZ(Math.PI / 2).scale(1, 1.05, 0.92), shell); body.position.y = 0.48; robot.add(body);
-    const lid = new T.Mesh(new T.BoxGeometry(0.62, 0.04, 0.46), new T.MeshStandardMaterial({ color: lin(0xdfe2e6), roughness: 0.4 })); lid.position.y = 0.76; robot.add(lid);
-    const face = new T.Mesh(new T.BoxGeometry(0.02, 0.16, 0.38), new T.MeshStandardMaterial({ color: lin(0x15171b), roughness: 0.1, metalness: 0.5 })); face.position.set(0.47, 0.55, 0); robot.add(face);
-    [-1, 1].forEach((s) => { const eye = new T.Mesh(new T.BoxGeometry(0.02, 0.04, 0.07), mecLed); eye.position.set(0.485, 0.57, s * 0.08); robot.add(eye); });
-    [-0.26, 0, 0.26].forEach((x) => [-1, 1].forEach((s) => { const w = new T.Mesh(new T.CylinderGeometry(0.1, 0.1, 0.07, 16).rotateX(Math.PI / 2), dark); w.position.set(x, 0.1, s * 0.27); robot.add(w); }));
-    const mast = new T.Mesh(new T.CylinderGeometry(0.008, 0.008, 1.1, 6), dark); mast.position.set(-0.3, 1.25, 0.15); robot.add(mast);
-    const flag = new T.Mesh(new T.PlaneGeometry(0.22, 0.14), new T.MeshStandardMaterial({ color: lin(0xff5a1f), side: T.DoubleSide })); flag.position.set(-0.19, 1.72, 0.15); robot.add(flag);
-    }
+  // 배송 로봇(실제 보도용 6륜 로봇 형태): 둥근 몸체, 앞 센서 띠·카메라·전조등, 뒤 미등, 로커-보기 바퀴, 깃발 안테나.
+  const rbox = (w, h, d, r, mat) => {
+    const sh = new T.Shape(), a = w / 2 - r, b = d / 2 - r, c = 0.02;
+    sh.moveTo(-a, -b - c); sh.lineTo(a, -b - c); sh.quadraticCurveTo(a + c, -b - c, a + c, -b); sh.lineTo(a + c, b); sh.quadraticCurveTo(a + c, b + c, a, b + c); sh.lineTo(-a, b + c); sh.quadraticCurveTo(-a - c, b + c, -a - c, b); sh.lineTo(-a - c, -b); sh.quadraticCurveTo(-a - c, -b - c, -a, -b - c);
+    const geo = new T.ExtrudeGeometry(sh, { depth: h - 2 * r, bevelEnabled: true, bevelThickness: r, bevelSize: r - c, bevelSegments: 4, curveSegments: 6 });
+    geo.rotateX(-Math.PI / 2); geo.translate(0, r, 0); geo.computeVertexNormals();
+    return new T.Mesh(geo, mat);
+  };
+  const roboShell = new T.MeshStandardMaterial({ color: lin(0xf3f4f5), roughness: 0.28, metalness: 0.04, envMap: cenv, envMapIntensity: 1.0 });
+  const roboLid = new T.MeshStandardMaterial({ color: lin(0xe4e7ea), roughness: 0.35, envMap: cenv });
+  const roboDark = new T.MeshStandardMaterial({ color: lin(0x22252a), roughness: 0.55, metalness: 0.2, envMap: cenv });
+  const roboGlass = new T.MeshStandardMaterial({ color: lin(0x0e1116), roughness: 0.06, metalness: 0.6, envMap: cenv, envMapIntensity: 1.4 });
+  const tireM = new T.MeshStandardMaterial({ color: lin(0x17191c), roughness: 0.85 });
+  const hubM = new T.MeshStandardMaterial({ color: lin(0x9aa1a9), roughness: 0.4, metalness: 0.6, envMap: cenv });
+  const headM = new T.MeshBasicMaterial({ color: 0xf4f8ff, toneMapped: false }), tailM = new T.MeshBasicMaterial({ color: 0xff2a3a, toneMapped: false });
+  const flagM = new T.MeshStandardMaterial({ color: lin(0xff5a1f), side: T.DoubleSide, roughness: 0.7 });
+  const mkRobot = () => {
+    const g = new T.Group(), wheels = [], R = 0.105;
+    const base = rbox(0.74, 0.3, 0.52, 0.07, roboDark); base.position.y = 0.17; g.add(base);
+    const body = rbox(0.72, 0.36, 0.54, 0.1, roboShell); body.position.y = 0.3; g.add(body);
+    const lid = rbox(0.6, 0.06, 0.46, 0.025, roboLid); lid.position.y = 0.655; g.add(lid);
+    const band = new T.Mesh(new T.BoxGeometry(0.03, 0.09, 0.42), roboGlass); band.position.set(0.365, 0.5, 0); g.add(band);
+    [-0.12, 0.12].forEach((z) => { const cam = new T.Mesh(new T.CircleGeometry(0.018, 12).rotateY(Math.PI / 2), new T.MeshBasicMaterial({ color: 0x3a6ea8, toneMapped: false })); cam.position.set(0.382, 0.5, z); g.add(cam); });
+    const head = new T.Mesh(new T.BoxGeometry(0.012, 0.022, 0.3), headM); head.position.set(0.37, 0.39, 0); g.add(head);
+    const tail = new T.Mesh(new T.BoxGeometry(0.012, 0.022, 0.26), tailM); tail.position.set(-0.37, 0.42, 0); g.add(tail);
+    [-1, 1].forEach((s) => {
+      const logo = new T.Mesh(new T.PlaneGeometry(0.3, 0.035), new T.MeshBasicMaterial({ color: lin(0x64A4DE), side: T.DoubleSide })); logo.position.set(0, 0.47, s * 0.284); g.add(logo);
+      const rocker = new T.Mesh(new T.BoxGeometry(0.62, 0.035, 0.03), roboDark); rocker.position.set(0, R + 0.03, s * 0.31); rocker.rotation.z = 0.02; g.add(rocker);
+      [-0.25, 0, 0.25].forEach((x) => {
+        const w = new T.Group(); w.position.set(x, R, s * 0.335);
+        w.add(new T.Mesh(new T.CylinderGeometry(R, R, 0.075, 22).rotateX(Math.PI / 2), tireM));
+        const hb = new T.Mesh(new T.CylinderGeometry(R * 0.55, R * 0.55, 0.078, 6).rotateX(Math.PI / 2), hubM); w.add(hb);
+        g.add(w); wheels.push(w);
+      });
+    });
+    const mast = new T.Mesh(new T.CylinderGeometry(0.007, 0.01, 1.05, 6), roboDark); mast.position.set(-0.27, 1.18, 0.17); g.add(mast);
+    const flag = new T.Mesh(new T.PlaneGeometry(0.2, 0.13, 6, 1), flagM); flag.geometry.translate(0.1, 0, 0); flag.position.set(-0.27, 1.62, 0.17); g.add(flag);
+    g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+    let last = null;
+    const step = (t) => { const p = g.position; if (last) { const d = Math.hypot(p.x - last.x, p.z - last.z); wheels.forEach((w) => { w.rotation.z -= d / R; }); } last = p.clone(); flag.rotation.y = 0.35 * Math.sin(t * 3.1 + g.id); };
+    return { g, step };
+  };
+  const R0 = mkRobot(), robot = R0.g; scene.add(robot);
+
+  // 4족 보행 점검 로봇: 몸통·센서 머리·다리 4개, 대각 걸음(trot)으로 움직입니다.
+  const mkDog = () => {
+    const g = new T.Group(), legs = [];
+    const yel = new T.MeshStandardMaterial({ color: lin(0xeeb417), roughness: 0.4, metalness: 0.05, envMap: cenv });
+    const blk = new T.MeshStandardMaterial({ color: lin(0x1d2025), roughness: 0.5, metalness: 0.3, envMap: cenv });
+    const H0 = 0.52;
+    const torso = rbox(0.86, 0.2, 0.3, 0.05, yel); torso.position.y = H0 - 0.09; g.add(torso);
+    const belly = rbox(0.7, 0.07, 0.24, 0.02, blk); belly.position.y = H0 - 0.14; g.add(belly);
+    const hd = rbox(0.14, 0.12, 0.24, 0.03, blk); hd.position.set(0.47, H0 - 0.05, 0); g.add(hd);
+    [-0.06, 0.06].forEach((z) => { const c = new T.Mesh(new T.CircleGeometry(0.018, 12).rotateY(Math.PI / 2), new T.MeshBasicMaterial({ color: 0x64A4DE, toneMapped: false })); c.position.set(0.542, H0 + 0.005, z); g.add(c); });
+    const pay = rbox(0.3, 0.07, 0.2, 0.02, blk); pay.position.set(-0.08, H0 + 0.11, 0); g.add(pay);
+    const lidar = new T.Mesh(new T.CylinderGeometry(0.05, 0.05, 0.07, 18), blk); lidar.position.set(-0.08, H0 + 0.21, 0); g.add(lidar);
+    [[0.32, 1], [0.32, -1], [-0.32, 1], [-0.32, -1]].forEach(([x, s], k) => {
+      const hip = new T.Group(); hip.position.set(x, H0 - 0.1, s * 0.17); g.add(hip);
+      const hj = new T.Mesh(new T.SphereGeometry(0.05, 12, 8), blk); hip.add(hj);
+      const thigh = new T.Group(); hip.add(thigh);
+      const tm = new T.Mesh(new T.BoxGeometry(0.07, 0.24, 0.06).translate(0, -0.12, 0), yel); thigh.add(tm);
+      const knee = new T.Group(); knee.position.y = -0.24; thigh.add(knee);
+      const sm = new T.Mesh(new T.CylinderGeometry(0.02, 0.026, 0.24, 8).translate(0, -0.12, 0), blk); knee.add(sm);
+      const foot = new T.Mesh(new T.SphereGeometry(0.032, 10, 8), blk); foot.position.y = -0.24; knee.add(foot);
+      legs.push({ thigh, knee, ph: (k === 0 || k === 3) ? 0 : Math.PI });
+    });
+    g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+    const step = (t, moving) => {
+      const w = t * 6.2;
+      legs.forEach((L) => { const a = w + L.ph, sw = moving ? Math.sin(a) : 0, lift = moving ? Math.max(0, Math.cos(a)) : 0;
+        L.thigh.rotation.z = -0.55 + 0.3 * sw; L.knee.rotation.z = 1.1 + 0.45 * lift; });
+      g.children[0].position.y = H0 - 0.09 + (moving ? 0.008 * Math.sin(w * 2) : 0);
+    };
+    return { g, step };
+  };
+  const dog = mkDog(); scene.add(dog.g);
   { const shel = new T.Group(); shel.position.set(16.8, 0.15, 48); scene.add(shel);
     const gl = new T.MeshStandardMaterial({ color: lin(0xcfe0ea), roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.35, envMap: cenv });
     const roof = new T.Mesh(new T.BoxGeometry(2.0, 0.12, 6.5), metal); roof.position.y = 2.7; shel.add(roof);
@@ -703,10 +796,14 @@ export function buildCity(T, H) {
       const spots = [];
       for (let z = ZMIN + 40; z < ZMAX - 40; z += rr(5, 14)) { if (ZC.some((zc) => Math.abs(z - zc) < 12)) continue; [-1, 1].forEach((s) => { if (rnd() < 0.55) spots.push([s * rr(15.2, 18.4), z, rnd() < 0.5 ? 0 : Math.PI]); }); }
       ZC.forEach((zc) => [-1, 1].forEach((s) => { for (let k = 0; k < 3; k++) spots.push([s * rr(13.5, 18), zc + s * rr(11.5, 13), s > 0 ? Math.PI / 2 : -Math.PI / 2]); }));
-      for (let i = 0; i < 10; i++) { const x = rr(20, 44), z = rr(10, 50); if (x < 26 || z > 40 || z < 16) spots.push([x, z, rr(0, 6.28)]); }
+      // 화단·벤치·정류장·MEC·폴·로봇 동선 안에는 사람을 세우지 않습니다.
+      const blocked = [[23, 13, 2.1], [23, 47, 2.1], [41, 13, 2.1], [41, 47, 2.1], [34, 13, 2.1], [35, 20, 1.6, 0.9], [35, 41, 1.6, 0.9], [16.8, 48, 3.6, 1.4], [37.2, 26.6, 1.2], [39.4, 25.4, 0.9],
+        [39.2, 30.8, 3.4, 0.8], [43.6, 28.6, 4.2, 0.8], [37, 36.4, 0.8, 4], [41.6, 33.2, 2.8, 0.9]];
+      const free = (x, z) => blocked.every(([bx, bz, hz, hx]) => !(Math.abs(z - bz) < hz && Math.abs(x - bx) < (hx ?? hz)));
+      for (let i = 0, n = 0; i < 60 && n < 10; i++) { const x = rr(20, 44), z = rr(10, 50); if ((x < 26 || z > 40 || z < 16) && free(x, z)) { spots.push([x, z, rr(0, 6.28)]); n++; } }
       const cloth = [0x2d3440, 0x46505f, 0x7a8491, 0xc9ccd1, 0x1f2329, 0x5a4636, 0x8a6f58, 0x2f4a6b, 0xe6e2da, 0x6b2f35].map(lin);
       pk.forEach((k, ki) => {
-        const sp = spots.filter((_, i) => i % pk.length === ki).filter((s) => Math.hypot(s[0] - XR.x, s[1] - XR.z) > 7);
+        const sp = spots.filter((_, i) => i % pk.length === ki).filter((s) => Math.hypot(s[0] - XR.x, s[1] - XR.z) > 7 && free(s[0], s[1]));
         const m = inst(geos[k].g, skinMat(), sp, (o, s) => { o.position.set(s[0], 0.15, s[1]); o.rotation.y = s[2] + rr(-0.6, 0.6); const sc = rr(0.92, 1.06); o.scale.set(sc, sc, sc); });
         m.instanceColor = new T.InstancedBufferAttribute(new Float32Array(sp.length * 3), 3); sp.forEach((_, i) => { const c = pick(cloth); m.instanceColor.setXYZ(i, c.r, c.g, c.b); });
         m.castShadow = true; pedMats.push(m);
@@ -727,9 +824,8 @@ export function buildCity(T, H) {
   const xrMat = beamMat(0x4A93D6, false, 0.32); const xrBeam = mkBeam(xrMat, 0.03); scene.add(xrBeam);
   const robMat = beamMat(0xff2d3f, false, 0.45); const robBeam = mkBeam(robMat, 0.03); scene.add(robBeam);
   // 첫 장면(Physical AI)용: 광장에 배송 로봇 2대와 저공 드론 1대를 더 둡니다. 모두 스몰셀과 빔으로 연결됩니다.
-  const robots2 = [robot.clone(), robot.clone()]; robots2.forEach((r) => scene.add(r));
-  const drone2 = drone.clone(true); drone2.scale.setScalar(1.05); scene.add(drone2);
-  const rotors2 = []; drone2.traverse((o) => { if (o.isMesh && o.geometry.type === 'CircleGeometry') rotors2.push(o); });
+  const R2 = [mkRobot(), mkRobot()], robots2 = R2.map((r) => r.g); robots2.forEach((r) => scene.add(r));
+  const { g: drone2, props: rotors2 } = mkDrone(true); drone2.scale.setScalar(1.25); scene.add(drone2);
   const rob2Beams = robots2.map(() => { const b = mkBeam(robMat, 0.03); scene.add(b); return b; });
   const dr2Mat = beamMat(0x4A93D6, false, 0.32); const dr2Beam = mkBeam(dr2Mat, 0.03); scene.add(dr2Beam);
   const mecMat = beamMat(0x0b0d12, false, 0.35); const mecBeam = mkBeam(mecMat, 0.025); scene.add(mecBeam);
@@ -838,22 +934,24 @@ export function buildCity(T, H) {
     vBeams.forEach((b, k) => placeBeam(b, V3(6.9, 1.2, lead.z + k * 9.5 + 2.5), V3(6.9, 1.2, lead.z + (k + 1) * 9.5 - 2.5)));
     // drone
     const dp = droneBase.clone().add(V3(Math.sin(t * 0.4) * 2.5, Math.sin(t * 1.3) * 0.4, Math.cos(t * 0.3) * 3));
-    drone.position.copy(dp); drone.rotation.y = Math.sin(t * 0.2) * 0.5; rotors.forEach((r, k) => { r.rotation.z = t * 25 + k; });
+    drone.position.copy(dp); drone.rotation.y = Math.sin(t * 0.2) * 0.5; spinProps(rotors, t);
     placeBeam(upBeam, dp.clone().add(V3(0, 0.6, 0)), dp.clone().add(V3(0, 600, 0)));
     const da = aps.reduce((m, a) => (a.distanceTo(dp) < m.d ? { a, d: a.distanceTo(dp) } : m), { a: aps[0], d: 1e9 }).a; placeBeam(daBeam, da, dp);
     // ground station
     const gsA = feedLines();
     // XR plaza
-    const rz = 30.8 + 2.3 * Math.sin(t * 0.2); robot.position.set(39.2, 0.155, rz); robot.rotation.y = Math.cos(t * 0.2) > 0 ? -Math.PI / 2 : Math.PI / 2;
+    const rz = 30.8 + 2.3 * Math.sin(t * 0.2); robot.position.set(39.2, 0.155, rz); robot.rotation.y = Math.cos(t * 0.2) > 0 ? -Math.PI / 2 : Math.PI / 2; R0.step(t);
+    { const dz = 33.2 + 1.9 * Math.sin(t * 0.16), vz = Math.cos(t * 0.16); dog.g.position.set(41.6, 0.155, dz); dog.g.rotation.y = vz > 0 ? -Math.PI / 2 : Math.PI / 2; dog.step(t, Math.abs(vz) > 0.08); }
     const head = user ? user.localToWorld(headset.position.clone()) : XR.clone().add(V3(0, 1.62, 0));
     placeBeam(xrBeam, smallCell, head); placeBeam(robBeam, smallCell, robot.position.clone().add(V3(0, 0.8, 0))); placeBeam(mecBeam, V3(37.2, 1.75, 26.6), smallCell.clone().add(V3(0, -0.5, 0)));
     // 추가 로봇: 하나는 광장 안쪽을 앞뒤로, 하나는 사용자 오른쪽 보도를 가로로 오갑니다.
     { const a = robots2[0], b = robots2[1];
       const z2 = 28.6 + 3.2 * Math.sin(t * 0.17 + 1.3); a.position.set(43.6, 0.155, z2); a.rotation.y = Math.cos(t * 0.17 + 1.3) > 0 ? -Math.PI / 2 : Math.PI / 2;
       const x3 = 37 + 3.0 * Math.sin(t * 0.21 + 0.4); b.position.set(x3, 0.155, 36.4); b.rotation.y = Math.cos(t * 0.21 + 0.4) > 0 ? 0 : Math.PI;
+      R2.forEach((r) => r.step(t));
       robots2.forEach((r, k) => placeBeam(rob2Beams[k], smallCell, r.position.clone().add(V3(0, 0.8, 0)))); }
     { const d2 = V3(36.5 + Math.sin(t * 0.35) * 1.6, 6.2 + Math.sin(t * 1.1) * 0.25, 31.5 + Math.cos(t * 0.27) * 2.2);
-      drone2.position.copy(d2); drone2.rotation.y = 0.6 + Math.sin(t * 0.25) * 0.4; rotors2.forEach((r, k) => { r.rotation.z = t * 25 + k; });
+      drone2.position.copy(d2); drone2.rotation.y = 0.6 + Math.sin(t * 0.25) * 0.4; spinProps(rotors2, t);
       placeBeam(dr2Beam, smallCell, d2.clone().add(V3(0, 0.2, 0))); }
     holoMat.uniforms.t.value = t; if (holo) holo.rotation.y = -0.5 + Math.sin(t * 0.25) * 0.06;
     holoBase.visible = holoDisc.visible = SHOW_HOLO; holoBase.scale.setScalar(1 + 0.04 * Math.sin(t * 3)); apLed.color.setHSL(0.58, 0.65, 0.55 + 0.1 * Math.sin(t * 5)); mecLed.color.setHSL(0.58, 0.65, 0.55 + 0.12 * Math.sin(t * 7));

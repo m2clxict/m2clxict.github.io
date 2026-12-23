@@ -35,7 +35,8 @@ export function initStage({ track, stage, canvas, base }) {
     const rl = [Math.max(o[0], o[1]), o[2], o[3], Math.max(o[4], gs, ss(0.5, 0.42, p))];
     rl.forEach((v, i) => stage.style.setProperty('--r' + i, v.toFixed(3)));
     stage.style.setProperty('--veil', (ss(0.43, 0.505, p) * (1 - ss(0.52, 0.555, p))).toFixed(3));
-    root.style.setProperty('--dk', (1 - ss(0.49, 0.52, p)).toFixed(3));
+    // 히어로를 지나 흰 본문으로 내려오면(r.bottom < 90) 장면과 상관없이 어두운 글자로 되돌립니다.
+    root.style.setProperty('--dk', (r.bottom < 90 ? 0 : 1 - ss(0.49, 0.52, p)).toFixed(3));
     root.style.setProperty('--hb', r.bottom < 90 || p > 0.515 ? '1' : '0');
   };
 
