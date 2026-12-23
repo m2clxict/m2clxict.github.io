@@ -808,6 +808,12 @@ export function buildCity(T, H) {
         m.instanceColor = new T.InstancedBufferAttribute(new Float32Array(sp.length * 3), 3); sp.forEach((_, i) => { const c = pick(cloth); m.instanceColor.setXYZ(i, c.r, c.g, c.b); });
         m.castShadow = true; pedMats.push(m);
       });
+      // XR 사용자 옆에서 휴대폰을 보는 동행인 (Physical AI·P-AIoT 단말 사용자)
+      if (geos.ped3) {
+        const m = inst(geos.ped3.g, skinMat(), [[XR.x + 1.15, XR.z - 0.55, -2.25]], (o, s) => { o.position.set(s[0], 0.155, s[1]); o.rotation.y = s[2]; });
+        const c = lin(0x8a6f58); m.instanceColor = new T.InstancedBufferAttribute(new Float32Array([c.r, c.g, c.b]), 3);
+        m.castShadow = true; pedMats.push(m);
+      }
     }
     shDirty = true; onChange();
   }).catch((e) => console.warn('people asset', e));

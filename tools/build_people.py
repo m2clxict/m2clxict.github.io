@@ -47,6 +47,15 @@ def sd_roundcone(p, a, b, r1, r2):
     return out
 
 
+def sd_box(p, c, half, r, tilt=0.0):
+    d = p - c
+    if tilt:
+        ct, st = np.cos(tilt), np.sin(tilt)
+        d = np.stack([d[..., 0], d[..., 1] * ct + d[..., 2] * st, -d[..., 1] * st + d[..., 2] * ct], -1)
+    q = np.abs(d) - (half - r)
+    return np.linalg.norm(np.maximum(q, 0.0), axis=-1) + np.minimum(np.max(q, axis=-1), 0.0) - r
+
+
 def smin(a, b, k):
     h = np.clip(0.5 + 0.5 * (b - a) / k, 0.0, 1.0)
     return b * (1 - h) + a * h - k * h * (1 - h)
@@ -91,7 +100,7 @@ def person(pose, palette):
     neck_top = v(0, 1.555, 0.0 + lean)
     add('neck', 'skin', sd_roundcone, v(0, 1.43, -0.008 + lean), neck_top, 0.052, 0.045)
     add('collar', 'shirt', sd_ellipsoid, v(0, 1.455, 0.012 + lean), v(0.078, 0.032, 0.07))
-    hc = v(0, 1.655, -0.004 + lean)
+    hc = v(0, 1.655, -0.004 + lean) + s.get('look', v(0, 0, 0))
     add('head', 'skin', sd_ellipsoid, hc, v(0.077, 0.1, 0.097))
     add('head', 'skin', sd_ellipsoid, hc + v(0, -0.05, 0.034), v(0.062, 0.066, 0.074))
     add('head', 'skin', sd_ellipsoid, hc + v(0, -0.097, 0.058), v(0.034, 0.03, 0.034))
@@ -99,6 +108,8 @@ def person(pose, palette):
     for side in (-1, 1):
         add('head', 'skin', sd_ellipsoid, hc + v(side * 0.078, -0.01, -0.004), v(0.012, 0.027, 0.019))
     P.append(('hair', 'hair', 'hair', (hc,)))
+    if 'phone' in s:
+        add('phone', 'phone', sd_box, s['phone'], v(0.036, 0.074, 0.006), 0.004, -0.75)
     return P
 
 
@@ -118,7 +129,7 @@ def eval_parts(P, p):
     return out
 
 
-K_IN = {'legs': 0.035, 'shoes': 0.02, 'torso': 0.05, 'arms': 0.03, 'hands': 0.02, 'neck': 0.03, 'collar': 0.01, 'head': 0.025, 'hair': 0.01}
+K_IN = {'phone': 0.001, 'legs': 0.035, 'shoes': 0.02, 'torso': 0.05, 'arms': 0.03, 'hands': 0.02, 'neck': 0.03, 'collar': 0.01, 'head': 0.025, 'hair': 0.01}
 
 
 def combine(parts):
@@ -193,14 +204,21 @@ def standing(arms='down', walk=0.0, lean=0.0):
         def elbow(s): return v(s * 0.235, 1.175, 0.06 + lean)
         def wrist(s): return v(s * 0.175, 1.19, 0.3 + lean)
         def hand(s): return v(s * 0.165, 1.2, 0.345 + lean)
+    elif arms == 'phone':  # both hands hold a phone in front of the chest, head tilted down
+        def elbow(s): return v(s * 0.215, 1.13, 0.05)
+        def wrist(s): return v(s * 0.075, 1.2, 0.26)
+        def hand(s): return v(s * 0.05, 1.23, 0.29)
     else:  # wave with right hand (s=-1 is figure's right when facing +z)
         def elbow(s): return v(s * 0.235, 1.15, -0.02) if s > 0 else v(-0.36, 1.43, 0.03)
         def wrist(s): return v(s * 0.245, 0.9, 0.0) if s > 0 else v(-0.4, 1.68, 0.05)
         def hand(s): return v(s * 0.247, 0.83, 0.01) if s > 0 else v(-0.405, 1.76, 0.055)
-    return dict(hip=hip, knee=knee, ankle=ankle, foot=foot, shoulder=shoulder, elbow=elbow, wrist=wrist, hand=hand, lean=lean)
+    d = dict(hip=hip, knee=knee, ankle=ankle, foot=foot, shoulder=shoulder, elbow=elbow, wrist=wrist, hand=hand, lean=lean)
+    if arms == 'phone':
+        d['phone'] = v(0.0, 1.27, 0.305); d['look'] = v(0, -0.018, 0.03)
+    return d
 
 
-PAL = {'skin': '#c99a80', 'hair': '#1d1a18', 'top': '#46566b', 'shirt': '#ebe9e4', 'pants': '#2b2e34', 'shoe': '#eeeeeb', 'sole': '#cfcfca'}
+PAL = {'skin': '#c99a80', 'hair': '#1d1a18', 'top': '#46566b', 'shirt': '#ebe9e4', 'pants': '#2b2e34', 'shoe': '#eeeeeb', 'sole': '#cfcfca', 'phone': '#16181c'}
 
 
 def colors(mats, cloth_flag):
@@ -231,9 +249,10 @@ uv = rng.random((9000, 2)); m = uv.sum(1) > 1; uv[m] = 1 - uv[m]
 pts = tri[ids, 0] + uv[:, :1] * (tri[ids, 1] - tri[ids, 0]) + uv[:, 1:] * (tri[ids, 2] - tri[ids, 0])
 pts += rng.normal(0, 0.003, pts.shape)
 items.append(dict(name='holo', pos=pts.astype(np.float32)))
-for k, pose in enumerate([standing('down'), standing('down', walk=1.0), standing('down', walk=-0.8)]):
+# 보행자: 서 있기, 걷기 2종, 휴대폰 보기. 예전(약 1,250면)보다 3배가량 세밀하게.
+for k, pose in enumerate([standing('down'), standing('down', walk=1.0), standing('down', walk=-0.8), standing('phone', lean=0.01)]):
     print('ped', k, '...', flush=True)
-    vp, np_, fp, mp = build_mesh(person(pose, PAL), 0.009, dict(top=380, pants=300, skin=300, hair=90, shoe=110, sole=40, shirt=30))
+    vp, np_, fp, mp = build_mesh(person(pose, PAL), 0.0065, dict(top=1300, pants=950, skin=1150, hair=320, shoe=300, sole=90, shirt=80, phone=40))
     items.append(dict(name=f'ped{k}', pos=vp, nrm=np_, col=colors(mp, True), idx=fp))
 
 # ---------------------------------------------------------------- write
