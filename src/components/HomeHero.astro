@@ -9,7 +9,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <section class="track" id="top" data-base={base}>
   <!-- 휴대폰에서 장면마다 멈추기 쉽게 하는 스냅 지점 (스크롤 진행도 p) -->
-  {[0, 0.21, 0.4, 0.58, 1].map((p) => <span class="snap" aria-hidden="true" style={`top:calc((100% - 100svh) * ${p})`}></span>)}
+  {/* 휴대폰 스냅 지점: 장면 4개만. 끝(1.0)에 두면 마지막 장면에서 아래로 넘어가려 할 때 계속 되돌아옵니다.
+     +84px는 html의 scroll-padding-top(84px)을 상쇄해 정확한 장면에 멈추게 합니다. */}
+  {[0, 0.21, 0.4, 0.58].map((p) => <span class="snap" aria-hidden="true" style={`top:calc((100% - 100svh) * ${p} + 84px)`}></span>)}
   <div class="stage" style={`background-image:url(${u('/hero_poster.jpg')})`}>
     <canvas role="img" aria-label="스크롤에 따라 도시에서 하늘로 올라가는 6G 통합 네트워크 장면: VR 헤드셋 사용자와 포인트 클라우드 홀로그램, 배송 로봇과 드론 같은 Physical AI 단말, 가로등의 Cell-Free AP들이 자율주행 차량에 빔을 모으는 모습, 차량 간 C-V2X, 위성 지상국 안테나, 대기권을 지나 저궤도 위성 군집과 위성 간 링크"></canvas>
     <div class="veil" aria-hidden="true"></div>
