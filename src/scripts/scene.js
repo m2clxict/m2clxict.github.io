@@ -162,8 +162,14 @@ export function buildScene(THREE, canvas, opts) {
   const downMat = beamMat(0x8EC0EA, true, 0.22);
   const downs = []; for (let i = 0; i < 5; i++) { const b = mkBeam(downMat, 0.0028); space.add(b); downs.push(b); }
   const lbSat = mkLabel('LEO CONSTELLATION · ISL', '#7FB6E6', true); space.add(lbSat);
-  // 라벨은 움직이는 위성 대신 위성 궤도면 위의 고정 지점(화면 오른쪽 위)에 둡니다. 위성을 따라가면 위성이 바뀔 때마다 깜빡였습니다.
-  const satRay = new THREE.Raycaster(), satSphere = new THREE.Sphere(new THREE.Vector3(), 1), satHit = new THREE.Vector3();
+  // 라벨은 위성 하나를 골라 계속 따라갑니다. 고를 때 화면 안에 가장 오래 머물 위성을 미리 계산해 고르고,
+  // 그 위성이 화면 밖·지구 뒤로 넘어갈 때만 서서히 사라졌다가 다음 위성으로 옮깁니다. 따라가는 위성은 빛나는 표시로 강조합니다.
+  let satIdx = -1, satOp = 0, satT = null;
+  const satAt = (k, t, out) => { const i = Math.floor(k / NS), j = k % NS, raan = i * Math.PI / NP * 2 + 0.3, a = j * Math.PI * 2 / NS + i * Math.PI / NS + t * 0.035;
+    const x = Math.cos(a) * rO, y0 = Math.sin(a) * rO, y = y0 * Math.cos(inc), z = y0 * Math.sin(inc); return out.set(x * Math.cos(raan) + z * Math.sin(raan), y, -x * Math.sin(raan) + z * Math.cos(raan)); };
+  const satTmp = new T.Vector3(), satNdc = new T.Vector3();
+  const inZone = (v, camDir, xMin) => { if (satTmp.copy(v).normalize().dot(camDir) < 0.18) return false; satNdc.copy(v).project(camera); return satNdc.x > xMin && satNdc.x < 0.9 && satNdc.y > -0.8 && satNdc.y < 0.78; };
+  const satMark = new T.Sprite(new T.SpriteMaterial({ map: glowTex, color: 0x9CDCFF, transparent: true, depthWrite: false, blending: T.AdditiveBlending, toneMapped: false })); space.add(satMark);
   const lbGw = mkLabel('NTN-GW · YONGIN, KOREA', '#ff4a5a', true); space.add(lbGw);
   lbGw.position.copy(K).multiplyScalar(1.004);
 
@@ -236,9 +242,20 @@ export function buildScene(THREE, canvas, opts) {
       downMat.uniforms.op.value = cv;
       gwMarker.material.opacity = cv; gwMarker.scale.setScalar(0.045 + 0.01 * Math.sin(t * 3));
       lbGw.material.opacity = narrow ? 0 : cv * (camDir.dot(K) > 0.2 ? 1 : 0);
-      satSphere.radius = satPos[0].length(); satRay.setFromCamera({ x: 0.3, y: 0.62 }, camera);
-      const hit = satRay.ray.intersectSphere(satSphere, satHit);
-      lbSat.material.opacity = narrow || !hit ? 0 : cv; if (hit) lbSat.position.copy(satHit);
+      const alive = satIdx >= 0 && inZone(satPos[satIdx], camDir, 0.0);
+      if (!alive && satOp < 0.03) {
+        satIdx = -1; let bestT = -1;
+        for (let k = 0; k < NT; k++) {
+          if (!inZone(satPos[k], camDir, 0.12)) continue;
+          let life = 0; for (let dt = 4; dt <= 80; dt += 4) { if (!inZone(satAt(k, t + dt, satTmp.clone()), camDir, 0.0)) break; life = dt; }
+          if (life > bestT) { bestT = life; satIdx = k; }
+        }
+      }
+      const sdt = Math.min(0.1, Math.max(0, t - (satT ?? t))); satT = t;
+      satOp += ((satIdx >= 0 && inZone(satPos[satIdx], camDir, 0.0) ? 1 : 0) - satOp) * (1 - Math.exp(-sdt * 3.5));
+      const so = narrow ? 0 : cv * satOp;
+      lbSat.material.opacity = so; satMark.material.opacity = so;
+      if (satIdx >= 0) { lbSat.position.copy(satPos[satIdx]); satMark.position.copy(satPos[satIdx]); satMark.scale.setScalar(0.05 + 0.008 * Math.sin(t * 3)); }
       renderer.render(space, camera);
     } else {
       if (camera.far !== 9000) { camera.far = 9000; camera.updateProjectionMatrix(); }
