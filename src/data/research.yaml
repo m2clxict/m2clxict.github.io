@@ -14,7 +14,7 @@ areas:
     tags: []
 
 # 연구 과제 상세 (Research 페이지). status: ongoing | completed
-# 그림은 public/images/research/ 에 두고 figures 목록에 경로를 적습니다(여러 장 가능, 적은 순서대로 표시).
+# 그림은 public/images/research/ 에 두고 figures 목록에 src(경로)와 caption(설명, 선택)을 적습니다(여러 장 가능, 적은 순서대로 표시).
 featured:
   - status: ongoing
     funder: 한국연구재단 (NRF)
@@ -28,7 +28,8 @@ featured:
       - 빔 포커스에서 하향 링크 데이터 전송을 위한 송신 전력 및 빔 클러스터 형성 기술 개발
       - 중첩된 빔 포커스에서 zero-interference 달성을 위한 크로스 레이어 간섭 제어 기술 개발
     figures:
-      - /images/research/cellfree-beamfocus-1.png
+      - src: /images/research/cellfree-beamfocus-1.png
+        caption: "위치 추정과 이동 예측으로 미래 위치에 빔 포커스를 미리 형성하는 Cell-Free Massive MIMO 시나리오"
 
   - status: ongoing
     funder: 한국연구재단 (NRF)
@@ -40,7 +41,8 @@ featured:
       - 개발된 Air Interface의 실질적 동작에 필요한 기본 핵심 기술들과 최적 운용 방안 개발
       - Air Interface 및 관련 기술들에 대한 더 깊고 적극적인 AI/ML 기술들의 Embedding을 통해 AI/ML-Defined Native Air Interface (AI/ML-AI) 개념에 최대한 접근
     figures:
-      - /images/research/energy-air-interface-1.png
+      - src: /images/research/energy-air-interface-1.png
+        caption: "AI/ML-Defined Native Air Interface: 송·수신 양단의 AI/ML과 피드백 루프"
 
   - status: ongoing
     funder: ETRI
@@ -53,7 +55,8 @@ featured:
       - NTN-SAT 의 스토리지 및 프로세싱 부하 경감을 위한 VNF-Split 기술 개발
       - 다중 NTN-GW, NTN-SAT를 고려한 위성 네트워크 슬라이스 형성 및 orchestration 기술 개발
     figures:
-      - /images/research/leo-network-slice-1.png
+      - src: /images/research/leo-network-slice-1.png
+        caption: "연차별 연구 내용: 초기 접속 부하 분산 → VNF-Split → 위성 네트워크 슬라이싱"
 
   - status: completed
     funder: IITP
@@ -66,8 +69,10 @@ featured:
       - 사용자의 시점 변화 반영 최소화를 위한 클라우드 협업 렌더링 기술
       - Low delay HLS 등을 적용한 3차원 디지털 미디어 초저지연 스트리밍 기술
     figures:
-      - /images/research/3d-media-streaming-1.png
-      - /images/research/3d-media-streaming-2.jpg
+      - src: /images/research/3d-media-streaming-1.png
+        caption: "포인트 클라우드 획득부터 생성·처리, 스트리밍, 단말 렌더링까지의 처리 흐름"
+      - src: /images/research/3d-media-streaming-2.jpg
+        caption: "포인트 클라우드 기반 3차원 디지털 미디어 서비스 예시"
 
   - status: completed
     funder: IITP
@@ -77,6 +82,9 @@ featured:
     goals:
       - 6G 시스템의 주요 요구사항인 초연결(100 devices/m²), 초저지연(0.1 ms), 초고속(사용자 체감 1 Gbps), 초공간(위성-셀룰러 통합 3차원 공간)을 지원하기 위해 AI/ML 기반의 자율형·분산형·적응형 매체접근제어 계층 핵심 기술 개발
     figures:
-      - /images/research/star-mac-1.jpg
-      - /images/research/star-mac-2.jpg
-      - /images/research/star-mac-3.jpg
+      - src: /images/research/star-mac-1.jpg
+        caption: "DNN 기반 네트워크 자동화: 랜덤 액세스, 자원 할당, 크로스 레이어 설계"
+      - src: /images/research/star-mac-2.jpg
+        caption: "MUD-SIC 기반 NOMA 상·하향링크와 강화학습 에이전트"
+      - src: /images/research/star-mac-3.jpg
+        caption: "위성-셀룰러 통합 시스템을 위한 ML 기반 STAR-MAC 기술"

@@ -28,14 +28,46 @@ const groups = [
               {p.subtitle && <p class="subt">{p.subtitle}</p>}
               <div class="chips kw">{p.keywords.map((k) => <span class="chip">{k}</span>)}</div>
               <ul>{p.goals.map((g) => <li>{g}</li>)}</ul>
-              {(p.figures.length ? p.figures : p.figure ? [p.figure] : []).map((f, k) => <figure class="fig"><img src={u(f)} alt={`${p.title} 그림 ${k + 1}`} loading="lazy" decoding="async" /></figure>)}
+              {(() => {
+                const figs = p.figures.length ? p.figures : p.figure ? [{ src: p.figure, caption: '' }] : [];
+                return figs.length > 0 && (
+                  <div class:list={['figs', { many: figs.length > 1, even: figs.length % 2 === 0 }]}>
+                    {figs.map((f, k) => (
+                      <figure class="fig">
+                        <button type="button" class="zoom" data-src={u(f.src)} data-cap={f.caption} aria-label={`그림 ${k + 1} 크게 보기`}>
+                          <img src={u(f.src)} alt={f.caption || `${p.title} 그림 ${k + 1}`} loading="lazy" decoding="async" />
+                          <span class="zi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5M11 8v6M8 11h6" /></svg></span>
+                        </button>
+                        <figcaption><span class="mono">FIG. {k + 1}</span>{f.caption}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                );
+              })()}
             </div>
           </article>
         ))}
       </div>
     </section>
   ))}
+  <dialog class="flb" aria-label="그림 크게 보기">
+    <button type="button" class="x" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+    <img alt="" />
+    <p class="cap"></p>
+  </dialog>
 </Base>
+
+<script>
+  const d = document.querySelector<HTMLDialogElement>('dialog.flb');
+  if (d) {
+    const img = d.querySelector('img')!, cap = d.querySelector('.cap')!;
+    document.querySelectorAll<HTMLButtonElement>('.zoom').forEach((b) => b.addEventListener('click', () => {
+      img.src = b.dataset.src!; img.alt = b.dataset.cap || ''; cap.textContent = b.dataset.cap || ''; d.showModal();
+    }));
+    d.querySelector('.x')!.addEventListener('click', () => d.close());
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  }
+</script>
 
 <style>
   .proj { display: flex; flex-wrap: wrap; gap: 20px 48px; padding: 40px 0; border-top: 1px solid var(--line); scroll-margin-top: 100px; }
@@ -47,7 +79,26 @@ const groups = [
   .subt { margin: 8px 0 0; color: var(--mute); }
   .kw { margin-top: 18px; }
   ul { margin: 22px 0 0; padding-left: 20px; display: grid; gap: 10px; color: var(--ink2); line-height: 1.7; }
-  .fig { margin: 32px 0 0; max-width: 880px; }
-  .fig + .fig { margin-top: 16px; }
-  .fig img { display: block; width: 100%; height: auto; border: 1px solid var(--line2); background: var(--bg2); }
+  /* 그림: 연회색 판 위에 흰 도판 + 캡션. 누르면 크게 보기 */
+  .figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 34px; max-width: 920px; }
+  .fig { grid-column: 1 / -1; margin: 0; padding: 18px 18px 16px; background: var(--bg2); }
+  .figs.many .fig:not(:first-child) { grid-column: auto; }
+  .figs.many.even .fig:last-child { grid-column: 1 / -1; }
+  .zoom { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; padding: 14px; border: 0; background: #fff; cursor: zoom-in; box-shadow: 0 1px 2px rgba(11, 13, 18, .06), 0 6px 18px rgba(11, 13, 18, .06); }
+  .figs.many .fig:not(:first-child) .zoom { aspect-ratio: 16 / 10; }
+  .zoom img { display: block; max-width: 100%; max-height: 100%; height: auto; object-fit: contain; }
+  .zi { position: absolute; right: 10px; bottom: 10px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(11, 13, 18, .72); opacity: 0; transition: opacity .2s; }
+  .zi svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+  .zoom:hover .zi, .zoom:focus-visible .zi { opacity: 1; }
+  .zoom:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  figcaption { display: flex; gap: 12px; align-items: baseline; margin-top: 14px; font-size: 14px; line-height: 1.6; color: var(--ink2); }
+  figcaption .mono { flex: none; font-size: 12px; font-weight: 600; letter-spacing: .08em; color: var(--blue-t); }
+  @media (max-width: 640px) { .figs { grid-template-columns: 1fr; } .figs.many .fig:not(:first-child) { grid-column: 1 / -1; } .fig { padding: 12px 12px 10px; } .zoom { padding: 8px; } .figs.many .fig:not(:first-child) .zoom { aspect-ratio: auto; } }
+  /* 크게 보기 */
+  .flb { width: min(1400px, 94vw); max-width: none; max-height: 92vh; padding: 44px 24px 20px; border: 0; background: #fff; }
+  .flb::backdrop { background: rgba(6, 8, 14, .82); }
+  .flb img { display: block; width: 100%; max-height: calc(92vh - 120px); object-fit: contain; }
+  .flb .cap { margin: 14px 0 0; font-size: 15px; color: var(--ink2); text-align: center; }
+  .flb .x { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 40px; height: 40px; border: 0; background: none; cursor: pointer; }
+  .flb .x svg { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
 </style>

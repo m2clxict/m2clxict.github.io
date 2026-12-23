@@ -96,7 +96,8 @@ export const research = load(
         keywords: z.array(str).default([]),
         goals: z.array(str).default([]),
         figure: opt,
-        figures: z.array(str).default([]),
+        // 그림: 경로 문자열 또는 { src, caption }
+        figures: z.array(z.union([str.transform((src) => ({ src, caption: '' })), z.object({ src: str, caption: opt.transform((c) => c ?? '') })])).default([]),
       }),
     ),
   }),

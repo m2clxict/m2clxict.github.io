@@ -364,4 +364,6 @@ collections:
                 label: 그림
                 widget: list
                 required: false
-                field: { name: src, label: 그림, widget: image, media_folder: /public/images/research, public_folder: /images/research }
+                fields:
+                  - { name: src, label: 그림, widget: image, media_folder: /public/images/research, public_folder: /images/research }
+                  - { name: caption, label: 그림 설명, widget: string, required: false, hint: "그림 아래에 표시됩니다" }
