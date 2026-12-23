@@ -162,6 +162,8 @@ export function buildScene(THREE, canvas, opts) {
   const downMat = beamMat(0x8EC0EA, true, 0.22);
   const downs = []; for (let i = 0; i < 5; i++) { const b = mkBeam(downMat, 0.0028); space.add(b); downs.push(b); }
   const lbSat = mkLabel('LEO CONSTELLATION · ISL', '#7FB6E6', true); space.add(lbSat);
+  // 라벨은 움직이는 위성 대신 위성 궤도면 위의 고정 지점(화면 오른쪽 위)에 둡니다. 위성을 따라가면 위성이 바뀔 때마다 깜빡였습니다.
+  const satRay = new THREE.Raycaster(), satSphere = new THREE.Sphere(new THREE.Vector3(), 1), satHit = new THREE.Vector3();
   const lbGw = mkLabel('NTN-GW · YONGIN, KOREA', '#ff4a5a', true); space.add(lbGw);
   lbGw.position.copy(K).multiplyScalar(1.004);
 
@@ -234,8 +236,9 @@ export function buildScene(THREE, canvas, opts) {
       downMat.uniforms.op.value = cv;
       gwMarker.material.opacity = cv; gwMarker.scale.setScalar(0.045 + 0.01 * Math.sin(t * 3));
       lbGw.material.opacity = narrow ? 0 : cv * (camDir.dot(K) > 0.2 ? 1 : 0);
-      const best = satPos.reduce((m, s) => { const sc = s.clone().normalize().dot(camDir); return sc > m.s && s.clone().project(camera).x > 0.05 ? { s: sc, v: s } : m; }, { s: -9, v: null });
-      lbSat.material.opacity = narrow ? 0 : cv * (best.v && best.v.clone().project(camera).x < 0.4 ? 1 : 0); if (best.v) lbSat.position.copy(best.v);
+      satSphere.radius = satPos[0].length(); satRay.setFromCamera({ x: 0.3, y: 0.62 }, camera);
+      const hit = satRay.ray.intersectSphere(satSphere, satHit);
+      lbSat.material.opacity = narrow || !hit ? 0 : cv; if (hit) lbSat.position.copy(satHit);
       renderer.render(space, camera);
     } else {
       if (camera.far !== 9000) { camera.far = 9000; camera.updateProjectionMatrix(); }

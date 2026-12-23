@@ -74,10 +74,12 @@ export function initStage({ track, stage, canvas, base }) {
   const gl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
   if (!gl) return;
   // 글꼴을 기다리지 않고 바로 3D 모듈을 받습니다(글꼴은 라벨에만 쓰이고, 나중에 와도 됩니다).
+  const V = typeof __ASSET_V__ === 'object' ? __ASSET_V__ : {};
   Promise.all([import('three'), import('./scene.js')]).then(([THREE, mod]) => {
     try {
       sc = mod.buildScene(THREE, canvas, {
-        urls: { day: base + '/textures/earth_day.webp', night: base + '/textures/earth_night.webp', spec: base + '/textures/earth_spec.webp', clouds: base + '/textures/earth_clouds.webp', people: base + '/models/people.json' },
+        // ?v= 는 파일 내용 해시(astro.config.mjs): 파일이 바뀌면 캐시된 옛 파일 대신 새 파일을 받습니다.
+        urls: { day: base + '/textures/earth_day.webp?v=' + V.day, night: base + '/textures/earth_night.webp?v=' + V.night, spec: base + '/textures/earth_spec.webp?v=' + V.spec, clouds: base + '/textures/earth_clouds.webp?v=' + V.clouds, people: base + '/models/people.json?v=' + V.people },
       });
       // 첫 화면이 도시라서, 첫 렌더 때 도시를 만듭니다(그동안은 첫 장면 사진이 보임). 아래는 혹시 그 전에 쉬는 시간이 생기면 미리 만드는 것.
       const later = window.requestIdleCallback || ((f) => setTimeout(f, 200));
