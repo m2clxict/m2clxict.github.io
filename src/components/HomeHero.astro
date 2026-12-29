@@ -165,7 +165,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .chap.dark .ctag { background: none; border: 0; color: var(--blue-on-dark); }
 
   /* 오른쪽 목차: 글자와 선만. 지금 장면은 크고 진하게, 선도 길게. 밝은 배경에서는 경계 없이 번지는 그늘(::before)이 글자를 받쳐 줍니다 */
-  .rail { position: absolute; z-index: 4; right: clamp(20px, 3vw, 40px); top: 20svh; display: flex; flex-direction: column; gap: 23px; font: 700 16px/1 var(--en); letter-spacing: .08em; color: rgb(calc(11 + 244 * var(--dk)), calc(13 + 242 * var(--dk)), calc(18 + 237 * var(--dk))); text-shadow: 0 1px 3px rgba(calc(255 - 255 * var(--dk)), calc(255 - 255 * var(--dk)), calc(255 - 255 * var(--dk)), .7); }
+  .rail { position: absolute; z-index: 4; right: clamp(20px, 3vw, 40px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 23px; font: 700 16px/1 var(--en); letter-spacing: .08em; color: rgb(calc(11 + 244 * var(--dk)), calc(13 + 242 * var(--dk)), calc(18 + 237 * var(--dk))); text-shadow: 0 1px 3px rgba(calc(255 - 255 * var(--dk)), calc(255 - 255 * var(--dk)), calc(255 - 255 * var(--dk)), .7); }
   .rail::before { content: ""; position: absolute; z-index: -1; inset: -90px -120px -90px -130px; background: radial-gradient(closest-side, rgba(4, 8, 16, .74), rgba(4, 8, 16, .56) 42%, rgba(4, 8, 16, .2) 74%, rgba(4, 8, 16, 0)); opacity: var(--dk); pointer-events: none; }
   .rail div { display: flex; align-items: center; justify-content: flex-end; gap: 14px; opacity: calc(.86 + .14 * var(--o)); transform: scale(calc(1 + .16 * var(--o))); transform-origin: 100% 50%; }
   .rail .ln { width: calc(14px + 22px * var(--o)); height: 2px; }

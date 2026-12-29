@@ -168,7 +168,12 @@ export function buildScene(THREE, canvas, opts) {
   const satAt = (k, t, out) => { const i = Math.floor(k / NS), j = k % NS, raan = i * Math.PI / NP * 2 + 0.3, a = j * Math.PI * 2 / NS + i * Math.PI / NS + t * 0.035;
     const x = Math.cos(a) * rO, y0 = Math.sin(a) * rO, y = y0 * Math.cos(inc), z = y0 * Math.sin(inc); return out.set(x * Math.cos(raan) + z * Math.sin(raan), y, -x * Math.sin(raan) + z * Math.cos(raan)); };
   const satTmp = new T.Vector3(), satNdc = new T.Vector3();
-  const inZone = (v, camDir, xMin) => { if (satTmp.copy(v).normalize().dot(camDir) < 0.18) return false; satNdc.copy(v).project(camera); return satNdc.x > xMin && satNdc.x < 0.9 && satNdc.y > -0.8 && satNdc.y < 0.78; };
+  const gwNdc = new T.Vector3();
+  const inZone = (v, camDir, xMin) => { if (satTmp.copy(v).normalize().dot(camDir) < 0.18) return false; satNdc.copy(v).project(camera);
+    // 라벨이 오른쪽 가운데 목차나 지상국(NTN-GW) 라벨과 겹치는 자리는 피합니다
+    if (vw > 1180 && Math.abs(satNdc.y) < 210 / vh && satNdc.x > 1 - 880 / vw) return false;
+    gwNdc.copy(lbGw.position).project(camera); if (Math.abs(satNdc.y - gwNdc.y) < 76 / vh && satNdc.x > gwNdc.x - 440 / vw && satNdc.x < gwNdc.x + 400 / vw) return false;
+    return satNdc.x > xMin && satNdc.x < 0.9 && satNdc.y > -0.8 && satNdc.y < 0.78; };
   const satMark = new T.Sprite(new T.SpriteMaterial({ map: glowTex, color: 0x9CDCFF, transparent: true, depthWrite: false, blending: T.AdditiveBlending, toneMapped: false })); space.add(satMark);
   const lbGw = mkLabel('NTN-GW · YONGIN, KOREA', '#ff4a5a', true); space.add(lbGw);
   lbGw.position.copy(K).multiplyScalar(1.004);
