@@ -22,7 +22,7 @@ export function initPhoto({ stage, base, mode = 'wide', v = '', still = false, o
   const gl = el.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
   if (!gl) { setTimeout(() => onFail && onFail()); return null; }
   const c2 = lc.getContext('2d'), url = (f) => `${base}/world/${small && !/json$/.test(f) ? 's/' : ''}${f}?v=${v}`, DW = small ? 480 : 960, DH = small ? 270 : 540;
-  let failed = false, dead = false, W = 0, H = 0, D = 1, bw = 0, bh = 0, curP = 1, lastKey = '', drawT = 0, shown = false, mx = 0, my = 0, sx = 0, sy = 0, low = 0, slow = 0, seen = 0, prevT = 0, R = null, data = null, api = null;
+  let failed = false, dead = false, W = 0, H = 0, D = 1, bw = 0, bh = 0, bb = 0, curP = 1, lastKey = '', drawT = 0, shown = false, mx = 0, my = 0, sx = 0, sy = 0, low = 0, slow = 0, seen = 0, prevT = 0, R = null, data = null, api = null;
   const fail = (e) => { if (failed || dead) return; failed = true; console.warn('사진 장면을 쓸 수 없어 3D 로 바꿉니다:', e); box.style.display = lc.style.display = 'none'; onFail && onFail(); };
   box.appendChild(el); el.addEventListener('webglcontextlost', (e) => { e.preventDefault(); if (!dead) fail('context lost'); });
   const move = (e) => { mx = e.clientX / window.innerWidth - 0.5; my = e.clientY / window.innerHeight - 0.5; };
@@ -175,15 +175,15 @@ float w = LP[i].w * vis * t.a * smoothstep(0., .6, e) * fq * cs / (d * d) * 1e4;
 
   // ---- 카메라와 화면
   const resize = (w, h) => { W = w; H = h; D = Math.min(1.5, window.devicePixelRatio || 1); lc.width = Math.round(w * D); lc.height = Math.round(h * D); lastKey = '';
-    bw = w; bh = tall ? Math.round(Math.max(0.66 * h, w * 0.8)) : h; const d = Math.min(1.5, window.devicePixelRatio || 1, Math.sqrt((small ? 6e5 : 2.3e6) / (bw * bh))) * [1, 0.8, 0.64, 0.5][low]; R.setPixelRatio(1); R.setSize(Math.round(bw * d), Math.round(bh * d), false);
-    el.style.cssText += `;height:${bh}px;top:${h - bh}px;`; if (tall) stage.style.setProperty('--vt', `${Math.max(h * 0.16, h - bh)}px`); };
+    bw = w; bh = h; bb = tall ? Math.min(h, Math.round(Math.max(0.66 * h, w * 0.8))) : h; /* bb: 휴대폰에서 장면의 중심이 되는 아래쪽 높이. 그 위로도 같은 장면을 이어 그립니다 */ const d = Math.min(1.5, window.devicePixelRatio || 1, Math.sqrt((small ? 6e5 : 2.3e6) / (bw * bh))) * [1, 0.8, 0.64, 0.5][low]; R.setPixelRatio(1); R.setSize(Math.round(bw * d), Math.round(bh * d), false);
+    el.style.cssText += `;height:${bh}px;top:${h - bh}px;`; if (tall) stage.style.setProperty('--vt', `${Math.max(h * 0.16, h - bb, w < 500 ? 280 : 0)}px`); };
   // 화면이 초당 38장을 밑돌면 해상도를 한 단계씩 낮춥니다(PC 2단계, 휴대폰 3단계).
   const pace = (now) => { const d = now - prevT; prevT = now; if (d > 400 || low > (small ? 2 : 1) || !shown) return; seen++; if (d > 26) slow++; if (seen < 24) return; if (slow > 14) { low++; W = 0; } seen = slow = 0; };
   // 화면 비율이 달라도 꽉 채우고, 좁은 화면은 cx 쪽을 보여 줍니다. 장면 앞에 머물 때는 살짝 흔들리고 마우스를 따라 움직입니다.
   const at = (q) => { const P = data.path, x = Math.min(P.length - 1.001, Math.max(0, q / QMAX * (P.length - 1))), i = Math.floor(x), f = x - i; return P[i].map((a, j) => a + (P[i + 1][j] - a) * f); };
   const camera = (q, t) => { const { cam, T } = api, [px, py, pz, tx, ty, tz, zoom, cx] = at(q), far = Math.hypot(px - tx, py - ty, pz - tz), rest = Math.max(1 - ss(0.17, 0.23, q), win([0.385, 0.42, 0.585, 0.602], q), win([0.682, 0.69, 0.704, 0.712], q)), sway = still ? 0 : far * 0.0045 * rest; const go = q < 0.2 ? (1 - q / 0.2) ** 1.5 : 0, gs = tall ? 0 : win([0.66, 0.684, 0.712, 0.735], q); sx += (mx - sx) * 0.05; sy += (my - sy) * 0.05;
     cam.position.set(px, py, pz); cam.up.set(0, 1, 0); cam.updateMatrix(); cam.lookAt(tx, ty, tz); const r = new T.Vector3(1, 0, 0).applyQuaternion(cam.quaternion), a = sway * Math.sin(t * 0.42) + sx * far * 0.016 * rest, b = sway * 0.6 * Math.sin(t * 0.31 + 1) - sy * far * 0.01 * rest; cam.position.addScaledVector(r, a); cam.position.y += b; if (go) { const v = new T.Vector3(px - tx, py - ty, pz - tz).normalize(); cam.position.addScaledVector(v, 3.4 * go).addScaledVector(r, -1.5 * go); } cam.updateMatrix(); cam.lookAt(tx, ty, tz); cam.updateMatrix(); cam.updateMatrixWorld(true);
-    let fy = TY / zoom * (1 + 0.14 * gs), fx = fy * bw / bh; if (fx > TX / zoom) { fx = TX / zoom; fy = fx * bh / bw; } const room = Math.max(0, TX / zoom - fx), sh = Math.max(-room, Math.min(room, cx * TX)) - 0.5 * fx * gs, n = Math.max(0.5, far * 0.006); cam.projectionMatrix.makePerspective((-fx + sh) * n, (fx + sh) * n, fy * n, -fy * n, n, 6000); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); };
+    let fy = TY / zoom * (1 + 0.14 * gs), fx = fy * bw / bb; if (fx > TX / zoom) { fx = TX / zoom; fy = fx * bb / bw; } const room = Math.max(0, TX / zoom - fx), sh = Math.max(-room, Math.min(room, cx * TX)) - 0.5 * fx * gs, n = Math.max(0.5, far * 0.006); cam.projectionMatrix.makePerspective((-fx + sh) * n, (fx + sh) * n, fy * (2 * bh / bb - 1) * n, -fy * n, n, 6000); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); };
 
   // ---- 통신선·라벨(끝점이 물체나 차선이면 그 물체를 따라감)
   const clip = (m, a) => [0, 1, 3].map((r) => m[r] * a[0] + m[4 + r] * a[1] + m[8 + r] * a[2] + m[12 + r]);
@@ -193,7 +193,7 @@ float w = LP[i].w * vis * t.a * smoothstep(0., .6, e) * fq * cs / (d * d) * 1e4;
   const pill = (text, col, x, y, a) => {
     c2.globalAlpha = a; c2.font = `600 ${W > 1500 ? 14 : 12.5}px "Space Grotesk", Pretendard, "Noto Sans KR", sans-serif`;
     const w = c2.measureText(text).width + 34, h = W > 1500 ? 30 : 27, limit = !tall && Math.abs(y - H / 2) < 110 && W > 1180 ? W - 210 : W - (tall ? 8 : 16);
-    if (tall && (x > W - 24 || x < -20 || y < H * 0.42 || y > H - 8)) return;
+    if (tall && (x > W - 24 || x < -20 || y < Math.max(H * 0.42, W < 500 ? 392 : 0) || y > H - 8)) return;
     if (!tall && limit < W - 100 && x + w > limit) return; if (x + w > limit) { x = limit - w; y += 34; } if (y < 92) y = 92; if (tall) y = Math.min(y, H - 48);
     c2.fillStyle = 'rgba(6,10,20,.78)'; c2.strokeStyle = 'rgba(255,255,255,.26)'; c2.lineWidth = 1; c2.beginPath(); c2.roundRect ? c2.roundRect(x, y - h / 2, w, h, h / 2) : c2.rect(x, y - h / 2, w, h); c2.fill(); c2.stroke();
     c2.fillStyle = '#' + col; c2.beginPath(); c2.arc(x + 14, y, 3.2, 0, 7); c2.fill(); c2.fillStyle = '#fff'; c2.textBaseline = 'middle'; c2.fillText(text, x + 23, y + 1);
@@ -201,7 +201,7 @@ float w = LP[i].w * vis * t.a * smoothstep(0., .6, e) * fq * cs / (d * d) * 1e4;
   // 선마다 빛의 위치를 기억해 두고 조금씩 더합니다(시간×속도로 계산하면 선 길이가 변할 때 빛이 튀고, 오래 열어 둘수록 빨라짐)
   const flow = new WeakMap(); let flowT = 0, dirty = true;
   const draw = (q, t, m) => { const dt = Math.min(0.1, Math.max(0, t - flowT)); flowT = t;
-    const any = data.groups.some((G) => win(G.q, q) >= 0.02); if (!any && !dirty) return; dirty = any; c2.setTransform(D, 0, 0, D, 0, 0); c2.clearRect(0, 0, W, H); if (!any) return; const k = Math.max(0.75, bh / 720); c2.lineCap = 'round';
+    const any = data.groups.some((G) => win(G.q, q) >= 0.02); if (!any && !dirty) return; dirty = any; c2.setTransform(D, 0, 0, D, 0, 0); c2.clearRect(0, 0, W, H); if (!any) return; const k = Math.max(0.75, bb / 720); c2.lineCap = 'round';
     data.groups.forEach((G) => { const ga = win(G.q, q); if (ga < 0.02) return;
       const node = new Map(), mark = (e, col, al, hot) => { const key = JSON.stringify(e), o = node.get(key); if (!o || o.al < al) node.set(key, { e, col, al, hot: hot || (o && o.hot) }); };
       G.links.forEach((lk, li) => { const [a, b, col, lw, kind] = lk; const A1 = api.at(a, t), B1 = api.at(b, t); if (!A1 || !B1) return; const al = ga * A1[1] * B1[1]; if (al < 0.02) return; const s = seg(m, A1[0], B1[0]); if (!s) return; const [x0, y0, x1, y1] = s, dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1, w = Math.max(1.3, lw * k * 0.8), nx = -dy / L, ny = dx / L;
@@ -228,7 +228,7 @@ float w = LP[i].w * vis * t.a * smoothstep(0., .6, e) * fq * cs / (d * d) * 1e4;
     waiting: () => !failed && curP > 0.515 && !shown,
     calm: () => failed || shown,
     update(q, p, now, w, h) {
-      if (failed) return; curP = p; const on = p > 0.5; box.style.visibility = lc.style.visibility = on ? 'visible' : 'hidden'; if (!on || !api) return;
+      if (failed) return; curP = p; const on = p > (tall ? 0.489 : 0.5); box.style.visibility = lc.style.visibility = on ? 'visible' : 'hidden'; if (!on || !api) return;
       const key = q.toFixed(5); if (key === lastKey && w === W && h === H && (still || (now - drawT < 30 && (low || touch)))) return;
       pace(now); if (w !== W || h !== H) resize(w, h); lastKey = key; drawT = now; const t = still ? 0.4 : now / 1000;
       try { camera(q, t); api.sky.position.copy(api.cam.position); api.roll(t); api.hover(q, t); api.sort(); api.paint(); const m = new api.T.Matrix4().multiplyMatrices(api.cam.projectionMatrix, api.cam.matrixWorldInverse); draw(q, t, m.elements); if (!shown) { shown = true; el.style.opacity = '1'; } } catch (e) { fail(e); }

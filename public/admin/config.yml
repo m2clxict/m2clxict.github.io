@@ -251,7 +251,7 @@ collections:
             allow_remove: false
             allow_reorder: false
             summary: "{{fields.num}} · {{fields.label}}"
-            hint: "장면 순서와 개수는 3D 화면에 맞춰져 있어 글만 고칠 수 있습니다. 줄을 바꿀 자리에 <br> 을 넣으세요."
+            hint: "장면 순서와 개수는 화면에 맞춰져 있어 글만 고칠 수 있습니다. 04 위성 지상국은 바로 아래 항목에 따로 있습니다. 줄을 바꿀 자리에 <br> 을 넣으세요."
             fields:
               - { name: num, label: 번호, widget: string, readonly: true }
               - { name: label, label: 작은 영문 제목, widget: string }

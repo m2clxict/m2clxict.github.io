@@ -5,8 +5,10 @@ import { toS } from '../scripts/warp.js';
 // 문구는 src/data/home.yaml 에 있습니다(관리자 페이지 → 홈 첫 화면).
 const chapters = home.chapters.map((c) => ({ n: c.num, en: c.label, dark: c.dark, title: c.title, body: c.body, tag: c.tag }));
 const I = home.intro, S = home.station;
+const cards = chapters.map((c, i) => ({ ...c, o: i + 1, gs: false }));
+if (S) cards.splice(3, 0, { n: S.num, en: S.label, dark: false, title: S.title, body: S.body, tag: S.tag, o: 5, gs: true });
 const cueTo = toS(0.19); // 스크롤 안내를 누르면 내려가는 곳(첫 카드)
-const rail = ['PHYSICAL AI', 'V2X · UAV', 'CELL-FREE', 'NTN · ORBIT'];
+const rail = ['PHYSICAL AI', 'V2X · UAV', 'CELL-FREE', 'GROUND STATION', 'NTN · ORBIT'];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <section class="track" id="top" data-base={base} data-cue={cueTo.toFixed(4)}>
@@ -42,22 +44,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </div>
     </div>
 
-    {chapters.map((c, i) => (
-      <div class:list={['chap', { dark: c.dark }]} style={`--o:var(--o${i + 1},0)`}>
+    {/* 화면에 나오는 순서: 01 · 02 · 03 · 04 위성 지상국 · 05 우주(NTN) */}
+    {cards.map((c) => (
+      <div class:list={['chap', { dark: c.dark, gs: c.gs }]} style={`--o:var(--o${c.o},0)`}>
         <p class="clabel"><span>{c.n}</span><span class="ln" />{c.en}</p>
         <h2 set:html={c.title} />
         <p class="cbody" set:html={c.body} />
-        <p class="ctag">{c.tag}</p>
+        {c.tag && <p class="ctag">{c.tag}</p>}
       </div>
     ))}
-    {S && (
-      <div class="chap gs" style="--o:var(--o5,0)">
-        <p class="clabel"><span>{S.num}</span><span class="ln" />{S.label}</p>
-        <h2 set:html={S.title} />
-        <p class="cbody" set:html={S.body} />
-        {S.tag && <p class="ctag">{S.tag}</p>}
-      </div>
-    )}
 
     <div class="rail" aria-hidden="true">
       {rail.map((r, i) => <div style={`--o:var(--r${i},${i === 0 ? 1 : 0})`}><span>{r}</span><span class="ln" /></div>)}
@@ -85,7 +80,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .real { position: absolute; inset: 0; pointer-events: none; }
   .real i { position: absolute; inset: 0; background-repeat: no-repeat; }
   .real :global(.fr) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s ease; }
-  .links { opacity: 1; transition: none; pointer-events: none; }
+  .links { opacity: var(--ro, 1); transition: none; pointer-events: none; }
   /* 가로 화면 */
   @media (min-aspect-ratio: 9/10) and (pointer: fine) {
     .real, .links, .pw { display: block; }
@@ -97,13 +92,17 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     :global(.stage[data-real="1"]) .chap:not(.dark) { width: min(470px, 34vw); min-width: min(400px, 44vw); padding: 28px 28px 26px; background: rgba(6, 10, 20, .82); border-color: rgba(255, 255, 255, .16); backdrop-filter: none; -webkit-backdrop-filter: none; }
     :global(.stage[data-real="1"]) .chap:not(.dark) h2 { font-size: clamp(20px, 2vw, 31px); }
   }
-  /* 휴대폰·좁은 창: 아래 2/3 에 영상, 위쪽은 어둡게 하고 글을 상자 없이 올립니다. --vt 는 영상 윗변(world.js) */
+  /* 휴대폰·좁은 창: 장면이 화면 전체를 채우고, 글이 있을 때만 위쪽을 어둡게 해서 글을 상자 없이 올립니다. --vt 는 장면 중심부의 윗변(world.js) */
   @media (max-aspect-ratio: 9/10) {
     .real, .links, .rtop, .pt { display: block; }
+    .real { opacity: var(--ro, 1); }
     .real { background: #070B14; }
     .pt { background-size: auto max(66svh, 80vw); background-position: 50% 100%; }
     .real :global(.fr) { top: auto; bottom: 0; }
-    .rtop { position: absolute; inset: 0; pointer-events: none; opacity: var(--rt, 1); background: linear-gradient(to bottom, #070B14 0, #070B14 var(--vt, 34svh), rgba(7, 11, 20, .78) calc(var(--vt, 34svh) + 12svh), rgba(7, 11, 20, 0) calc(var(--vt, 34svh) + 34svh)); }
+    .rtop { position: absolute; inset: 0; pointer-events: none; opacity: var(--rt, 1); }
+    /* 글이 있을 때만 위쪽을 어둡게(::before). 메뉴 뒤의 옅은 그늘(::after)은 늘 있음 */
+    .rtop::before { content: ""; position: absolute; inset: 0; opacity: var(--cv, 1); background: linear-gradient(to bottom, rgba(7, 11, 20, .95) 0, rgba(7, 11, 20, .92) var(--vt, 34svh), rgba(7, 11, 20, .72) calc(var(--vt, 34svh) + 12svh), rgba(7, 11, 20, 0) calc(var(--vt, 34svh) + 32svh)); }
+    .rtop::after { content: ""; position: absolute; inset: 0 0 auto; height: 130px; opacity: calc(1 - var(--veil, 0)); background: linear-gradient(to bottom, rgba(3, 7, 16, .62), rgba(3, 7, 16, 0)); }
     :global(.stage[data-real="0"]) .rtop { display: none; }
     :global(.stage[data-real="1"]) .chap:not(.dark) { background: none; border: 0; padding: 0; text-shadow: 0 1px 10px rgba(3, 7, 16, .9); }
     :global(.stage[data-real="1"]) .ch0 { top: 92px; bottom: auto; padding-bottom: 0; }
@@ -194,6 +193,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     h1 { font-size: 40px; }
     .chap { top: 92px; transform: none; }
   }
+  /* 세로가 짧은 휴대폰: 버튼과 겹치지 않게 스크롤 안내는 화살표만 */
+  @media (max-width: 760px) and (max-height: 720px) { .cue .mouse, .cue .ct { display: none; } .cue { bottom: 12px; } }
 </style>
 <script>
   // 스크롤 안내를 누르면 첫 번째 장면(위성)까지 부드럽게 내려갑니다.

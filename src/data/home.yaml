@@ -24,7 +24,7 @@ chapters:
     title: 기지국의 경계가 사라지고,<br>빔이 사용자를 따라갑니다.
     body: Cell-Free massive MIMO에서 AI가 단말 위치와 이동을 예측하고,<br>여러 AP의 빔을 한 점에 모아 간섭 없는(Zero-Interference) 전송을 만듭니다.
     tag: NRF · AI 빔 포커싱 · 2026–2030
-  - num: '04'
+  - num: '05'
     label: TN-NTN & SATELLITE
     dark: true
     title: 지상망이 닿지 않는 곳까지,<br>저궤도 위성이 이어갑니다.
