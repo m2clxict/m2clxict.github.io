@@ -33,12 +33,13 @@ export function initStage({ track, stage, canvas, base }) {
     if (!real && sc) sc.prepareCity();
   };
   setMode(); window.addEventListener('resize', setMode);
+  window.addEventListener('pagehide', () => { try { sessionStorage.setItem('xict-home-q', String(lp)); } catch (e) {} });
   const isReal = () => !!real && real.ok();
 
   // 바뀐 값만 씁니다(문서 전체 스타일을 매 프레임 다시 계산하지 않게).
   const seen = {}, put = (el, k, v) => { if (seen[k] !== v) { seen[k] = v; el.style.setProperty(k, v); } };
   const vars = (q, r) => {
-    const p = toScene(q);
+    const p = toScene(q), away = q > 0.12 ? '1' : '0'; if (stage.dataset.away !== away) stage.dataset.away = away;
     // --o0: 첫 화면 문구, --o1~4: 장 카드 (01 XR·Physical AI, 02 V2X·UAV, 03 Cell-Free, 04 NTN)
     const o = [
       1 - ss(0.06, 0.1, q),
