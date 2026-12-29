@@ -233,6 +233,7 @@ collections:
         file: src/data/home.yaml
         icon: home
         fields:
+          - { name: real_video, label: 실사 사진 장면 사용, widget: boolean, default: true, required: false, hint: "끄면 컴퓨터와 휴대폰 모두 예전처럼 3D 장면으로 나옵니다" }
           - name: intro
             label: 맨 처음 화면
             widget: object

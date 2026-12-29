@@ -2,6 +2,7 @@
 // scene.js 가 buildCity(THREE, helpers) 로 만들고, 스크롤 진행도 p 로 카메라와 효과를 갱신합니다.
 export function buildCity(T, H) {
   const { renderer, pm, mkLabel, beamMat, mkBeam, placeBeam, glowTex, onChange, peopleUrl } = H;
+  const PH = !!H.photo, X = {}; // 사진을 입히는 도시(world.js)용: 사진과 같은 색·배치를 쓰고, 필요한 부품을 X 로 내보냅니다.
   const V3 = (x, y, z) => new T.Vector3(x, y, z);
   const d2r = Math.PI / 180;
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -140,7 +141,7 @@ export function buildCity(T, H) {
     }
     for (let i = 0; i < RS; i++) for (let j = 0; j < AS; j++) { const a = i * (AS + 1) + j, b = a + AS + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals();
-    const mt = new T.Mesh(g, new T.MeshStandardMaterial({ vertexColors: true, roughness: 1 })); mt.position.y = -0.5; scene.add(mt);
+    const mt = new T.Mesh(g, new T.MeshStandardMaterial({ vertexColors: true, roughness: 1 })); mt.position.y = -0.5; if (!PH) scene.add(mt);
   }
   const asphalt = wmat({ color: lin(0x5c6067), roughness: 0.93, envMapIntensity: 0.4 },
     'float an = fbm(vWP.xz * 0.25); float ag = mix(h21(floor(vWP.xz * 22.0)), 0.5, smoothstep(0.02, 0.06, fwidth(vWP.x))); diffuseColor.rgb *= 0.84 + 0.2 * an + 0.1 * (ag - 0.5); diffuseColor.rgb *= mix(1.0, 0.86, smoothstep(0.55, 0.8, fbm(vWP.xz * 0.03 + 7.0)));');
@@ -189,9 +190,9 @@ export function buildCity(T, H) {
   const parts = { box: [], cyl: [], oct: [] };
   const foot = [];
   const add = (type, x, y0, z, sx, h, sz, kind, col, ry) => { parts[type].push({ x, y: y0 + h / 2, z, sx, sy: h, sz, ry: ry || 0, kind, col, seed: Math.floor(rnd() * 997) }); if (y0 < 0.5) foot.push([x, z, sx, sz, ry || 0]); };
-  const GLASS = [0x8fa6b8, 0x7e98ab, 0x9db2bb, 0x73889a, 0xa3b0bc, 0x8c9e9e, 0xa9b6c4, 0x6d8496].map(lin);
+  const GLASS = (PH ? [0xa9b7c0, 0xc3c8c9, 0x9db0bc, 0xcfd2d1, 0xb4bfc5, 0xb9c2c4, 0xd3d5d3, 0xa3b3bd] : [0x8fa6b8, 0x7e98ab, 0x9db2bb, 0x73889a, 0xa3b0bc, 0x8c9e9e, 0xa9b6c4, 0x6d8496]).map(lin);
   const STONE = [0xe4dfd6, 0xd8d3ca, 0xcfd2d4, 0xece8e1, 0xcdc6ba, 0xc2c7cb, 0xb9b3a8].map(lin);
-  const BRICK = [0xa8705c, 0x996a58, 0xa98774, 0x8f6656].map(lin);
+  const BRICK = (PH ? [0xcfd1cf, 0xc5c9ca, 0xd6d6d2, 0xbfc5c7] : [0xa8705c, 0x996a58, 0xa98774, 0x8f6656]).map(lin);
   const APT = [0xf1efea, 0xeae8e2, 0xf3f0e9, 0xe6e6e2].map(lin);
   const MECH = [0xb9bdc1, 0xc6c9cb, 0xa9aeb3].map(lin);
   const roofBits = (x, z, w, d, top, n) => {
@@ -412,6 +413,7 @@ export function buildCity(T, H) {
   const blobM = new T.MeshBasicMaterial({ color: 0x000000, map: softTex, transparent: true, opacity: 0.34, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, fog: true });
   inst(planeGeo, blobM, foot.filter((f) => Math.abs(f[0]) < 700 && Math.abs(f[1]) < 700), (o, f) => { o.position.set(f[0], 0.17, f[1]); o.rotation.y = f[4]; o.scale.set(f[2] + 9, 1, f[3] + 9); }).renderOrder = 1;
 
+  X.i0 = scene.children.length;
   // road markings
   const marks = [];
   const mark = (x, z, w, l, c) => marks.push([x, z, w, l, c || 0]);
@@ -432,6 +434,7 @@ export function buildCity(T, H) {
     inst(planeGeo, wm, marks.filter((m) => !m[4]), (o, m) => { o.position.set(m[0], 0.03, m[1]); o.scale.set(m[2], 1, m[3]); }).receiveShadow = true;
     inst(planeGeo, ym, marks.filter((m) => m[4]), (o, m) => { o.position.set(m[0], 0.03, m[1]); o.scale.set(m[2], 1, m[3]); }).receiveShadow = true; }
 
+  X.i1 = scene.children.length;
   // ---------------------------------------------------------------- vegetation
   const canopyGeo = (() => {
     const list = [];
@@ -464,10 +467,10 @@ export function buildCity(T, H) {
     tm.instanceColor = new T.InstancedBufferAttribute(new Float32Array(trees.length * 3), 3);
     trees.forEach((t, i) => { const c = pick(greens); tm.instanceColor.setXYZ(i, c.r, c.g, c.b); });
     tm.castShadow = true; tm.receiveShadow = true;
-    inst(cyl(0.12, 0.22, 1, 7, 0, 0.5, 0), barkM, trees, (o, t) => { o.position.set(t[0], 0.15, t[1]); o.scale.set(t[2], 3.4 * t[2], t[2]); }).castShadow = true; }
+    inst(cyl(0.12, 0.22, 1, 7, 0, 0.5, 0), barkM, trees, (o, t) => { o.position.set(t[0], 0.15, t[1]); o.scale.set(t[2], 3.4 * t[2], t[2]); }).castShadow = true; X.crown = tm; X.trees = trees; }
   // median shrubs
   { const sh = []; for (let z = ZMIN; z < ZMAX; z += 2.6) if (!ZC.some((zc) => Math.abs(z - zc) < 12)) sh.push([0, z + rr(-0.4, 0.4)]);
-    const m = inst(canopyGeo, leafM, sh, (o, s) => { o.position.set(s[0], 0.55, s[1]); o.scale.set(1.3, 0.62, 1.3); o.rotation.y = s[1]; });
+    X.shrubs = sh; const m = X.shrubM = inst(canopyGeo, leafM, sh, (o, s) => { o.position.set(s[0], 0.55, s[1]); o.scale.set(1.3, 0.62, 1.3); o.rotation.y = s[1]; });
     m.instanceColor = new T.InstancedBufferAttribute(new Float32Array(sh.length * 3).fill(0.55), 3); m.receiveShadow = true; }
 
   // ---------------------------------------------------------------- street furniture, APs
@@ -479,6 +482,7 @@ export function buildCity(T, H) {
     const zz = z + (s > 0 ? 15 : 0); if (ZC.some((zc) => Math.abs(zz - zc) < 12)) return;
     lamps.push([s * 12.7, zz, s]); if (zz > -170 && zz < 140) aps.push(V3(s * 12.55, 7.3, zz));
   });
+  X.i2 = scene.children.length;
   inst(lampGeo, metal, lamps, (o, l) => { o.position.set(l[0], 0.15, l[1]); o.rotation.y = l[2] > 0 ? -Math.PI / 2 : Math.PI / 2; }).castShadow = true;
   // small-cell radios (Cell-Free APs) on poles
   const apGeo = merge([box(0.34, 0.62, 0.26, 0, 0, 0.18), box(0.08, 0.1, 0.12, 0, 0, 0.02)]);
@@ -490,6 +494,7 @@ export function buildCity(T, H) {
   const sigs = []; ZC.forEach((zc) => { sigs.push([13.2, zc + 11.5, -Math.PI / 2]); sigs.push([-13.2, zc - 11.5, Math.PI / 2]); });
   inst(sigGeo, new T.MeshStandardMaterial({ vertexColors: true, color: lin(0x5a6068), roughness: 0.5, metalness: 0.5, envMap: cenv }), sigs, (o, s) => { o.position.set(s[0], 0.15, s[1]); o.rotation.y = s[2]; }).castShadow = true;
 
+  X.i3 = scene.children.length;
   // ---------------------------------------------------------------- vehicles
   const carShape = (pts) => { const s = new T.Shape(); s.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) s.lineTo(pts[i][0], pts[i][1]); s.closePath(); return s; };
   const ext = (pts, w, bv) => { const g = new T.ExtrudeGeometry(carShape(pts), { depth: w - 2 * bv, bevelEnabled: true, bevelThickness: bv, bevelSize: bv, bevelSegments: 3, curveSegments: 4 }); g.translate(0, 0, -(w - 2 * bv) / 2); g.deleteAttribute('uv'); g.setAttribute('uv', new T.BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2)); return g; };
@@ -516,7 +521,7 @@ export function buildCity(T, H) {
   const vdarkM = new T.MeshStandardMaterial({ color: lin(0x1b1d21), roughness: 0.75, metalness: 0.1 });
   const lampM = new T.MeshBasicMaterial({ vertexColors: true, toneMapped: false });
   const PAINT = [0xf4f4f2, 0xe9eaec, 0x2b2f36, 0x9ea5ae, 0x16181c, 0xf4f4f2, 0xc9ccd0, 0x6c2a2a, 0x1f3550, 0xdedfe2].map(lin);
-  const BUSC = [0x2f6fd8, 0x2f9e57, 0x2f6fd8].map(lin);
+  const BUSC = (PH ? [0x2f9e57] : [0x2f6fd8, 0x2f9e57, 0x2f6fd8]).map(lin);
   const vehicles = [];
   const lanes = [[3.5, -1, 11.5], [6.9, -1, 12.5], [10.3, -1, 10.5], [-3.5, 1, 12], [-6.9, 1, 13], [-10.3, 1, 10]];
   const LZ = 820;
@@ -541,6 +546,7 @@ export function buildCity(T, H) {
 
   // ---------------------------------------------------------------- satellite ground station
   const concrete = wmat({ color: lin(0xc9c7c1), roughness: 0.9 }, 'diffuseColor.rgb *= 0.88 + 0.18 * fbm(vWP.xz * 0.6 + vWP.y * 0.4);');
+  X.i4 = scene.children.length;
   const dishTex = canvasTex(1024, 512, (g, w, h) => {
     g.fillStyle = '#f2f3f4'; g.fillRect(0, 0, w, h);
     g.strokeStyle = 'rgba(120,128,138,0.55)'; g.lineWidth = 2;
@@ -581,7 +587,7 @@ export function buildCity(T, H) {
   { const ra = new T.Mesh(new T.IcosahedronGeometry(7.5, 3), new T.MeshStandardMaterial({ color: lin(0xf6f6f4), roughness: 0.5, flatShading: true, envMap: cenv, envMapIntensity: 0.7 }));
     ra.position.set(G0.x + 34, 9.4, G0.z - 30); ra.castShadow = true; gsGroup.add(ra);
     const rb = new T.Mesh(new T.CylinderGeometry(6.4, 6.6, 4.2, 32), concrete); rb.position.set(G0.x + 34, 2.1, G0.z - 30); rb.castShadow = true; gsGroup.add(rb); }
-  { // perimeter fence posts + mesh
+  if (!PH) { // perimeter fence posts + mesh
     const posts = [], fx0 = G0.x - 58, fx1 = G0.x + 58, fz0 = G0.z - 62, fz1 = G0.z + 40;
     for (let x = fx0; x <= fx1; x += 3) { posts.push([x, fz0]); posts.push([x, fz1]); }
     for (let z = fz0; z <= fz1; z += 3) { posts.push([fx0, z]); posts.push([fx1, z]); }
@@ -637,12 +643,14 @@ export function buildCity(T, H) {
   };
   const spinProps = (props, t) => props.forEach((pr) => { pr.rotation.y = pr.userData.dir * t * 31; });
   const { g: drone, props: rotors } = mkDrone(false); drone.scale.setScalar(1.9); scene.add(drone);
+  X.i5 = scene.children.length;
   const droneBase = V3(-4, 26, -38);
   const upMat = beamMat(0x64A4DE, false, 0.2); const upBeam = mkBeam(upMat, 0.16); scene.add(upBeam);
   const daMat = beamMat(0x4A93D6, false, 0.32); const daBeam = mkBeam(daMat, 0.07); scene.add(daBeam);
 
   // ---------------------------------------------------------------- XR plaza: smart pole, MEC, robot, bus stop, benches
   const XR = V3(31.2, 0.155, 32.0), HOLO = V3(31.0, 0.155, 28.3);
+  X.i6 = scene.children.length;
   const pole = new T.Group(); pole.position.set(39.4, 0.155, 25.4); scene.add(pole);
   { pole.add(new T.Mesh(new T.CylinderGeometry(0.11, 0.16, 8.5, 14).translate(0, 4.25, 0), metal));
     const rad = new T.Mesh(new T.CylinderGeometry(0.2, 0.2, 1.1, 20), whiteP); rad.position.y = 6.6; pole.add(rad);
@@ -747,6 +755,7 @@ export function buildCity(T, H) {
     [[23, 13], [23, 47], [41, 13], [41, 47], [34, 13]].forEach(([x, z]) => { const p = new T.Mesh(new T.BoxGeometry(2.6, 0.55, 2.6), curbM); p.position.set(x, 0.43, z); p.castShadow = true; p.receiveShadow = true; scene.add(p); }); }
 
   // ---------------------------------------------------------------- people (asset: people.json, built by tools/build_people.py)
+  X.i7 = scene.children.length;
   const holoMat = new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.NormalBlending, uniforms: { t: { value: 0 }, op: { value: 1 } },
     vertexShader: 'uniform float t; varying float vY; void main(){ vY = position.y; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = clamp(2.1 * (9.0 / -mv.z), 1.0, 4.0); gl_Position = projectionMatrix * mv; }',
     fragmentShader: 'uniform float t; uniform float op; varying float vY; void main(){ vec2 c = gl_PointCoord - 0.5; if (dot(c, c) > 0.25) discard; float scan = 0.55 + 0.45 * smoothstep(0.0, 0.08, abs(fract(vY * 1.4 - t * 0.6) - 0.5)); gl_FragColor = vec4(vec3(0.2, 0.5, 0.86) * (0.85 + 0.4 * scan), op * (0.38 + 0.4 * scan)); }' });
@@ -798,7 +807,8 @@ export function buildCity(T, H) {
       ZC.forEach((zc) => [-1, 1].forEach((s) => { for (let k = 0; k < 1; k++) spots.push([s * rr(13.5, 18), zc + s * rr(11.5, 13), s > 0 ? Math.PI / 2 : -Math.PI / 2]); }));
       // 화단·벤치·정류장·MEC·폴·로봇 동선 안에는 사람을 세우지 않습니다.
       const blocked = [[23, 13, 2.1], [23, 47, 2.1], [41, 13, 2.1], [41, 47, 2.1], [34, 13, 2.1], [35, 20, 1.6, 0.9], [35, 41, 1.6, 0.9], [16.8, 48, 3.6, 1.4], [37.2, 26.6, 1.2], [39.4, 25.4, 0.9],
-        [39.2, 30.8, 3.4, 0.8], [43.6, 28.6, 4.2, 0.8], [37, 36.4, 0.8, 4], [41.6, 33.2, 2.8, 0.9]];
+        [39.2, 30.8, 3.4, 0.8], [43.6, 28.6, 4.2, 0.8], [37, 36.4, 0.8, 4], [41.6, 33.2, 2.8, 0.9],
+        [20, 32, 7, 8]] /* 01장 카메라 바로 앞: 머리만 화면 아래에 걸려 보이던 자리 */;
       const free = (x, z) => blocked.every(([bx, bz, hz, hx]) => !(Math.abs(z - bz) < hz && Math.abs(x - bx) < (hx ?? hz)));
       for (let i = 0, n = 0; i < 60 && n < 10; i++) { const x = rr(20, 44), z = rr(10, 50); if ((x < 26 || z > 40 || z < 16) && free(x, z)) { spots.push([x, z, rr(0, 6.28)]); n++; } }
       const cloth = [0x2d3440, 0x46505f, 0x7a8491, 0xc9ccd1, 0x1f2329, 0x5a4636, 0x8a6f58, 0x2f4a6b, 0xe6e2da, 0x6b2f35].map(lin);
@@ -837,6 +847,7 @@ export function buildCity(T, H) {
   const { g: drone2, props: rotors2 } = mkDrone(true); drone2.scale.setScalar(1.25); scene.add(drone2);
   const rob2Beams = robots2.map(() => { const b = mkBeam(robMat, 0.03); scene.add(b); return b; });
   const dr2Mat = beamMat(0x4A93D6, false, 0.32); const dr2Beam = mkBeam(dr2Mat, 0.03); scene.add(dr2Beam);
+  const dogBeam = mkBeam(robMat, 0.03); scene.add(dogBeam); // 4족 보행 점검 로봇 링크
   const mecMat = beamMat(0x0b0d12, false, 0.35); const mecBeam = mkBeam(mecMat, 0.025); scene.add(mecBeam);
   const L = {
     gs: mkLabel('NTN GATEWAY · 위성 지상국', '#ff2d3f'), feed: mkLabel('FEEDER LINK → LEO', '#64A4DE'),
@@ -910,15 +921,7 @@ export function buildCity(T, H) {
     return out;
   };
   const vp = V3(0, 0, 0);
-  const update = (t, p, camera, narrow) => {
-    KF = narrow ? CN : CW;
-    const ps = pose(p);
-    camera.position.copy(ps.pos); camera.up.set(0, 1, 0); camera.lookAt(ps.tgt); camera.updateMatrixWorld();
-    const nr = clamp(ps.d * 0.01, 0.3, 8); if (Math.abs(camera.near - nr) > 1e-3) { camera.near = nr; camera.updateProjectionMatrix(); }
-    sky.position.copy(camera.position);
-    scene.fog.density = 0.00062 * clamp(1 - (camera.position.y - 120) / 1300, 0.3, 1);
-    setShadow(ps.tgt, clamp(ps.d * 0.9, 22, 520));
-    focusMat.uniforms.t.value = t;
+  const moveCars = X.moveCars = (t) => {
     // vehicles
     let bi = 0;
     Object.keys(vmesh).forEach((k) => {
@@ -933,6 +936,17 @@ export function buildCity(T, H) {
       ms.forEach((m) => { m.instanceMatrix.needsUpdate = true; });
     });
     lidar.instanceMatrix.needsUpdate = true; vblob.instanceMatrix.needsUpdate = true;
+  };
+  const update = (t, p, camera, narrow) => {
+    KF = narrow ? CN : CW;
+    const ps = pose(p);
+    camera.position.copy(ps.pos); camera.up.set(0, 1, 0); camera.lookAt(ps.tgt); camera.updateMatrixWorld();
+    const nr = clamp(ps.d * 0.01, 0.3, 8); if (Math.abs(camera.near - nr) > 1e-3) { camera.near = nr; camera.updateProjectionMatrix(); }
+    sky.position.copy(camera.position);
+    scene.fog.density = 0.00062 * clamp(1 - (camera.position.y - 120) / 1300, 0.3, 1);
+    setShadow(ps.tgt, clamp(ps.d * 0.9, 22, 520));
+    focusMat.uniforms.t.value = t;
+    moveCars(t);
     const lead = platoon[0].pos, fp = V3(lead.x, 1.9, lead.z);
     const near = aps.map((a) => ({ a, d: a.distanceTo(fp) })).sort((x, y) => x.d - y.d);
     fBeams.forEach((b, k) => { b.visible = !!near[k]; if (near[k]) placeBeam(b, near[k].a, fp); });
@@ -950,7 +964,7 @@ export function buildCity(T, H) {
     const gsA = feedLines();
     // XR plaza
     const rz = 30.8 + 2.3 * Math.sin(t * 0.2); robot.position.set(39.2, 0.155, rz); robot.rotation.y = Math.cos(t * 0.2) > 0 ? -Math.PI / 2 : Math.PI / 2; R0.step(t);
-    { const dz = 33.2 + 1.9 * Math.sin(t * 0.16), vz = Math.cos(t * 0.16); dog.g.position.set(41.6, 0.155, dz); dog.g.rotation.y = vz > 0 ? -Math.PI / 2 : Math.PI / 2; dog.step(t, Math.abs(vz) > 0.08); }
+    { const dz = 33.2 + 1.9 * Math.sin(t * 0.16), vz = Math.cos(t * 0.16); dog.g.position.set(41.6, 0.155, dz); dog.g.rotation.y = vz > 0 ? -Math.PI / 2 : Math.PI / 2; dog.step(t, Math.abs(vz) > 0.08); placeBeam(dogBeam, smallCell, dog.g.position.clone().add(V3(0, 0.78, 0))); }
     const head = user ? user.localToWorld(headset.position.clone()) : XR.clone().add(V3(0, 1.62, 0));
     placeBeam(xrBeam, smallCell, head); placeBeam(phoneBeam, smallCell, phonePos); placeBeam(robBeam, smallCell, robot.position.clone().add(V3(0, 0.8, 0))); placeBeam(mecBeam, V3(37.2, 1.75, 26.6), smallCell.clone().add(V3(0, -0.5, 0)));
     // 추가 로봇: 하나는 광장 안쪽을 앞뒤로, 하나는 사용자 오른쪽 보도를 가로로 오갑니다.
@@ -991,5 +1005,5 @@ export function buildCity(T, H) {
     return ps;
   };
 
-  return { scene, update, setNarrow: () => {} };
+  return { scene, update, setNarrow: () => {}, X };
 }

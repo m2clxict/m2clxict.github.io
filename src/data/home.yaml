@@ -1,3 +1,9 @@
+# 홈 첫 화면(3D 장면 위) 문구
+# intro: 맨 처음 화면 / chapters: 스크롤하면 차례로 나오는 4개 장 (도시·Physical AI → V2X → Cell-Free → 위성).
+# 순서와 개수는 3D 장면에 맞춰져 있으니 바꾸지 말고 글만 고치세요.
+# 줄을 바꾸고 싶은 자리에 <br> 을 넣습니다. dark: true 는 우주 배경(흰 글씨) 장입니다.
+# real_video: 홈 첫 화면에 실사 사진 장면 사용(true) / 전부 3D 장면(false). 컴퓨터와 휴대폰에 함께 적용됩니다.
+real_video: true
 intro:
   eyebrow: xICT LAB · MYONGJI UNIVERSITY
   line1: Ground to orbit,

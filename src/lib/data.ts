@@ -170,6 +170,7 @@ export const labNames = [
 export const home = load(
   'home.yaml',
   z.object({
+    real_video: z.boolean().default(true),
     intro: z.object({ eyebrow: str, line1: str, line2: str, highlight: str, sub: str }),
     chapters: z.array(z.object({ num: ym, label: str, dark: z.boolean().default(false), title: str, body: str, tag: opt })).length(4, '장은 4개여야 합니다(3D 장면과 맞춰져 있음)'),
   }),
