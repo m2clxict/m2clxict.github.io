@@ -1,7 +1,4 @@
-# 검색엔진 설정 (관리자 페이지 → 페이지 문구 → 검색엔진 설정에서도 바꿀 수 있습니다)
-# searchable: 구글·네이버 검색에 나오게 함 / search_members: 학생·졸업생 페이지(이름·사진·이메일)도 검색에 나오게 함
-# google_verification, naver_verification: 소유 확인 코드. <meta ...> 태그를 통째로 붙여도 됩니다.
 searchable: true
 search_members: false
-google_verification: ""
-naver_verification: ""
+google_verification: <meta name="google-site-verification" content="CTmJFOIu4GXE0WT15yzrMH45nRBvl-7cy3Vur58-oic" />
+naver_verification: <meta name="naver-site-verification" content="e466ad9b0522df192ba06925fb61206aba69cdcd" />
