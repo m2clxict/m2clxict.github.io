@@ -11,7 +11,8 @@ const LANES = [[-10.3, 1, 7.2, ['bus', 'wf2', 'bf', 'wf2:s']], [-6.9, 1, 9, ['wf
 const ZA = -430, ZL = 500, TINT = { s: [0.7, 0.72, 0.75], g: [0.44, 0.48, 0.55] };
 // 도로 위 통신: 안테나 자리(옥상 모서리·교차로 모퉁이, [x, 바닥 높이, z, 기둥 높이, 바라보는 각도])와 드론이 스크롤 구간마다 떠 있는 자리
 const SITE = { A: [24.3, 11.9, -24.2, 3.4, 0.5], B: [-24.6, 14.2, 9.9, 3.4, 2.4], C: [-23.9, 12.1, -53.8, 3.4, 2.6], D: [24.3, 15, -53.8, 3.4, 0.6], E: [13.4, 0.15, 1.6, 9.6, 0.4], F: [-13.4, 0.15, -21.6, 9.6, 2.6] };
-const FLY = { u1: [[0.3, 14, 16.5, -6], [0.36, 12.5, 18, 2], [0.49, 12.5, 18, 2], [0.55, 16, 40, 42], [0.64, 16, 44, 46]], u2: [[0.3, 6, 21, -60], [0.36, 9.5, 19.6, -28], [0.49, 9.5, 19.6, -28], [0.55, 5, 27, 4], [0.64, 5, 29, 4]] };
+const FLY = { u2: [[0.3, 6, 21, -60], [0.36, 9.5, 19.6, -28], [0.49, 9.5, 19.6, -28], [0.55, 5, 27, 4], [0.64, 5, 29, 4]] };
+const FLOW = 45; // 통신선 위를 흐르는 빛의 속도(초당 픽셀). 더 느리게 하려면 줄이세요
 const KIND = [0, 1, 2, 3, 4, 5, 6, 8, 9, 10]; // trees.webp 에서 쓰는 나무
 
 export function initPhoto({ stage, base, mode = 'wide', v = '', still = false, onFail }) {
@@ -108,7 +109,7 @@ export function initPhoto({ stage, base, mode = 'wide', v = '', still = false, o
     const plaza = ['pb', 'pc', 'pa', 'r4', 'dog', 'r3', 'uav', 'wom', 'man', 'r5'].map((k) => mk(k, ...(k === 'uav' ? [1.5, 1.5, 0.12] : k[0] === 'r' ? [0.62, 0.55, 0.34] : k === 'dog' ? [0.65, 0.4, 0.3] : [0.42, 0.36, 0.34]), 0.19)), tv = new T.Vector3();
     // ---- 도로 위 드론(사진에서 오린 드론을 늘 카메라 쪽으로 세움)과 안테나
     const uo = scn.sp.sp.uav, uw = 3.9, uh = uw * uo.at[3] / uo.at[2], fly = {}, fp = {};
-    for (const [k, crop, flip] of [['u1', 1, 1], ['u2', 0.665, -1]]) { const g = new T.PlaneGeometry(uw, uh * crop); g.translate(0, uh * (0.387 - crop / 2), 0); const uv = g.attributes.uv; for (let i = 0; i < 4; i++) { const a = flip > 0 ? uv.getX(i) : 1 - uv.getX(i); uv.setXY(i, (uo.at[0] + 1 + a * (uo.at[2] - 2)) / SW, (uo.at[1] + 1 + (1 - uv.getY(i)) * crop * (uo.at[3] - 2)) / SH); }
+    for (const [k, crop, flip] of [['u2', 0.665, -1]]) { const g = new T.PlaneGeometry(uw, uh * crop); g.translate(0, uh * (0.387 - crop / 2), 0); const uv = g.attributes.uv; for (let i = 0; i < 4; i++) { const a = flip > 0 ? uv.getX(i) : 1 - uv.getX(i); uv.setXY(i, (uo.at[0] + 1 + a * (uo.at[2] - 2)) / SW, (uo.at[1] + 1 + (1 - uv.getY(i)) * crop * (uo.at[3] - 2)) / SH); }
       g.setAttribute('k', new T.Float32BufferAttribute([0, 0, 1, 0, 0, crop, 1, crop], 2));
       const al = { value: 0 }, tm = { value: 0 }, o = new T.Mesh(g, new T.ShaderMaterial({ transparent: true, depthWrite: false, toneMapped: false, uniforms: { t: { value: sT }, al, tm }, vertexShader: 'attribute vec2 k; varying vec2 u, w; void main(){ u = uv; w = k; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
         // 날개가 도는 흐림(모터 네 곳)
@@ -119,7 +120,7 @@ export function initPhoto({ stage, base, mode = 'wide', v = '', still = false, o
       for (let i = 0; i < n; i++) { const a = i * 2 * Math.PI / n; G.add(new T.Mesh(box(small_ ? 0.3 : 0.42, ph, 0.16, 0, h - ph / 2 + 0.1, r0, a), wm), new T.Mesh(box(0.06, 0.06, r0, 0, h - ph * 0.3, r0 / 2, a), gm), new T.Mesh(box(0.06, 0.06, r0, 0, h - ph * 0.75, r0 / 2, a), gm)); }
       if (!small_) { G.add(new T.Mesh(box(1.1, 0.12, 1.1, 0, 0.06, 0), gm), new T.Mesh(box(0.55, 0.8, 0.4, 0.65, 0.5, 0.2), wm)); } G.position.set(x, y, z); G.rotation.y = ry; scene.add(G); }
     const lerp = (K, q) => { let i = 0; while (i < K.length - 2 && q > K[i + 1][0]) i++; const f = ss(K[i][0], K[i + 1][0], q); return [1, 2, 3].map((j) => K[i][j] + (K[i + 1][j] - K[i][j]) * f); };
-    const hover = (q, t) => { const a = win([0.3, 0.34, 0.618, 0.634], q); for (const k in fly) { const f = fly[k], s = k === 'u1' ? 1 : 1.7, [x, y, z] = lerp(FLY[k], q); fp[k].set(x + 1.3 * Math.sin(t * 0.33 * s + s), y + 0.35 * Math.sin(t * 0.9 + s), z + 1.6 * Math.cos(t * 0.27 + s)); f.o.position.copy(fp[k]); f.o.quaternion.copy(cam.quaternion); f.o.rotateZ(0.045 * Math.cos(t * 0.33 * s + s)); f.o.visible = a > 0.02; f.al.value = a; f.tm.value = (t * 9) % 6.2832; } };
+    const hover = (q, t) => { const a = win([0.3, 0.34, 0.618, 0.634], q); for (const k in fly) { const f = fly[k], s = 1, [x, y, z] = lerp(FLY[k], q); fp[k].set(x + 1.3 * Math.sin(t * 0.33 * s + s), y + 0.35 * Math.sin(t * 0.9 + s), z + 1.6 * Math.cos(t * 0.27 + s)); if (tall) { fp[k].y -= 4.5 * (1 - ss(0.49, 0.55, q)); f.o.scale.setScalar(1.6); } f.o.position.copy(fp[k]); f.o.quaternion.copy(cam.quaternion); f.o.rotateZ(0.045 * Math.cos(t * 0.33 * s + s)); f.o.visible = a > 0.02; f.al.value = a; f.tm.value = (t * 9) % 6.2832; } };
     const roll = (t) => { const hi = cam.position.y > 105; veh.forEach((o) => { o.visible = hi; }); if (hi) X.moveCars(t);
       // 오린 차는 찍힌 방향과 비슷하게 보일 때만(옆에서 보면 찌그러짐). 아주 높이 올라가면 3D 차로 바꿈
       cars.forEach((c) => { c.z = ZA + (((c.z0 + c.dir * c.sv * t) % ZL) + ZL) % ZL; c.G.position.set(c.x, 0, c.z); tv.set(c.x, 1, c.z).sub(cam.position); const k = tv.length(), a = hi ? 0 : ss(0.85, 0.94, tv.dot(c.s.dir) / k) * ss(24, 34, k); c.al.value = a; c.G.visible = a > 0.3; });
@@ -156,24 +157,26 @@ export function initPhoto({ stage, base, mode = 'wide', v = '', still = false, o
     c2.fillStyle = 'rgba(6,10,20,.78)'; c2.strokeStyle = 'rgba(255,255,255,.26)'; c2.lineWidth = 1; c2.beginPath(); c2.roundRect ? c2.roundRect(x, y - h / 2, w, h, h / 2) : c2.rect(x, y - h / 2, w, h); c2.fill(); c2.stroke();
     c2.fillStyle = '#' + col; c2.beginPath(); c2.arc(x + 14, y, 3.2, 0, 7); c2.fill(); c2.fillStyle = '#fff'; c2.textBaseline = 'middle'; c2.fillText(text, x + 23, y + 1);
   };
-  const draw = (q, t, m) => {
+  // 선마다 빛의 위치를 기억해 두고 조금씩 더합니다(시간×속도로 계산하면 선 길이가 변할 때 빛이 튀고, 오래 열어 둘수록 빨라짐)
+  const flow = new WeakMap(); let flowT = 0;
+  const draw = (q, t, m) => { const dt = Math.min(0.1, Math.max(0, t - flowT)); flowT = t;
     c2.setTransform(D, 0, 0, D, 0, 0); c2.clearRect(0, 0, W, H); const k = Math.max(0.75, bh / 720); c2.lineCap = 'round';
     data.groups.forEach((G) => { const ga = win(G.q, q); if (ga < 0.02) return;
       const node = new Map(), mark = (e, col, al, hot) => { const key = JSON.stringify(e), o = node.get(key); if (!o || o.al < al) node.set(key, { e, col, al, hot: hot || (o && o.hot) }); };
-      G.links.forEach(([a, b, col, lw, kind], li) => { const A1 = api.at(a, t), B1 = api.at(b, t); if (!A1 || !B1) return; const al = ga * A1[1] * B1[1]; if (al < 0.02) return; const s = seg(m, A1[0], B1[0]); if (!s) return; const [x0, y0, x1, y1] = s, dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1, w = Math.max(1.3, lw * k * 0.8), nx = -dy / L, ny = dx / L;
+      G.links.forEach((lk, li) => { const [a, b, col, lw, kind] = lk; const A1 = api.at(a, t), B1 = api.at(b, t); if (!A1 || !B1) return; const al = ga * A1[1] * B1[1]; if (al < 0.02) return; const s = seg(m, A1[0], B1[0]); if (!s) return; const [x0, y0, x1, y1] = s, dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1, w = Math.max(1.3, lw * k * 0.8), nx = -dy / L, ny = dx / L;
         c2.strokeStyle = c2.fillStyle = '#' + col; c2.setLineDash([]);
         // kind 'w': 기지국끼리 잇는 유선망(가는 점선), 'b': 한 점으로 모이는 빔, 그 밖: 오가는 두 줄(위로·아래로)
-        if (kind === 'w') { c2.setLineDash([1.5, 6]); c2.lineDashOffset = -((t * 9) % 7.5); c2.lineWidth = 1.6; c2.globalAlpha = al * 0.75; line(x0, y0, x1, y1); c2.setLineDash([]); return; }
+        if (kind === 'w') { c2.setLineDash([1.5, 6]); c2.lineDashOffset = -((t * 2) % 7.5); c2.lineWidth = 1.6; c2.globalAlpha = al * 0.75; line(x0, y0, x1, y1); c2.setLineDash([]); return; }
         const wedge = (h0, h1, o) => { c2.globalAlpha = al * o; c2.beginPath(); c2.moveTo(x0 + nx * h0, y0 + ny * h0); c2.lineTo(x1 + nx * h1, y1 + ny * h1); c2.lineTo(x1 - nx * h1, y1 - ny * h1); c2.lineTo(x0 - nx * h0, y0 - ny * h0); c2.fill(); };
         if (kind === 'b') { wedge(w * 4.6, w * 0.8, 0.16); wedge(w * 2, w * 0.5, 0.26); } else { c2.globalAlpha = al * 0.13; c2.lineWidth = w * 4.5; line(x0, y0, x1, y1); }
-        const off = kind === 'b' ? 0 : Math.min(3, w * 0.95), run = (sgn, sp, n, ph) => { const ox = nx * off * sgn, oy = ny * off * sgn; c2.strokeStyle = '#' + col; c2.globalAlpha = al * 0.62; c2.lineWidth = Math.max(1, w * 0.62); line(x0 + ox, y0 + oy, x1 + ox, y1 + oy);
-          for (let i = 0; i < n; i++) { let f = (t * sp + ph + i / n) % 1; const len = Math.min(0.16, 34 * k / L), g0 = Math.max(0, f - len), e = Math.min(1, f * 6, (1 - f) * 6 + 0.25); if (sgn < 0) { f = 1 - f; } const h = sgn < 0 ? Math.min(1, f + len) : g0; const X = (u) => [x0 + dx * u + ox, y0 + dy * u + oy], P = X(h), Q = X(f);
+        const off = kind === 'b' ? 0 : Math.min(3, w * 0.95), run = (sgn, n, ph) => { const ox = nx * off * sgn, oy = ny * off * sgn; c2.strokeStyle = '#' + col; c2.globalAlpha = al * 0.62; c2.lineWidth = Math.max(1, w * 0.62); line(x0 + ox, y0 + oy, x1 + ox, y1 + oy);
+          for (let i = 0; i < n; i++) { let f = (ph + i / n) % 1; const len = Math.min(0.16, 34 * k / L), g0 = Math.max(0, f - len), e = Math.min(1, f * 6, (1 - f) * 6 + 0.25); if (sgn < 0) { f = 1 - f; } const h = sgn < 0 ? Math.min(1, f + len) : g0; const X = (u) => [x0 + dx * u + ox, y0 + dy * u + oy], P = X(h), Q = X(f);
             c2.strokeStyle = '#' + col; c2.globalAlpha = al * 0.45 * e; c2.lineWidth = w * 2.6; line(...P, ...Q); c2.strokeStyle = '#fff'; c2.globalAlpha = al * 0.95 * e; c2.lineWidth = w * 0.95; line(...P, ...Q); } };
-        const n = Math.max(1, Math.min(4, Math.round(L / (120 * k)))), sp = Math.min(1.1, 170 * k / L + 0.12); run(1, sp, n, li * 0.23); if (kind !== 'b') run(-1, sp * 0.8, Math.max(1, n - 1), li * 0.37 + 0.5);
+        const F = flow.get(lk) || { p: li * 0.23, n: Math.max(1, Math.min(3, Math.round(L / (150 * k)))) }; F.p = (F.p + dt * FLOW * k / Math.max(L, 90)) % 1; flow.set(lk, F); run(1, F.n, F.p); if (kind !== 'b') run(-1, Math.max(1, F.n - 1), (F.p + 0.5) % 1);
         mark(a, col, al); mark(b, col, al, kind === 'b'); });
       // 연결된 물체 표시: 차는 바닥 고리, 나머지는 빛나는 점
       node.forEach(({ e, col, al, hot }) => { const p = api.at(e, t); if (!p) return; const c = clip(m, p[0]); if (c[2] < 1) return; const [x, y] = scr(c); c2.strokeStyle = c2.fillStyle = '#' + col;
-        if (p[2]) { const ring = (R, o, lw) => { c2.beginPath(); for (let i = 0; i <= 36; i++) { const g = i / 36 * 6.2832, q2 = clip(m, [p[0][0] + Math.cos(g) * R * 0.72, 0.12, p[0][2] + Math.sin(g) * R]); if (q2[2] < 1) return; const [a, b] = scr(q2); i ? c2.lineTo(a, b) : c2.moveTo(a, b); } c2.globalAlpha = o * 0.22; c2.fill(); c2.globalAlpha = o; c2.lineWidth = lw; c2.stroke(); }; const f = (t * 0.55) % 1; ring(3.2, al * 0.8, 1.4 * k); ring(hot ? 9 - 5.6 * f : 3.2 + 3.4 * f, al * (hot ? f : 1 - f) * 0.7, 1.2 * k); }
+        if (p[2]) { const ring = (R, o, lw) => { c2.beginPath(); for (let i = 0; i <= 36; i++) { const g = i / 36 * 6.2832, q2 = clip(m, [p[0][0] + Math.cos(g) * R * 0.72, 0.12, p[0][2] + Math.sin(g) * R]); if (q2[2] < 1) return; const [a, b] = scr(q2); i ? c2.lineTo(a, b) : c2.moveTo(a, b); } c2.globalAlpha = o * 0.22; c2.fill(); c2.globalAlpha = o; c2.lineWidth = lw; c2.stroke(); }; const f = (t * 0.18) % 1; ring(3.2, al * 0.8, 1.4 * k); ring(hot ? 9 - 5.6 * f : 3.2 + 3.4 * f, al * (hot ? f : 1 - f) * 0.7, 1.2 * k); }
         const h = 7 * k; c2.globalAlpha = al * 0.28; c2.beginPath(); c2.arc(x, y, h, 0, 7); c2.fill(); c2.globalAlpha = al; c2.beginPath(); c2.arc(x, y, h * 0.42, 0, 7); c2.fill(); c2.fillStyle = '#fff'; c2.beginPath(); c2.arc(x, y, h * 0.2, 0, 7); c2.fill(); });
       const la = win(G.lq || G.q, q); if (la > 0.03) G.labels.forEach(([txt, col, a, dx, dy]) => { const e = api.at(a, t); if (!e || la * e[1] < 0.03) return; const c = clip(m, e[0]); if (c[2] < 1) return; const [x, y] = scr(c); if (x < 0 || x > W - 40 || y < 0 || y > H) return; pill(txt, col, x + dx * k * 0.9, y + dy * k * 0.9, la * e[1]); }); });
     c2.globalAlpha = 1;
