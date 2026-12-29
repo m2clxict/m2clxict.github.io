@@ -10,7 +10,7 @@ chapters:
     dark: false
     title: 스스로 판단하는 Physical AI,<br>지상·공중·위성이 함께 지원합니다.
     body: 배송 로봇과 점검 로봇, 드론, 자율주행 차량 같은 피지컬 AI 단말이 임무를 끝까지 수행하도록, 지상 기지국·MEC와 UAV 공중 노드, 저궤도 위성이 통신과 연산을 미리 예측해 지원합니다. 임무 중심의 정보 전송, 업링크 병목 완화, 단말 간 지능 전환을 연구합니다.
-    tag: 차세대 연구 · Physical AI × TN-NTN 통합 지원 · 2027–2032 (계획)
+    tag: 차세대 연구 · Physical AI × TN-NTN 통합 지원
   - num: '02'
     label: V2X · UAV · NATIVE AIR INTERFACE
     dark: false
