@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageTop from '../components/PageTop.astro';
+import M2cl from '../components/M2cl.astro';
 import { u } from '../lib/url';
 import { research, stats, professor, lab } from '../lib/data';
 const C = lab.contact, L = lab.stat_labels;
@@ -16,9 +17,9 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
       <div>
         {lab.names.map((g) => (
           <div class="ng">
-            <p class="ngh"><b>{g.heading}</b>{g.note && <span>{g.note}</span>}</p>
+            <p class="ngh"><b>{g.heading === 'M2CL' ? <M2cl /> : g.heading}</b>{g.note && <span>{g.note}</span>}</p>
             <div class="name">
-              {g.letters.map((c) => <div class="nm rv"><b>{c.letter}</b><span class="en">{c.en}</span>{c.ko && <span class="ko">{c.ko}</span>}</div>)}
+              {g.letters.map((c) => <div class="nm rv"><b>{g.heading === 'M2CL' && ['M2', 'C', 'L'].includes(c.letter) ? <M2cl part={c.letter as 'M2' | 'C' | 'L'} /> : c.letter}</b><span class="en">{c.en}</span>{c.ko && <span class="ko">{c.ko}</span>}</div>)}
             </div>
           </div>
         ))}
@@ -88,6 +89,8 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
   .nm { display: flex; flex-direction: column; gap: 6px; padding: 28px 24px; border: 1px solid var(--line2); border-radius: 0; background: #fff; }
   .nm b { font: 700 clamp(44px, 5vw, 72px)/1 var(--en); letter-spacing: -.03em; color: var(--blue); }
   .nm:first-child b { color: var(--red); }
+  .ngh :global(.m2cl) { height: 24px; vertical-align: -1px; }
+  .nm b :global(.m2cl) { display: block; height: .82em; margin: .12em 0 .06em; color: var(--ink); }
   .nm .en { margin-top: 10px; font: 600 18px/1.3 var(--en); }
   .nm .ko { color: var(--mute); }
   .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }

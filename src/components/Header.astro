@@ -3,6 +3,7 @@ import { u } from '../lib/url';
 import { nav } from '../lib/nav';
 import { lab } from '../lib/data';
 import Logo from './Logo.astro';
+import M2cl from './M2cl.astro';
 interface Props { overlay?: boolean; current?: string; path?: string }
 const { overlay = false, current = '' } = Astro.props;
 const here = Astro.url.pathname.replace(/\/$/, '');
@@ -11,7 +12,7 @@ const chev = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke
 <header class:list={['hdr', { overlay }]} id="hdr">
   <div class="wrap hdr-in">
     <a class="brand" href={u('/')} aria-label={`xICT Lab${lab.brand ? ` – ${lab.brand}` : ''} 홈`}>
-      <Logo /><b>Lab</b>{lab.brand && <span class="m2">{lab.brand}</span>}
+      <Logo /><b>Lab</b>{lab.brand && <span class="m2">{lab.brand === 'M2CL' ? <M2cl /> : lab.brand}</span>}
     </a>
     <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>

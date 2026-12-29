@@ -2,13 +2,14 @@
 import { u } from '../lib/url';
 import { professor, lab } from '../lib/data';
 import Logo from './Logo.astro';
+import M2cl from './M2cl.astro';
 const year = new Date().getFullYear();
 ---
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr-grid">
       <div style="flex:1 1 320px">
-        <div class="brand" style="color:var(--ink);--dk:0"><Logo /><b>Lab</b>{lab.brand && <span class="m2">{lab.brand}</span>}</div>
+        <div class="brand" style="color:var(--ink);--dk:0"><Logo /><b>Lab</b>{lab.brand && <span class="m2">{lab.brand === 'M2CL' ? <M2cl /> : lab.brand}</span>}</div>
         <p style="margin-top:14px;color:var(--mute);white-space:pre-line">{lab.lead}</p>
       </div>
       <div style="flex:1 1 320px">

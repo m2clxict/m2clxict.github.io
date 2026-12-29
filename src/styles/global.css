@@ -60,6 +60,14 @@ img { max-width: 100%; display: block; }
 .brand small { align-self: flex-end; margin-left: 4px; padding-bottom: 3px; font-weight: 500; font-size: 12px; letter-spacing: .06em; opacity: .72; }
 .brand .m2 { padding-bottom: 1px; font-weight: 500; font-size: 25px; line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
 .brand .m2::before { content: "–"; margin-right: 8px; opacity: .6; }
+.brand .m2:has(.m2cl) { display: flex; align-items: flex-end; padding-bottom: 0; }
+.brand .m2:has(.m2cl)::before { padding-bottom: 1px; }
+.brand .m2 .m2cl { height: 22px; margin-bottom: 4px; }
+.m2cl { display: inline-block; width: auto; height: 1em; }
+.m2cl .mk { fill: currentColor; }
+.m2cl .mc { fill: #FF0000; }
+.m2cl .m2n { fill: rgb(calc(70 + 112 * var(--dk, 0)), calc(85 + 111 * var(--dk, 0)), calc(110 + 112 * var(--dk, 0))); }
+.srt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .brand:hover { color: inherit; }
 .nav { display: flex; align-items: center; gap: clamp(12px, 2vw, 30px); }
 .nav a { font: 500 15px/1 var(--en); color: inherit; }
