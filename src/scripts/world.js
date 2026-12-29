@@ -192,7 +192,7 @@ float w = LP[i].w * vis * t.a * smoothstep(0., .6, e) * fq * cs / (d * d) * 1e4;
   const line = (x0, y0, x1, y1) => { c2.beginPath(); c2.moveTo(x0, y0); c2.lineTo(x1, y1); c2.stroke(); };
   const pill = (text, col, x, y, a) => {
     c2.globalAlpha = a; c2.font = `600 ${W > 1500 ? 14 : 12.5}px "Space Grotesk", Pretendard, "Noto Sans KR", sans-serif`;
-    const w = c2.measureText(text).width + 34, h = W > 1500 ? 30 : 27, limit = !tall && Math.abs(y - H / 2) < 110 && W > 1180 ? W - 210 : W - (tall ? 8 : 16);
+    const w = c2.measureText(text).width + 34, h = W > 1500 ? 30 : 27, limit = !tall && y < 315 && W > 1180 ? W - 250 : W - (tall ? 8 : 16);
     if (tall && (x > W - 24 || x < -20 || y < (lastQ > 0.65 ? 110 : Math.max(H * 0.42, W < 500 ? 392 : 0)) || y > H - 8)) return;
     if (!tall && limit < W - 100 && x + w > limit) return; if (x + w > limit) { x = limit - w; y += 34; } if (y < 92) y = 92; if (tall) y = Math.min(y, H - 48);
     c2.fillStyle = 'rgba(6,10,20,.78)'; c2.strokeStyle = 'rgba(255,255,255,.26)'; c2.lineWidth = 1; c2.beginPath(); c2.roundRect ? c2.roundRect(x, y - h / 2, w, h, h / 2) : c2.rect(x, y - h / 2, w, h); c2.fill(); c2.stroke();
