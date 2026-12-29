@@ -22,7 +22,7 @@ const image = new URL(u('/og.jpg'), Astro.site).href;
 const ld = path === u('/') && {
   '@context': 'https://schema.org', '@type': 'ResearchOrganization',
   name: 'xICT Lab', alternateName: ['명지대학교 xICT 연구실', '이동통신 및 확장지능 초연결 연구실', 'eXtended Intelligence HyperConnecTivity Laboratory', 'M2CL', 'Myongji Mobile Communications Laboratory'],
-  url: canonical, image, logo: new URL(u('/favicon.svg'), Astro.site).href, description, email: professor.email,
+  url: canonical, image, logo: new URL(u('/icon-512.png'), Astro.site).href, description, email: professor.email,
   parentOrganization: { '@type': 'CollegeOrUniversity', name: '명지대학교', alternateName: 'Myongji University', url: 'https://www.mju.ac.kr' },
   employee: { '@type': 'Person', name: professor.name_ko, alternateName: professor.name, jobTitle: professor.title },
   address: { '@type': 'PostalAddress', streetAddress: '116 Myeongji-ro, Cheoin-gu', addressLocality: 'Yongin-si', addressRegion: 'Gyeonggi-do', postalCode: '17058', addressCountry: 'KR' },
@@ -47,7 +47,10 @@ const ld = path === u('/') && {
     <meta property="og:locale" content="ko_KR" />
     <meta name="twitter:card" content="summary_large_image" />
     {ld && <script type="application/ld+json" is:inline set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />}
-    <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+    {/* 구글 검색 결과의 아이콘은 PNG·ICO 만 지원합니다(SVG 안 됨). 주소를 바꾸면 다시 인식될 때까지 오래 걸리니 파일 이름은 그대로 두세요. */}
+    <link rel="icon" href={u('/favicon-192.png')} type="image/png" sizes="192x192" />
+    <link rel="icon" href={u('/favicon.ico')} sizes="48x48 32x32 16x16" />
+    <link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" />
