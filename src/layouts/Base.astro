@@ -4,16 +4,29 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import EditFab from '../components/EditFab.astro';
 import { u } from '../lib/url';
+import { site, professor } from '../lib/data';
+import { indexable } from '../lib/seo';
 interface Props { title?: string; description?: string; overlay?: boolean; current?: string }
 const {
   title,
-  description = '명지대학교 이동통신 및 확장지능 초연결 연구실(xICT Lab, formerly M²CL) — 6G/B6G, Physical AI, TN-NTN 위성, V2X, XR 미디어 전송 연구',
+  description = '명지대학교 정보통신공학과 유철우 교수 연구실 xICT Lab(이동통신 및 확장지능 초연결 연구실, 구 M²CL). 6G/B6G, Physical AI, TN-NTN 위성, V2X, XR 미디어 전송을 연구합니다.',
   overlay = false,
   current = '',
 } = Astro.props;
-const full = title ? `${title} | xICT Lab` : 'xICT Lab — Myongji University';
-// 정식 공개 전까지 검색엔진 노출을 막습니다. 공개할 때 true 로 바꾸세요.
-const LAUNCHED = false;
+const full = title ? `${title} | xICT Lab 명지대학교` : 'xICT Lab | 명지대학교 유철우 교수 연구실 (Myongji University)';
+// 검색 노출은 src/data/site.yaml(관리자 페이지 → 검색엔진 설정)에서 켜고 끕니다. 미리보기 빌드는 항상 막습니다.
+const path = Astro.url.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/');
+const show = indexable(path);
+const canonical = new URL(path, Astro.site).href;
+const image = new URL(u('/og.jpg'), Astro.site).href;
+const ld = path === u('/') && {
+  '@context': 'https://schema.org', '@type': 'ResearchOrganization',
+  name: 'xICT Lab', alternateName: ['명지대학교 xICT 연구실', '이동통신 및 확장지능 초연결 연구실', 'eXtended Intelligence HyperConnecTivity Laboratory', 'M2CL'],
+  url: canonical, image, logo: new URL(u('/favicon.svg'), Astro.site).href, description, email: professor.email,
+  parentOrganization: { '@type': 'CollegeOrUniversity', name: '명지대학교', alternateName: 'Myongji University', url: 'https://www.mju.ac.kr' },
+  employee: { '@type': 'Person', name: professor.name_ko, alternateName: professor.name, jobTitle: professor.title },
+  address: { '@type': 'PostalAddress', streetAddress: '116 Myeongji-ro, Cheoin-gu', addressLocality: 'Yongin-si', addressRegion: 'Gyeonggi-do', postalCode: '17058', addressCountry: 'KR' },
+};
 ---
 <!doctype html>
 <html lang="ko">
@@ -22,11 +35,18 @@ const LAUNCHED = false;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{full}</title>
     <meta name="description" content={description} />
-    {!LAUNCHED && <meta name="robots" content="noindex, nofollow" />}
+    {show ? <link rel="canonical" href={canonical} /> : <meta name="robots" content={site.searchable ? 'noindex' : 'noindex, nofollow'} />}
+    {site.google_verification && <meta name="google-site-verification" content={site.google_verification} />}
+    {site.naver_verification && <meta name="naver-site-verification" content={site.naver_verification} />}
     <meta property="og:title" content={full} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL(u('/hero_poster.jpg'), Astro.site).href} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="xICT Lab" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {ld && <script type="application/ld+json" is:inline set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />}
     <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

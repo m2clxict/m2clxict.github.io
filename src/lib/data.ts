@@ -167,6 +167,11 @@ export const labNames = [
 ];
 
 // ---------- home hero ----------
+// 검색엔진 설정. 소유 확인 코드는 <meta> 태그를 통째로 붙여 넣어도 content 값만 꺼내 씁니다.
+const code = opt.transform((v) => (v && (v.match(/content\s*=\s*["']([^"']+)["']/i)?.[1] ?? v).trim()) || undefined)
+  .refine((v) => !v || /^[\w\-=.+/]+$/.test(v), '소유 확인 코드에 쓸 수 없는 글자가 있습니다. <meta ...> 태그를 그대로 붙여 넣어 주세요.');
+export const site = load('site.yaml', z.object({ searchable: z.boolean().default(false), search_members: z.boolean().default(false), google_verification: code, naver_verification: code }));
+
 export const home = load(
   'home.yaml',
   z.object({

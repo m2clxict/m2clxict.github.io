@@ -260,6 +260,16 @@ collections:
               - { name: body, label: 설명, widget: text }
               - { name: tag, label: 과제 표시 (파란 글씨), widget: string, required: false }
 
+      - name: site
+        label: 검색엔진 설정 (구글·네이버)
+        file: src/data/site.yaml
+        icon: search
+        fields:
+          - { name: searchable, label: 검색에 나오게 하기, widget: boolean, default: true, required: false, hint: "끄면 구글·네이버에 '검색하지 말라'고 알립니다. 이미 나온 결과가 사라지기까지는 며칠 걸립니다." }
+          - { name: search_members, label: 학생·졸업생 페이지도 검색에 나오게 하기, widget: boolean, default: false, required: false, hint: "이름·사진·이메일이 검색에 나옵니다. 본인 동의를 받은 뒤 켜세요." }
+          - { name: google_verification, label: 구글 소유 확인 코드, widget: string, required: false, hint: "Search Console 의 'HTML 태그'에 나온 <meta ...> 를 그대로 붙여 넣으세요." }
+          - { name: naver_verification, label: 네이버 소유 확인 코드, widget: string, required: false, hint: "서치어드바이저의 'HTML 태그'에 나온 <meta ...> 를 그대로 붙여 넣으세요." }
+
       - name: lab
         label: 연구실 소개 (Lab Information)
         file: src/data/lab.yaml

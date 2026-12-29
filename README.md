@@ -143,7 +143,7 @@
 
 ## 4. 처음 한 번만: GitHub Pages 켜기
 
-> **정식 공개 전**에는 `src/layouts/Base.astro` 의 `LAUNCHED = false` 때문에 검색엔진에 노출되지 않습니다. 교수님 확인이 끝나 공개할 때 `true` 로 바꾸세요.
+> **검색 노출**은 관리자 페이지 → 페이지 문구 → *검색엔진 설정*(`src/data/site.yaml`)에서 켜고 끕니다. 구글·네이버 소유 확인 코드도 여기에 붙여 넣습니다. 학생·졸업생 페이지는 기본으로 검색에서 빠집니다. 사이트맵 주소는 `https://xict.mju.ac.kr/sitemap.xml` 입니다.
 
 저장소 **Settings → Pages → Build and deployment → Source** 를 **GitHub Actions** 로 바꿉니다. 이후 main 에 반영될 때마다 자동 배포됩니다.
 

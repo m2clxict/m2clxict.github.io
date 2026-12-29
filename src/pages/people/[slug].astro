@@ -14,7 +14,7 @@ const { slug } = Astro.params;
 const sub = peopleSubs.find((p) => p.slug === slug)!;
 const items = [{ label: 'All', href: '/people' }, { label: 'Professor', href: '/people/professor' }, { label: 'Members', href: '/people/members', count: members.length }, { label: 'Alumni', href: '/people/alumni', count: alumni.length }];
 ---
-<Base title={sub.name} current="people">
+<Base title={slug === 'professor' ? '유철우 교수 (Cheolwoo You)' : sub.name} description={slug === 'professor' ? '명지대학교 정보통신공학과 유철우 교수(Cheolwoo You)의 학력, 경력, 활동, 연락처.' : `xICT Lab ${sub.name}`} current="people">
   <PageTop label="People" title={sub.name}>
     <SubNav items={items} label="구성원 분류" />
   </PageTop>

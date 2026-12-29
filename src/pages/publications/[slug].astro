@@ -13,7 +13,7 @@ const cat = pubCats.find((c) => c.slug === slug)!;
 const total = pubCats.reduce((n, c) => n + publications[c.key].length, 0);
 const items = [{ label: 'All', href: '/publications', count: total }, ...pubCats.map((c) => ({ label: c.name, href: `/publications/${c.slug}`, count: publications[c.key].length }))];
 ---
-<Base title={cat.name} current="publications">
+<Base title={cat.name} description={`xICT Lab(명지대학교 유철우 교수)의 ${cat.name} 목록입니다.`} current="publications">
   <PageTop label="Publications" title={cat.name}>
     <SubNav items={items} label="논문·특허 분류" />
   </PageTop>

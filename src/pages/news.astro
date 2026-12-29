@@ -5,7 +5,7 @@ import NewsCard from '../components/NewsCard.astro';
 import { news } from '../lib/data';
 const years = [...new Set(news.map((n) => n.date.slice(0, 4)))];
 ---
-<Base title="News" current="news">
+<Base title="News" description="xICT Lab 소식: 수상, 연구비 선정, 학회 발표." current="news">
   <PageTop label="News" title="News" lead="수상, 연구비 선정, 학회 발표 등 연구실 소식입니다." />
   <section class="section">
     <div class="wrap">
