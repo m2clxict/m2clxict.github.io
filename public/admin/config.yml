@@ -292,7 +292,7 @@ collections:
                 label_singular: 글자
                 widget: list
                 summary: "{{fields.letter}} · {{fields.en}}"
-                hint: "한 줄에 3칸씩 나옵니다"
+                hint: "글자를 추가하면 한 줄 칸 수가 자동으로 맞춰집니다(5개까지 한 줄). M2CL 의 M2, M, C, L 은 옛 로고 글씨로 나옵니다."
                 fields:
                   - { name: letter, label: 글자, widget: string }
                   - { name: en, label: 영문, widget: string }

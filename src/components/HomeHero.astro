@@ -53,7 +53,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     ))}
 
     <div class="rail" aria-hidden="true">
-      {rail.map((r, i) => <div style={`--o:var(--r${i},${i === 0 ? 1 : 0})`}><span class="n">{chapters[i].n}</span><span>{r}</span></div>)}
+      {rail.map((r, i) => <div style={`--o:var(--r${i},${i === 0 ? 1 : 0})`}><span>{r}</span><span class="ln" /></div>)}
     </div>
   </div>
 </section>
@@ -164,11 +164,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .ctag { display: block; margin: 22px 0 0; padding: 0; font: 700 16px/1.4 var(--en); letter-spacing: -.005em; background: none; border: 0; color: var(--blue-t); }
   .chap.dark .ctag { background: none; border: 0; color: var(--blue-on-dark); }
 
-  /* 오른쪽 목차: 배경이 밝든 어둡든 읽히게 어두운 판 위에 올리고, 지금 장면은 노란 글씨와 왼쪽 막대로 표시 */
-  .rail { position: absolute; z-index: 4; right: clamp(20px, 3vw, 40px); top: 100px; display: flex; flex-direction: column; padding: 10px 0; font: 700 17px/1 var(--en); letter-spacing: .05em; background: rgba(6, 10, 20, .74); border: 1px solid rgba(255, 255, 255, .16); }
-  .rail div { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 22px 12px 20px; color: rgb(255, calc(255 - 45 * var(--o)), calc(255 - 192 * var(--o))); }
-  .rail div::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 4px; background: #FFD23F; opacity: var(--o); }
-  .rail .n { font-size: 13px; letter-spacing: .04em; opacity: calc(.7 + .3 * var(--o)); }
+  /* 오른쪽 목차: 글자와 선만. 지금 장면은 크고 진하게, 선도 길게. 밝은 배경에서는 경계 없이 번지는 그늘(::before)이 글자를 받쳐 줍니다 */
+  .rail { position: absolute; z-index: 4; right: clamp(20px, 3vw, 40px); top: 20svh; display: flex; flex-direction: column; gap: 23px; font: 700 16px/1 var(--en); letter-spacing: .08em; color: rgb(calc(11 + 244 * var(--dk)), calc(13 + 242 * var(--dk)), calc(18 + 237 * var(--dk))); text-shadow: 0 1px 3px rgba(calc(255 - 255 * var(--dk)), calc(255 - 255 * var(--dk)), calc(255 - 255 * var(--dk)), .7); }
+  .rail::before { content: ""; position: absolute; z-index: -1; inset: -90px -120px -90px -130px; background: radial-gradient(closest-side, rgba(4, 8, 16, .74), rgba(4, 8, 16, .56) 42%, rgba(4, 8, 16, .2) 74%, rgba(4, 8, 16, 0)); opacity: var(--dk); pointer-events: none; }
+  .rail div { display: flex; align-items: center; justify-content: flex-end; gap: 14px; opacity: calc(.86 + .14 * var(--o)); transform: scale(calc(1 + .16 * var(--o))); transform-origin: 100% 50%; }
+  .rail .ln { width: calc(14px + 22px * var(--o)); height: 2px; }
 
   /* 세로로 긴 화면(반쪽 창, 태블릿): 3D 장면이 아래로 내려가므로 글 상자를 위로 올립니다. scene.js 의 narrow(가로/세로 < 0.9)와 같은 기준입니다. */
   @media (max-aspect-ratio: 9/10) {
