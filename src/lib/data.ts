@@ -177,7 +177,6 @@ export const home = load(
   z.object({
     real_video: z.boolean().default(true),
     intro: z.object({ eyebrow: str, line1: str, line2: str, highlight: str, sub: str }),
-    chapters: z.array(z.object({ num: ym, label: str, dark: z.boolean().default(false), title: str, body: str, tag: opt })).length(4, '장은 4개여야 합니다(01·02·03·05. 04 는 station 에 있음)'),
-    station: z.object({ num: ym.default('04'), label: str, title: str, body: str, tag: opt }).optional(),
+    chapters: z.array(z.object({ num: ym, label: str, dark: z.boolean().default(false), title: str, body: str, tag: opt })).length(4, '장은 4개여야 합니다(장면과 맞춰져 있음)'),
   }),
 );

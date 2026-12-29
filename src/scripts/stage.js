@@ -17,7 +17,7 @@ export const toScene = (q) => {
 };
 
 // 휴대폰에서 카드가 나오고 들어가는 스크롤 위치 q: [카드 번호(--o), 나오기 시작, 다 나옴, 들어가기 시작, 다 들어감]
-const TALL = [[1, 0.1, 0.13, 0.285, 0.3], [2, 0.3, 0.32, 0.51, 0.522], [3, 0.522, 0.537, 0.622, 0.634], [5, 0.634, 0.648, 0.745, 0.762], [4, 0.79, 0.812, 2, 3]];
+const TALL = [[1, 0.1, 0.13, 0.285, 0.3], [2, 0.3, 0.32, 0.51, 0.522], [3, 0.522, 0.537, 0.622, 0.634], [4, 0.79, 0.812, 2, 3]];
 
 export function initStage({ track, stage, canvas, base }) {
   const root = document.documentElement;
@@ -44,23 +44,21 @@ export function initStage({ track, stage, canvas, base }) {
   const seen = {}, put = (el, k, v) => { if (seen[k] !== v) { seen[k] = v; el.style.setProperty(k, v); } };
   const vars = (q, r) => {
     const p = toScene(q), away = q > 0.12 ? '1' : '0'; if (stage.dataset.away !== away) stage.dataset.away = away;
-    // --o0: 첫 화면 문구, --o1~3: 01 Physical AI, 02 V2X·UAV, 03 Cell-Free / --o5: 04 위성 지상국 / --o4: 05 NTN
+    // --o0: 첫 화면 문구, --o1~3: 01 Physical AI, 02 V2X·UAV, 03 Cell-Free / --o4: 04 NTN(지구가 보이기 시작하면 나옴). 위성 지상국은 글 없이 라벨만
     const o = [
       1 - ss(0.06, 0.1, q),
       ss(0.925, 0.955, p) * ss(0.11, 0.15, q),
       ss(0.79, 0.815, p) * (1 - ss(0.875, 0.895, p)),
       ss(0.655, 0.685, p) * (1 - ss(0.765, 0.79, p)),
-      ss(0.15, 0.2, p) * (1 - ss(0.36, 0.41, p)),
-      ss(0.676, 0.686, q) * (1 - ss(0.708, 0.72, q)), // 위성 지상국
+      ss(0.15, 0.2, p) * (1 - ss(0.42, 0.46, p)),
     ];
     if (isReal()) { o[1] *= 1 - ss(0.244, 0.258, q); o[3] *= 1 - ss(0.588, 0.602, q); } // 카메라가 떠나기 전에 카드를 먼저 거둠
     // 휴대폰은 글이 화면 위쪽을 차지하므로, 앞 카드가 끝나면 바로 다음 카드가 나오게 해서 빈 화면이 생기지 않게 합니다.
     if (mode === 'tall' && isReal()) TALL.forEach(([i, a, b, c, d]) => { o[i] = ss(a, b, q) * (1 - ss(c, d, q)); });
     o.forEach((v, i) => put(stage, '--o' + i, v.toFixed(3)));
-    put(stage, '--cv', Math.min(1, Math.max(o[0], o[1], o[2], o[3], o[5]) * 1.8).toFixed(3)); // 휴대폰: 글 뒤의 어두운 바탕은 글이 있을 때만
-    // 오른쪽 목차(rail) 5개: 첫 화면 동안은 01, 위성 지상국이 04, 그 위 우주(NTN)가 05
-    const gs = ss(0.49, 0.53, p) * (1 - ss(0.615, 0.64, p));
-    const rl = [Math.max(o[0], o[1]), o[2], o[3], Math.max(o[5], gs), Math.max(o[4], ss(0.5, 0.42, p))];
+    put(stage, '--cv', Math.min(1, Math.max(o[0], o[1], o[2], o[3]) * 1.8).toFixed(3)); // 휴대폰: 글 뒤의 어두운 바탕은 글이 있을 때만
+    // 오른쪽 목차(rail): 첫 화면 동안은 01, 위성 지상국부터 우주까지는 04(NTN)
+    const rl = [Math.max(o[0], o[1]), o[2], o[3], Math.max(o[4], 1 - ss(0.615, 0.64, p))];
     rl.forEach((v, i) => put(stage, '--r' + i, v.toFixed(3)));
     // 휴대폰은 도시에서 우주로 넘어갈 때 흰 구름으로 화면을 덮지 않고, 옅은 안개 속에서 도시(--ro)가 지구로 겹쳐 넘어갑니다.
     const rl2 = isReal(), melt = rl2 && mode === 'tall', veil = melt ? 0.22 * ss(0.478, 0.505, p) * (1 - ss(0.515, 0.55, p)) : ss(0.43, 0.505, p) * (1 - ss(0.52, 0.555, p)); put(stage, '--ro', melt ? ss(0.49, 0.53, p).toFixed(3) : 1); put(stage, '--veil', veil.toFixed(3));

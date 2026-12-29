@@ -251,22 +251,12 @@ collections:
             allow_remove: false
             allow_reorder: false
             summary: "{{fields.num}} · {{fields.label}}"
-            hint: "장면 순서와 개수는 화면에 맞춰져 있어 글만 고칠 수 있습니다. 04 위성 지상국은 바로 아래 항목에 따로 있습니다. 줄을 바꿀 자리에 <br> 을 넣으세요."
+            hint: "장면 순서와 개수는 화면에 맞춰져 있어 글만 고칠 수 있습니다. 줄을 바꿀 자리에 <br> 을 넣으세요."
             fields:
               - { name: num, label: 번호, widget: string, readonly: true }
               - { name: label, label: 작은 영문 제목, widget: string }
               - { name: dark, label: 우주 배경(흰 글씨), widget: boolean, readonly: true }
               - { name: title, label: 큰 제목, widget: string }
-              - { name: body, label: 설명, widget: text }
-              - { name: tag, label: 과제 표시 (파란 글씨), widget: string, required: false }
-          - name: station
-            label: 위성 지상국 장면
-            widget: object
-            required: false
-            fields:
-              - { name: num, label: 번호, widget: string, default: '04' }
-              - { name: label, label: 작은 영문 제목, widget: string }
-              - { name: title, label: 큰 제목, widget: string, hint: "줄을 바꿀 자리에 <br> 을 넣으세요." }
               - { name: body, label: 설명, widget: text }
               - { name: tag, label: 과제 표시 (파란 글씨), widget: string, required: false }
 

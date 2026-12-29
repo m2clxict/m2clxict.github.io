@@ -193,14 +193,14 @@ float w = LP[i].w * vis * t.a * smoothstep(0., .6, e) * fq * cs / (d * d) * 1e4;
   const pill = (text, col, x, y, a) => {
     c2.globalAlpha = a; c2.font = `600 ${W > 1500 ? 14 : 12.5}px "Space Grotesk", Pretendard, "Noto Sans KR", sans-serif`;
     const w = c2.measureText(text).width + 34, h = W > 1500 ? 30 : 27, limit = !tall && Math.abs(y - H / 2) < 110 && W > 1180 ? W - 210 : W - (tall ? 8 : 16);
-    if (tall && (x > W - 24 || x < -20 || y < Math.max(H * 0.42, W < 500 ? 392 : 0) || y > H - 8)) return;
+    if (tall && (x > W - 24 || x < -20 || y < (lastQ > 0.65 ? 110 : Math.max(H * 0.42, W < 500 ? 392 : 0)) || y > H - 8)) return;
     if (!tall && limit < W - 100 && x + w > limit) return; if (x + w > limit) { x = limit - w; y += 34; } if (y < 92) y = 92; if (tall) y = Math.min(y, H - 48);
     c2.fillStyle = 'rgba(6,10,20,.78)'; c2.strokeStyle = 'rgba(255,255,255,.26)'; c2.lineWidth = 1; c2.beginPath(); c2.roundRect ? c2.roundRect(x, y - h / 2, w, h, h / 2) : c2.rect(x, y - h / 2, w, h); c2.fill(); c2.stroke();
     c2.fillStyle = '#' + col; c2.beginPath(); c2.arc(x + 14, y, 3.2, 0, 7); c2.fill(); c2.fillStyle = '#fff'; c2.textBaseline = 'middle'; c2.fillText(text, x + 23, y + 1);
   };
   // 선마다 빛의 위치를 기억해 두고 조금씩 더합니다(시간×속도로 계산하면 선 길이가 변할 때 빛이 튀고, 오래 열어 둘수록 빨라짐)
   const flow = new WeakMap(); let flowT = 0, dirty = true;
-  const draw = (q, t, m) => { const dt = Math.min(0.1, Math.max(0, t - flowT)); flowT = t;
+  let lastQ = 0; const draw = (q, t, m) => { lastQ = q; const dt = Math.min(0.1, Math.max(0, t - flowT)); flowT = t;
     const any = data.groups.some((G) => win(G.q, q) >= 0.02); if (!any && !dirty) return; dirty = any; c2.setTransform(D, 0, 0, D, 0, 0); c2.clearRect(0, 0, W, H); if (!any) return; const k = Math.max(0.75, bb / 720); c2.lineCap = 'round';
     data.groups.forEach((G) => { const ga = win(G.q, q); if (ga < 0.02) return;
       const node = new Map(), mark = (e, col, al, hot) => { const key = JSON.stringify(e), o = node.get(key); if (!o || o.al < al) node.set(key, { e, col, al, hot: hot || (o && o.hot) }); };

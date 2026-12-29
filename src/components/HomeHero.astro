@@ -4,11 +4,9 @@ import { home } from '../lib/data';
 import { toS } from '../scripts/warp.js';
 // 문구는 src/data/home.yaml 에 있습니다(관리자 페이지 → 홈 첫 화면).
 const chapters = home.chapters.map((c) => ({ n: c.num, en: c.label, dark: c.dark, title: c.title, body: c.body, tag: c.tag }));
-const I = home.intro, S = home.station;
-const cards = chapters.map((c, i) => ({ ...c, o: i + 1, gs: false }));
-if (S) cards.splice(3, 0, { n: S.num, en: S.label, dark: false, title: S.title, body: S.body, tag: S.tag, o: 5, gs: true });
+const I = home.intro;
 const cueTo = toS(0.19); // 스크롤 안내를 누르면 내려가는 곳(첫 카드)
-const rail = ['PHYSICAL AI', 'V2X · UAV', 'CELL-FREE', 'GROUND STATION', 'NTN · ORBIT'];
+const rail = ['PHYSICAL AI', 'V2X · UAV', 'CELL-FREE', 'NTN · ORBIT'];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <section class="track" id="top" data-base={base} data-cue={cueTo.toFixed(4)}>
@@ -44,9 +42,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </div>
     </div>
 
-    {/* 화면에 나오는 순서: 01 · 02 · 03 · 04 위성 지상국 · 05 우주(NTN) */}
-    {cards.map((c) => (
-      <div class:list={['chap', { dark: c.dark, gs: c.gs }]} style={`--o:var(--o${c.o},0)`}>
+    {/* 03 과 04 사이의 위성 지상국은 글 없이 장면 위 라벨만 나옵니다(world/scene.json) */}
+    {chapters.map((c, i) => (
+      <div class:list={['chap', { dark: c.dark }]} style={`--o:var(--o${i + 1},0)`}>
         <p class="clabel"><span>{c.n}</span><span class="ln" />{c.en}</p>
         <h2 set:html={c.title} />
         <p class="cbody" set:html={c.body} />
