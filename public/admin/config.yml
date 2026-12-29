@@ -259,6 +259,16 @@ collections:
               - { name: title, label: 큰 제목, widget: string }
               - { name: body, label: 설명, widget: text }
               - { name: tag, label: 과제 표시 (파란 글씨), widget: string, required: false }
+          - name: station
+            label: 위성 지상국 장면
+            widget: object
+            required: false
+            fields:
+              - { name: num, label: 번호, widget: string, default: '04' }
+              - { name: label, label: 작은 영문 제목, widget: string }
+              - { name: title, label: 큰 제목, widget: string, hint: "줄을 바꿀 자리에 <br> 을 넣으세요." }
+              - { name: body, label: 설명, widget: text }
+              - { name: tag, label: 과제 표시 (파란 글씨), widget: string, required: false }
 
       - name: site
         label: 검색엔진 설정 (구글·네이버)

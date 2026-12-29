@@ -1,4 +1,5 @@
 import { initPhoto } from './world.js';
+import { toQ } from './warp.js';
 
 // 홈 첫 화면: 스크롤 진행도에 맞춰 3D 장면·문구·헤더 색을 바꿉니다.
 const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -33,7 +34,7 @@ export function initStage({ track, stage, canvas, base }) {
     if (!real && sc) sc.prepareCity();
   };
   setMode(); window.addEventListener('resize', setMode);
-  window.addEventListener('pagehide', () => { try { sessionStorage.setItem('xict-home-q', String(lp)); } catch (e) {} });
+  window.addEventListener('pagehide', () => { try { sessionStorage.setItem('xict-home-q', String(toQ(Math.max(0, lp)))); } catch (e) {} });
   const isReal = () => !!real && real.ok();
 
   // 바뀐 값만 씁니다(문서 전체 스타일을 매 프레임 다시 계산하지 않게).
@@ -47,6 +48,7 @@ export function initStage({ track, stage, canvas, base }) {
       ss(0.79, 0.815, p) * (1 - ss(0.875, 0.895, p)),
       ss(0.655, 0.685, p) * (1 - ss(0.765, 0.79, p)),
       ss(0.15, 0.2, p) * (1 - ss(0.36, 0.41, p)),
+      ss(0.676, 0.686, q) * (1 - ss(0.708, 0.72, q)), // 위성 지상국
     ];
     if (isReal()) { o[1] *= 1 - ss(0.244, 0.258, q); o[3] *= 1 - ss(0.588, 0.602, q); } // 카메라가 떠나기 전에 카드를 먼저 거둠
     o.forEach((v, i) => put(stage, '--o' + i, v.toFixed(3)));
@@ -65,7 +67,7 @@ export function initStage({ track, stage, canvas, base }) {
   let ps = -1, prev = 0, moved = 0, asked = false;
   // 아직 준비되지 않은 장면까지 스크롤했으면 '불러오는 중' 표시를 띄웁니다.
   const waitUI = () => {
-    const q = lp < 0 ? 0 : lp, p = toScene(q);
+    const q = toQ(Math.max(0, lp)), p = toScene(q);
     const wait = isReal() ? (p > 0.515 ? real.waiting() : !sc) : (!sc && q > 0.04) || (sc && p >= 0.47 && !sc.cityReady());
     if (stage.dataset.wait !== (wait ? '1' : '0')) stage.dataset.wait = wait ? '1' : '0';
   };
@@ -76,17 +78,17 @@ export function initStage({ track, stage, canvas, base }) {
     const sh = stage.clientHeight;
     const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - sh)));
     if (ps < 0 || mq.matches || Math.abs(p - ps) > 0.25) ps = p;
-    else { ps += (p - ps) * (1 - Math.exp(-dt / (isReal() ? 0.2 : 0.14))); if (Math.abs(p - ps) < 2e-5) ps = p; }
-    if (Math.abs(ps - lp) > 1e-5 || lp < 0) { lp = ps; vars(ps, r); }
+    else { ps += (p - ps) * (1 - Math.exp(-dt / 0.1)); if (Math.abs(p - ps) < 2e-5) ps = p; }
+    if (Math.abs(ps - lp) > 1e-5 || lp < 0) { lp = ps; vars(toQ(ps), r); }
     waitUI();
     if (Math.abs(p - ps) > 1e-4) moved = now;
-    if (!asked && (!isReal() || real.calm() || ps > 0.45 || now - t0 > 15000) && (now - moved > 300 || ps > 0.45 || !isReal())) load3D();
+    if (!asked && (!isReal() || real.calm() || ps > 0.42 || now - t0 > 15000) && (now - moved > 300 || ps > 0.42 || !isReal())) load3D();
     if (!(r.bottom > 0 && r.top < window.innerHeight)) return;
-    const w = stage.clientWidth, sp = toScene(ps), useReal = isReal();
-    if (useReal) real.update(ps, sp, now, w, sh);
+    const w = stage.clientWidth, q = toQ(ps), sp = toScene(q), useReal = isReal();
+    if (useReal) real.update(q, sp, now, w, sh);
     if (!sc) return;
     if (w !== cw || sh !== ch) { cw = w; ch = sh; sc.resize(w, sh); }
-    sc.setProgress(toScene(ps));
+    sc.setProgress(sp);
     if (mq.matches && !sc.needs()) return;
     // 사진 장면이 덮고 있는 동안은 3D를 그리지 않습니다. 단, 우주 장면을 한 번 미리 그려 두어 넘어갈 때 멈칫하지 않게 합니다.
     if (useReal && sp > 0.516) { if (warmed || (now - moved < 600 && sp > 0.6)) return; warmed = true; sc.setProgress(0.45); sc.render(12); return; }

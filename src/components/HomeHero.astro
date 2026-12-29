@@ -1,17 +1,15 @@
 ---
 import { u } from '../lib/url';
 import { home } from '../lib/data';
+import { toS } from '../scripts/warp.js';
 // 문구는 src/data/home.yaml 에 있습니다(관리자 페이지 → 홈 첫 화면).
 const chapters = home.chapters.map((c) => ({ n: c.num, en: c.label, dark: c.dark, title: c.title, body: c.body, tag: c.tag }));
-const I = home.intro;
+const I = home.intro, S = home.station;
+const cueTo = toS(0.19); // 스크롤 안내를 누르면 내려가는 곳(첫 카드)
 const rail = ['PHYSICAL AI', 'V2X · UAV', 'CELL-FREE', 'NTN · ORBIT'];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<section class="track" id="top" data-base={base}>
-  <!-- 휴대폰에서 장면마다 멈추기 쉽게 하는 스냅 지점 (스크롤 진행도 p) -->
-  {/* 휴대폰 스냅 지점: 장면 4개만. 끝(1.0)에 두면 마지막 장면에서 아래로 넘어가려 할 때 계속 되돌아옵니다.
-     +84px는 html의 scroll-padding-top(84px)을 상쇄해 정확한 장면에 멈추게 합니다. */}
-  {[0, 0.21, 0.4, 0.58].map((p) => <span class="snap" aria-hidden="true" style={`top:calc((100% - 100svh) * ${p} + 84px)`}></span>)}
+<section class="track" id="top" data-base={base} data-cue={cueTo.toFixed(4)}>
   <div class="stage" data-real={home.real_video ? undefined : '0'}>
     <i class="p3" aria-hidden="true" style={`background-image:url(${u('/hero_poster.jpg')})`}></i>
     {/* 중간에서 새로고침했으면 첫 장면 그림·문구를 아예 그리지 않음(장면 스크립트가 켜지기 전 한순간 번쩍이는 것 방지) */}
@@ -22,7 +20,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     {home.real_video && <div class="rtop" aria-hidden="true"></div>}
     {home.real_video && <span class="ainote">AI 생성 이미지</span>}
     <div class="veil" aria-hidden="true"></div>
-    <div class="wait" role="status" aria-live="polite"><span class="spin" aria-hidden="true"></span><span>장면을 불러오는 중…</span></div>
+    <div class="wait" role="status" aria-live="polite"><span class="spin" aria-hidden="true"></span><span class="sr">장면을 불러오는 중</span></div>
 
     <!-- 스크롤 안내: 첫 화면 아래 가운데. 스크롤을 시작하면 사라집니다. -->
     <button class="cue" type="button" aria-label="아래로 스크롤해 연구 장면 보기">
@@ -52,6 +50,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <p class="ctag">{c.tag}</p>
       </div>
     ))}
+    {S && (
+      <div class="chap gs" style="--o:var(--o5,0)">
+        <p class="clabel"><span>{S.num}</span><span class="ln" />{S.label}</p>
+        <h2 set:html={S.title} />
+        <p class="cbody" set:html={S.body} />
+        {S.tag && <p class="ctag">{S.tag}</p>}
+      </div>
+    )}
 
     <div class="rail" aria-hidden="true">
       {rail.map((r, i) => <div style={`--o:var(--r${i},${i === 0 ? 1 : 0})`}><span>{r}</span><span class="ln" /></div>)}
@@ -66,17 +72,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 </script>
 
 <style>
-  .track { position: relative; height: calc(100svh * 9); min-height: 3200px; background: #01030A; }
-  .snap { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; }
-  /* 휴대폰(터치): 장면이 너무 빨리 지나가지 않게 스크롤 거리를 늘리고, 장면마다 가볍게 멈추게 합니다. */
-  @media (pointer: coarse) {
-    .track { height: calc(100svh * 11); }
-    :global(html:has(.snap)) { scroll-snap-type: y proximity; }
-    .snap { scroll-snap-align: start; }
-  }
-  .wait { position: absolute; z-index: 5; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 12px; padding: 12px 18px; background: rgba(1, 3, 10, .72); color: #E6EBF3; font: 500 14px/1.2 var(--ko, inherit); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+  .track { position: relative; height: calc(100svh * 8.5); min-height: 3200px; background: #01030A; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .wait { position: absolute; z-index: 5; left: 50%; top: 50%; transform: translate(-50%, -50%); opacity: 0; visibility: hidden; filter: drop-shadow(0 1px 6px rgba(0, 0, 0, .6)); pointer-events: none; transition: opacity .3s, visibility .3s; }
   :global(.stage[data-wait="1"]) .wait { opacity: 1; visibility: visible; }
-  .spin { width: 18px; height: 18px; border: 2px solid rgba(255, 255, 255, .25); border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; }
+  .spin { display: block; width: 34px; height: 34px; border: 3px solid rgba(255, 255, 255, .28); border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
   @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
   /* 사진 장면: 광장 → 도로 → 지상국 → 구름. 그 뒤 우주는 3D 장면. src/scripts/world.js */
@@ -197,5 +197,5 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 </style>
 <script>
   // 스크롤 안내를 누르면 첫 번째 장면(위성)까지 부드럽게 내려갑니다.
-  document.querySelector('.cue')?.addEventListener('click', () => { const t = document.querySelector<HTMLElement>('.track'); if (t) window.scrollTo({ top: t.offsetTop + (t.offsetHeight - window.innerHeight) * 0.21, behavior: 'smooth' }); });
+  document.querySelector('.cue')?.addEventListener('click', () => { const t = document.querySelector<HTMLElement>('.track'); if (t) window.scrollTo({ top: t.offsetTop + (t.offsetHeight - window.innerHeight) * +(t.dataset.cue || 0.12), behavior: 'smooth' }); });
 </script>
