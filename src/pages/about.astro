@@ -3,26 +3,26 @@ import Base from '../layouts/Base.astro';
 import PageTop from '../components/PageTop.astro';
 import { u } from '../lib/url';
 import { research, stats, professor, lab } from '../lib/data';
-const name = [
-  ['x', 'eXtended', '확장'],
-  ['I', 'Intelligence', '지능'],
-  ['CT', 'HyperConnecTivity', '초연결'],
-];
-const addr = '116 Myeongji-ro, Cheoin-gu, Yongin-si, Gyeonggi-do 17058, Korea';
-const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('명지대학교 자연캠퍼스 제5공학관');
+const C = lab.contact, L = lab.stat_labels;
+const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C.map_query);
 const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
 ---
 <Base title="About" description="xICT Lab(구 M2CL) 소개: 명지대학교 유철우 교수 연구실의 연구 분야와 방향, 위치(자연캠퍼스 제5공학관)와 연락처." current="about">
-  <PageTop label="About" title="xICT Lab" lead="명지대학교 이동통신 및 확장지능 초연결 연구실 · eXtended Intelligence HyperConnecTivity Laboratory" />
+  <PageTop label="About" title={lab.title} lead={lab.lead} />
 
   <section class="section">
     <div class="wrap two">
       <p class="label">Our name</p>
       <div>
-        <div class="name">
-          {name.map(([l, en, ko]) => <div class="nm rv"><b>{l}</b><span class="en">{en}</span><span class="ko">{ko}</span></div>)}
-        </div>
-        <p class="lead" style="margin-top:40px;max-width:760px">xICT Lab은 이동통신 물리계층과 MAC 설계에서 출발해, AI가 스스로 운용하는 무선 접속, 지상망과 저궤도 위성을 잇는 통합 네트워크, 사람과 사물이 쓰는 실감 미디어 전송까지 연구 영역을 넓혔습니다. xICT라는 이름은 그 방향, 곧 지능으로 확장된 초연결을 뜻합니다. 예전 이름은 M2CL(Myongji Mobile Communications Laboratory, 이동통신 연구실)입니다.</p>
+        {lab.names.map((g) => (
+          <div class="ng">
+            <p class="ngh"><b>{g.heading}</b>{g.note && <span>{g.note}</span>}</p>
+            <div class="name">
+              {g.letters.map((c) => <div class="nm rv"><b>{c.letter}</b><span class="en">{c.en}</span>{c.ko && <span class="ko">{c.ko}</span>}</div>)}
+            </div>
+          </div>
+        ))}
+        <p class="lead pre" style="margin-top:40px;max-width:760px">{lab.intro}</p>
       </div>
     </div>
   </section>
@@ -31,7 +31,7 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
     <div class="wrap two">
       <p class="label">Lab information</p>
       <div>
-        <p class="labname">이동통신 연구실 <span aria-hidden="true">—</span> 확장지능 초연결 연구실</p>
+        {lab.principles_title && <p class="labname">{lab.principles_title}</p>}
         <ol class="dirs principles">
           {lab.principles.map((x, i) => <li class="rv"><span class="mono">{String(i + 1).padStart(2, '0')}</span><div><b>{x.title}</b><p>{x.body}</p></div></li>)}
         </ol>
@@ -43,10 +43,10 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
     <div class="wrap two">
       <p class="label">At a glance</p>
       <div class="stats">
-        <div><b>{stats.since}</b><span>명지대학교에서 시작</span></div>
-        <div><b>{stats.intlJournals}</b><span>국제 저널 논문</span></div>
-        <div><b>{stats.projects}</b><span>수행 연구과제</span></div>
-        <div><b>{stats.patents}</b><span>국내외 특허</span></div>
+        <div><b>{stats.since}</b><span>{L.since}</span></div>
+        <div><b>{stats.intlJournals}</b><span>{L.journals}</span></div>
+        <div><b>{stats.projects}</b><span>{L.projects}</span></div>
+        <div><b>{stats.patents}</b><span>{L.patents}</span></div>
       </div>
     </div>
   </section>
@@ -67,8 +67,8 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
     <div class="wrap two">
       <p class="label">Contact &amp; location</p>
       <div class="contact">
-        <div><h3 class="mono">ADDRESS</h3><p>경기도 용인시 처인구 명지로 116<br />명지대학교 자연캠퍼스 제5공학관</p><p class="en">{addr}</p></div>
-        <div><h3 class="mono">ROOMS</h3><p>Y5622 · 교수 연구실<br />Y5629 · 연구실 (Lab)</p></div>
+        <div><h3 class="mono">ADDRESS</h3><p class="pre">{C.address}</p>{C.address_en && <p class="en">{C.address_en}</p>}</div>
+        <div><h3 class="mono">ROOMS</h3><p class="pre">{C.rooms}</p></div>
         <div><h3 class="mono">EMAIL</h3><p><a href={`mailto:${professor.email}`}>{professor.email}</a></p><p class="en">{professor.name_ko} 교수 ({professor.name})</p></div>
         <a class="btn btn-dark" href={map} target="_blank" rel="noopener">지도에서 보기 <Fragment set:html={arrow} /></a>
       </div>
@@ -79,6 +79,11 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
 <style>
   .two { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 32px 72px; }
   .two > .label { align-self: start; }
+  .pre { white-space: pre-line; }
+  .ng + .ng { margin-top: 36px; }
+  .ngh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 14px; }
+  .ngh b { font: 700 22px/1.2 var(--en); letter-spacing: -.01em; }
+  .ngh span { color: var(--ink2); }
   .name { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .nm { display: flex; flex-direction: column; gap: 6px; padding: 28px 24px; border: 1px solid var(--line2); border-radius: 0; background: #fff; }
   .nm b { font: 700 clamp(44px, 5vw, 72px)/1 var(--en); letter-spacing: -.03em; color: var(--blue); }
@@ -91,7 +96,6 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
   .stats span { color: var(--ink2); }
   .dirs { list-style: none; margin: 0; padding: 0; }
   .labname { margin: 0 0 32px; font: 700 clamp(24px, 2.6vw, 34px)/1.35 var(--ko); letter-spacing: -.03em; }
-  .labname span { color: var(--blue); }
   .principles li { align-items: flex-start; }
   .principles b { display: block; font-size: clamp(18px, 1.8vw, 22px); }
   .principles p { margin: 8px 0 0; color: var(--ink2); line-height: 1.75; }
@@ -105,5 +109,5 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
   .contact .en { margin-top: 6px; color: var(--mute); font-size: 14px; }
   .contact .btn { justify-self: start; }
   @media (max-width: 860px) { .two { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 560px) { .name { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .name { grid-template-columns: 1fr; gap: 8px; } .nm { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 2px 12px; align-items: center; padding: 14px 18px; } .nm b { grid-row: 1 / 3; font-size: 40px; } .nm .en { margin-top: 0; align-self: end; } .nm .ko { align-self: start; } }
 </style>

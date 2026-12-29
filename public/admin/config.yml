@@ -271,18 +271,65 @@ collections:
           - { name: naver_verification, label: 네이버 소유 확인 코드, widget: string, required: false, hint: "서치어드바이저의 'HTML 태그'에 나온 <meta ...> 를 그대로 붙여 넣으세요." }
 
       - name: lab
-        label: 연구실 소개 (Lab Information)
+        label: 연구실 소개 (About 페이지)
         file: src/data/lab.yaml
         icon: info
         fields:
+          - { name: brand, label: 맨 위 로고 옆 이름, widget: string, required: false, hint: "모든 페이지의 맨 위와 맨 아래, xICT Lab 옆에 '– M2CL' 처럼 붙습니다. 비우면 사라집니다." }
+          - { name: title, label: 큰 제목, widget: string }
+          - { name: lead, label: 제목 아래 연구실 이름, widget: text, hint: "맨 아래(푸터)에도 나옵니다. 엔터를 치면 줄이 바뀝니다." }
+          - name: names
+            label: 이름 풀이 (Our name)
+            label_singular: 이름
+            widget: list
+            collapsed: true
+            summary: "{{fields.heading}} · {{fields.note}}"
+            fields:
+              - { name: heading, label: 이름, widget: string, hint: "예: M2CL" }
+              - { name: note, label: 한글 이름, widget: string, required: false }
+              - name: letters
+                label: 글자 풀이
+                label_singular: 글자
+                widget: list
+                summary: "{{fields.letter}} · {{fields.en}}"
+                hint: "한 줄에 3칸씩 나옵니다"
+                fields:
+                  - { name: letter, label: 글자, widget: string }
+                  - { name: en, label: 영문, widget: string }
+                  - { name: ko, label: 한글, widget: string, required: false }
+          - { name: intro, label: 소개 글, widget: text }
+          - { name: home_intro, label: 홈 화면 소개 글 (What we do), widget: text }
+          - { name: since, label: 시작 연도, widget: number, value_type: int, min: 1900, max: 2100 }
+          - name: stat_labels
+            label: 숫자 아래 설명 (At a glance)
+            widget: object
+            collapsed: true
+            hint: "논문·과제·특허 숫자는 등록된 목록에서 자동으로 세므로 여기서는 설명만 고칩니다. 심사 중·게재 승인 논문은 세지 않습니다."
+            fields:
+              - { name: since, label: 시작 연도 설명, widget: string }
+              - { name: journals, label: 국제 저널 설명, widget: string }
+              - { name: projects, label: 연구 과제 설명, widget: string }
+              - { name: patents, label: 특허 설명, widget: string }
+          - { name: principles_title, label: 연구 원칙 위 제목 (Lab information), widget: string, required: false }
           - name: principles
-            label: 연구 원칙
+            label: 연구 원칙 (About · 홈)
             label_singular: 원칙
             widget: list
             summary: "{{fields.title}}"
             fields:
               - { name: title, label: 제목, widget: string }
               - { name: body, label: 설명, widget: text }
+          - name: contact
+            label: 주소 · 연락처
+            widget: object
+            collapsed: true
+            hint: "이메일은 '교수님' 항목에서, 연구 방향 목록은 'Research 페이지' 항목에서 고칩니다."
+            fields:
+              - { name: address, label: 주소 (한글), widget: text }
+              - { name: address_en, label: 주소 (영문), widget: string, required: false }
+              - { name: rooms, label: 호실, widget: text }
+              - { name: map_query, label: '지도 검색어 (지도에서 보기)', widget: string }
+              - { name: footer, label: 맨 아래(푸터) 주소, widget: text, hint: "엔터를 치면 줄이 바뀝니다" }
 
       - name: professor
         label: 교수님

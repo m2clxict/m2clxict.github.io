@@ -58,6 +58,8 @@ img { max-width: 100%; display: block; }
 .logo .li { fill: rgb(calc(100 + 56 * var(--dk)), calc(164 + 36 * var(--dk)), calc(222 + 16 * var(--dk))); }
 .brand b { font-weight: 700; font-size: 25px; line-height: 1; letter-spacing: -.02em; padding-bottom: 1px; }
 .brand small { align-self: flex-end; margin-left: 4px; padding-bottom: 3px; font-weight: 500; font-size: 12px; letter-spacing: .06em; opacity: .72; }
+.brand .m2 { padding-bottom: 1px; font-weight: 500; font-size: 25px; line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
+.brand .m2::before { content: "–"; margin-right: 8px; opacity: .6; }
 .brand:hover { color: inherit; }
 .nav { display: flex; align-items: center; gap: clamp(12px, 2vw, 30px); }
 .nav a { font: 500 15px/1 var(--en); color: inherit; }

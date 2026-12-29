@@ -134,7 +134,17 @@ export const alumni = load(
 );
 
 // ---------- lab information ----------
-export const lab = load('lab.yaml', z.object({ principles: z.array(z.object({ title: str, body: str })) }));
+// 맨 위 이름 옆 표시(brand), About 페이지 전체, 맨 아래 주소
+export const lab = load('lab.yaml', z.object({
+  brand: opt, title: str.min(1), lead: str,
+  names: z.array(z.object({ heading: str, note: opt, letters: z.array(z.object({ letter: str, en: str, ko: opt })) })).default([]),
+  intro: str, home_intro: str,
+  since: z.coerce.number().int().min(1900).max(2100),
+  stat_labels: z.object({ since: str, journals: str, projects: str, patents: str }),
+  principles_title: opt,
+  principles: z.array(z.object({ title: str, body: str })),
+  contact: z.object({ address: str, address_en: opt, rooms: str, map_query: str, footer: str }),
+}));
 
 // ---------- news ----------
 export const news = load(
@@ -153,7 +163,7 @@ export const news = load(
 
 // ---------- derived numbers (home) ----------
 export const stats = {
-  since: 2006,
+  since: lab.since,
   intlJournals: publications.intlJournals.filter((p) => !p.status).length,
   projects: projects.length,
   patents: publications.domPatents.length + publications.intlPatents.length,

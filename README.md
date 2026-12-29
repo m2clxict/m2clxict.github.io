@@ -51,6 +51,7 @@
 | 재학생 | `src/data/people/members.yaml` |
 | 졸업생 | `src/data/people/alumni.yaml` |
 | 교수님 이력 | `src/data/people/professor.yaml` |
+| 연구실 소개(About 전체), 맨 위 로고 옆 이름, 맨 아래 주소 | `src/data/lab.yaml` (관리자 페이지 → 페이지 문구 → 연구실 소개) |
 | 홈 첫 화면 문구(스크롤 장면 설명) | `src/data/home.yaml` (관리자 페이지 → 페이지 문구 → 홈 첫 화면) |
 
 ---

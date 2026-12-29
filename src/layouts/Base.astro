@@ -13,7 +13,7 @@ const {
   overlay = false,
   current = '',
 } = Astro.props;
-const full = title ? `${title} | xICT Lab 명지대학교` : 'xICT Lab | 명지대학교 유철우 교수 연구실 (Myongji University)';
+const full = title ? `${title} | xICT Lab 명지대학교` : 'xICT Lab (M2CL) | 명지대학교 유철우 교수 연구실 (Myongji University)';
 // 검색 노출은 src/data/site.yaml(관리자 페이지 → 검색엔진 설정)에서 켜고 끕니다. 미리보기 빌드는 항상 막습니다.
 const path = Astro.url.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/');
 const show = indexable(path);

@@ -6,7 +6,7 @@ const { label, title, lead } = Astro.props;
   <div class="wrap">
     <p class="label">{label}</p>
     <h1 class="h-en">{title}</h1>
-    {lead && <p class="lead">{lead}</p>}
+    {lead && <p class="lead" style="white-space:pre-line">{lead}</p>}
     <slot />
   </div>
 </section>
