@@ -57,7 +57,7 @@ fieldsets:
     - { name: title, label: 제목, widget: string }
     - { name: authors, label: 저자, widget: string, hint: "쉼표로 구분. 예: Heeju Kwak, Somin Park, Cheolwoo You" }
     - { name: venue, label: 학술지·학회, widget: string, hint: "권·호·쪽·발표 월까지 한 줄로. 예: IEEE Access, Vol. 12, pp. 1-10, May 2026" }
-    - { name: year, label: 연도, widget: number, value_type: int, min: 1980, max: 2100 }
+    - { name: year, label: 연도, widget: number, value_type: int/string, min: 1980, max: 2100 } # int/string: 목록에 2,026 처럼 쉼표가 찍히지 않게
     - { name: month, label: 월, widget: number, value_type: int, min: 1, max: 12, required: false }
     - { name: index, label: 색인, widget: select, options: [SCI, SCIE, Scopus], required: false }
     - name: status

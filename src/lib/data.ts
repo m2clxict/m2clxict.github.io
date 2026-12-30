@@ -37,7 +37,7 @@ const paper = z.object({
   title: str.min(1),
   authors: str.min(1),
   venue: str.min(1),
-  year: z.number().int().min(1980).max(2100).nullable(),
+  year: z.preprocess((v) => (typeof v === 'string' && /^\d+$/.test(v.trim()) ? Number(v) : v), z.number().int().min(1980).max(2100).nullable()), // 관리자 페이지는 글자('2026')로 저장합니다
   month: z.number().int().min(1).max(12).optional(),
   index: z.enum(['SCI', 'SCIE', 'Scopus']).optional(),
   status: z.enum(['under-review', 'accepted']).optional(),
