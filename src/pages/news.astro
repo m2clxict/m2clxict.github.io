@@ -1,12 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageTop from '../components/PageTop.astro';
+import PageBlocks from '../components/PageBlocks.astro';
 import NewsCard from '../components/NewsCard.astro';
-import { news } from '../lib/data';
+import { news, layouts } from '../lib/data';
 const years = [...new Set(news.map((n) => n.date.slice(0, 4)))];
 ---
 <Base title="News" description="xICT Lab 소식: 수상, 연구비 선정, 학회 발표." current="news">
-  <PageTop label="News" title="News" lead="수상, 연구비 선정, 학회 발표 등 연구실 소식입니다." />
+  <PageTop {...layouts.news.top} ed="제목 고치기=layout/news" />
+<PageBlocks page="news" ed="소식 쓰기=content/news">
   <section class="section">
     <div class="wrap">
       {years.map((y) => (
@@ -19,6 +21,7 @@ const years = [...new Set(news.map((n) => n.date.slice(0, 4)))];
       ))}
     </div>
   </section>
+</PageBlocks>
 </Base>
 
 <style>

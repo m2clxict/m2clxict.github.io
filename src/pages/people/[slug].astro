@@ -1,24 +1,29 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageTop from '../../components/PageTop.astro';
+import PageBlocks from '../../components/PageBlocks.astro';
 import SubNav from '../../components/SubNav.astro';
 import Professor from '../../components/people/Professor.astro';
 import Members from '../../components/people/Members.astro';
 import Alumni from '../../components/people/Alumni.astro';
-import { members, alumni } from '../../lib/data';
+import { members, alumni, layouts } from '../../lib/data';
 import { peopleSubs } from '../../lib/nav';
 export function getStaticPaths() {
   return peopleSubs.map((p) => ({ params: { slug: p.slug } }));
 }
 const { slug } = Astro.params;
+const key = slug as 'professor' | 'members' | 'alumni';
+const EDIT = { professor: '교수님 정보 고치기=pages/professor', members: '학생 추가·수정=content/members', alumni: '졸업생 추가·수정=content/alumni' }[key];
 const sub = peopleSubs.find((p) => p.slug === slug)!;
 const items = [{ label: 'All', href: '/people' }, { label: 'Professor', href: '/people/professor' }, { label: 'Members', href: '/people/members', count: members.length }, { label: 'Alumni', href: '/people/alumni', count: alumni.length }];
 ---
 <Base title={slug === 'professor' ? '유철우 교수 (Cheolwoo You)' : sub.name} description={slug === 'professor' ? '명지대학교 정보통신공학과 유철우 교수(Cheolwoo You)의 학력, 경력, 활동, 연락처.' : `xICT Lab ${sub.name}`} current="people">
-  <PageTop label="People" title={sub.name}>
+  <PageTop {...layouts[key].top} ed={`제목 고치기=layout/${key}`}>
     <SubNav items={items} label="구성원 분류" />
   </PageTop>
+  <PageBlocks page={key} ed={EDIT}>
   {slug === 'professor' && <Professor />}
   {slug === 'members' && <Members alt={false} />}
   {slug === 'alumni' && <Alumni />}
+  </PageBlocks>
 </Base>

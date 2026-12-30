@@ -1,0 +1,5 @@
+top:
+  label: People
+  title: Members
+blocks:
+- type: main

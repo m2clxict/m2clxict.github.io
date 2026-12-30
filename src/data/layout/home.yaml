@@ -1,0 +1,30 @@
+blocks:
+  - type: intro
+    show: true
+    label: What we do
+    title: |-
+      우리는 연결의 한계를
+      지능으로 다시 설계합니다.
+    show_stats: true
+    show_principles: true
+    principles_title: Lab Information
+  - type: areas
+    show: true
+    label: Research areas
+    title: Research Areas
+  - type: projects
+    show: true
+    label: Now in progress
+    title: 진행 중인 연구과제
+  - type: news
+    show: true
+    label: News
+    title: Latest News
+    count: 4
+  - type: join
+    show: true
+    label: JOIN US
+    title: |-
+      We are recruiting
+      students at all levels.
+    body: 학부연구생 · 석사과정 · 박사과정 연구원을 모집합니다. 6G, AI/ML, 위성통신, XR 미디어에 관심이 있다면 언제든 연락 주세요.

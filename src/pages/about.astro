@@ -4,19 +4,26 @@ import PageTop from '../components/PageTop.astro';
 import M2cl from '../components/M2cl.astro';
 import Logo from '../components/Logo.astro';
 import { u } from '../lib/url';
-import { research, stats, professor, lab } from '../lib/data';
+import FreeBlock from '../components/FreeBlock.astro';
+import { research, stats, professor, lab, layouts, FREE } from '../lib/data';
 // 이름 풀이 한 줄 칸 수: 글자 수만큼(5개까지 한 줄, 그보다 많으면 두 줄로 나눔)
 const cols = (n: number) => (n <= 5 ? Math.max(n, 1) : Math.min(5, Math.ceil(n / 2)));
+// 섹션 순서와 숨기기, 글·사진 추가는 src/data/layout/about.yaml (관리자 페이지 → 페이지 꾸미기 → About)
+const EDIT = '위치·숨기기=layout/about';
+const cls = (t?: string) => ['section', { alt: t === 'gray' }];
 const C = lab.contact, L = lab.stat_labels;
 const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C.map_query);
 const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
 ---
 <Base title="About" description="xICT Lab(구 M2CL) 소개: 명지대학교 유철우 교수 연구실의 연구 분야와 방향, 위치(자연캠퍼스 제5공학관)와 연락처." current="about">
-  <PageTop label="About" title={lab.title} lead={lab.lead} />
+  <PageTop label="About" title={lab.title} lead={lab.lead} ed="제목 고치기=pages/lab" />
 
-  <section class="section">
+  {layouts.about.blocks.map((b) => {
+    if (FREE.includes(b.type)) return <FreeBlock b={b} ed="이 블록 고치기=layout/about" />;
+    if (b.type === 'names') return (
+  <section class:list={cls(b.tone)} data-ed={`글 고치기=pages/lab;${EDIT}`}>
     <div class="wrap two">
-      <p class="label">Our name</p>
+      <p class="label">{b.label}</p>
       <div>
         {lab.names.map((g) => (
           <div class="ng">
@@ -30,10 +37,11 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
       </div>
     </div>
   </section>
-
-  <section class="section alt">
+    );
+    if (b.type === 'principles') return (
+  <section class:list={cls(b.tone)} data-ed={`글 고치기=pages/lab;${EDIT}`}>
     <div class="wrap two">
-      <p class="label">Lab information</p>
+      <p class="label">{b.label}</p>
       <div>
         {lab.principles_title && <p class="labname">{lab.principles_title}</p>}
         <ol class="dirs principles">
@@ -42,10 +50,11 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
       </div>
     </div>
   </section>
-
-  <section class="section">
+    );
+    if (b.type === 'stats') return (
+  <section class:list={cls(b.tone)} data-ed={`글 고치기=pages/lab;${EDIT}`}>
     <div class="wrap two">
-      <p class="label">At a glance</p>
+      <p class="label">{b.label}</p>
       <div class="stats">
         <div><b>{stats.since}</b><span>{L.since}</span></div>
         <div><b>{stats.intlJournals}</b><span>{L.journals}</span></div>
@@ -54,10 +63,11 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
       </div>
     </div>
   </section>
-
-  <section class="section alt">
+    );
+    if (b.type === 'directions') return (
+  <section class:list={cls(b.tone)} data-ed={`연구 분야 고치기=pages/research;${EDIT}`}>
     <div class="wrap two">
-      <p class="label">Research directions</p>
+      <p class="label">{b.label}</p>
       <div>
         <ol class="dirs">
           {research.areas.map((a, i) => <li class="rv"><span class="mono">{String(i + 1).padStart(2, '0')}</span><b>{a.title}</b></li>)}
@@ -66,10 +76,11 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
       </div>
     </div>
   </section>
-
-  <section class="section" id="contact">
+    );
+    if (b.type === 'contact') return (
+  <section class:list={cls(b.tone)} data-ed={`글 고치기=pages/lab;${EDIT}`} id="contact">
     <div class="wrap two">
-      <p class="label">Contact &amp; location</p>
+      <p class="label">{b.label}</p>
       <div class="contact">
         <div><h3 class="mono">ADDRESS</h3><p class="pre">{C.address}</p>{C.address_en && <p class="en">{C.address_en}</p>}</div>
         <div><h3 class="mono">ROOMS</h3><p class="pre">{C.rooms}</p></div>
@@ -78,6 +89,8 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
       </div>
     </div>
   </section>
+    );
+  })}
 </Base>
 
 <style>

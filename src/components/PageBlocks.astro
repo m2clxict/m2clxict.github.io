@@ -1,0 +1,11 @@
+---
+// 하위 페이지 본문: src/data/layout/<page>.yaml 의 순서대로 본문(목록)과 자유 블록(글·사진·영상)을 놓습니다.
+// ed: 관리자 모드에서 본문 옆에 뜨는 버튼. 예: "소식 쓰기=content/news"
+import FreeBlock from './FreeBlock.astro';
+import { layouts } from '../lib/data';
+interface Props { page: Exclude<keyof typeof layouts, 'home' | 'about'>; ed: string }
+const { page, ed } = Astro.props;
+---
+{layouts[page].blocks.map((b) => b.type === 'main'
+  ? <div data-ed={`${ed};사진·글 넣기=layout/${page}`}><slot /></div>
+  : <FreeBlock b={b} ed={`이 블록 고치기=layout/${page}`} />)}

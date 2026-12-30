@@ -1,16 +1,19 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageTop from '../../components/PageTop.astro';
+import PageBlocks from '../../components/PageBlocks.astro';
 import SubNav from '../../components/SubNav.astro';
 import PubList from '../../components/PubList.astro';
-import { publications } from '../../lib/data';
+import { publications, layouts } from '../../lib/data';
 import { pubCats } from '../../lib/nav';
 const total = pubCats.reduce((n, c) => n + publications[c.key].length, 0);
 const items = [{ label: 'All', href: '/publications', count: total }, ...pubCats.map((c) => ({ label: c.name, href: `/publications/${c.slug}`, count: publications[c.key].length }))];
 ---
 <Base title="Publications" description="xICT Lab(유철우 교수)의 국제·국내 저널과 학회 논문, 국제·국내 특허 전체 목록." current="publications">
-  <PageTop label="Publications" title="Publications" lead="국제·국내 저널과 학회 논문, 국제·국내 특허 목록입니다. 분류를 고르거나 검색하세요.">
+  <PageTop {...layouts.publications.top} ed="제목 고치기=layout/publications">
     <SubNav items={items} label="논문·특허 분류" />
   </PageTop>
+<PageBlocks page="publications" ed="논문 추가=research/intl-journals">
   <PubList />
+</PageBlocks>
 </Base>

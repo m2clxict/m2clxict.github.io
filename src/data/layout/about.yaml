@@ -1,0 +1,16 @@
+blocks:
+  - type: names
+    show: true
+    label: Our name
+  - type: principles
+    show: true
+    label: Lab information
+  - type: stats
+    show: true
+    label: At a glance
+  - type: directions
+    show: true
+    label: Research directions
+  - type: contact
+    show: true
+    label: Contact & location

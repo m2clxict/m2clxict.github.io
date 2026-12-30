@@ -1,0 +1,6 @@
+top:
+  label: News
+  title: News
+  lead: 수상, 연구비 선정, 학회 발표 등 연구실 소식입니다.
+blocks:
+- type: main

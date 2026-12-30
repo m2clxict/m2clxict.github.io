@@ -190,3 +190,67 @@ export const home = load(
     chapters: z.array(z.object({ num: ym, label: str, dark: z.boolean().default(false), title: str, body: str, tag: opt })).length(4, '장은 4개여야 합니다(장면과 맞춰져 있음)'),
   }),
 );
+
+// ---------- 페이지 구성 (관리자 페이지 → 페이지 꾸미기) ----------
+// src/data/layout/*.yaml 의 blocks 목록 순서대로 화면에 나옵니다. 고정 블록(소식 목록 등)과 자유 블록(글·사진·영상)을 섞어 씁니다.
+// 여기서는 값이 이상해도 빌드를 멈추지 않습니다: 사진 파일이 없거나 모르는 블록이면 그 블록만 건너뜁니다.
+const pick = <T extends [string, ...string[]]>(v: T) => z.enum(v).catch(v[0]);
+const list = z.union([str.transform((s) => [s]), z.array(str)]).nullish().transform((v) => (v ?? []).filter(Boolean));
+const block = z.object({
+  type: str, show: z.boolean().catch(true),
+  label: opt, title: opt, body: opt,
+  // 자유 블록
+  bg: pick(['auto', 'white', 'gray', 'dark']),
+  align: pick(['left', 'center', 'right']),
+  image: opt, alt: opt, caption: opt, size: z.enum(['small', 'normal', 'full']).catch('normal'),
+  side: pick(['right', 'left']), share: z.enum(['40', '50', '60']).catch('50'),
+  images: list, cols: z.coerce.number().int().min(2).max(4).catch(3), crop: z.boolean().catch(true),
+  video: opt, button_text: opt, button_link: opt,
+  // 고정 블록
+  show_stats: z.boolean().catch(true), show_principles: z.boolean().catch(true), principles_title: opt,
+  count: z.coerce.number().int().min(1).max(12).catch(4),
+});
+export type Block = z.infer<typeof block> & { tone?: string; first?: boolean };
+export const FREE = ['text', 'photo', 'split', 'gallery', 'video'];
+const exists = (src?: string) => { if (!src || /^https?:/.test(src)) return true; try { return fs.existsSync(path.join('public', src)) || fs.existsSync(path.join('public', decodeURI(src))); } catch { return false; } };
+export const youtubeId = (v?: string) => v?.match(/(?:youtu\.be\/|[?&]v=|\/(?:embed|shorts|live)\/)([\w-]{11})/)?.[1];
+
+/** 페이지 구성을 읽어 화면에 그릴 블록만 순서대로 돌려줍니다. fixed: 이 페이지의 고정 블록과 배경색('auto' 는 앞 블록과 번갈아). */
+function layout(name: string, fixed: Record<string, string>) {
+  const rel = `layout/${name}.yaml`;
+  const raw = load(rel, z.object({
+    top: z.object({ label: opt, title: str.min(1), lead: opt }).optional(),
+    blocks: z.array(block).nullish().transform((v) => v ?? []),
+  }));
+  const seen = new Set<string>();
+  const skip = (b: Block, why: string) => { console.warn(`[페이지 구성] src/data/${rel}: '${b.title ?? b.type}' 블록을 건너뜁니다 (${why})`); return false; };
+  const blocks = (raw.blocks as Block[]).filter((b) => {
+    if (b.type in fixed) { if (seen.has(b.type)) return skip(b, '같은 고정 블록이 두 번'); seen.add(b.type); return b.show; }
+    if (!FREE.includes(b.type)) return skip(b, '모르는 종류');
+    if (!b.show) return false;
+    if (!exists(b.image)) { console.warn(`[페이지 구성] 사진 없음: ${b.image}`); b.image = undefined; }
+    b.images = b.images.filter(exists);
+    if (b.type === 'photo' && !b.image) return skip(b, '사진이 없음');
+    if (b.type === 'gallery' && !b.images.length) return skip(b, '사진이 없음');
+    if (b.type === 'video' && !youtubeId(b.video)) return skip(b, '유튜브 주소가 아님');
+    if ((b.type === 'text' || b.type === 'split') && !b.title && !b.body && !b.image) return skip(b, '내용이 없음');
+    return true;
+  });
+  // 본문(목록)은 지울 수 없습니다. 목록에서 빠졌으면 맨 앞에 다시 넣습니다.
+  if ('main' in fixed && !seen.has('main')) blocks.unshift({ ...block.parse({ type: 'main' }) });
+  let prev = '';
+  for (const b of blocks) {
+    const want = b.type in fixed ? fixed[b.type] : b.bg;
+    b.tone = want === 'auto' ? (prev === 'white' ? 'gray' : 'white') : want;
+    prev = b.tone;
+  }
+  return { top: raw.top!, blocks };
+}
+// 값은 그 블록의 배경(본문은 '끝나는 쪽' 배경): 자유 블록의 '자동' 배경이 바로 앞과 겹치지 않게 하는 데 씁니다.
+const main = (tone: string) => ({ main: tone });
+export const layouts = {
+  home: layout('home', { intro: 'white', areas: 'dark', projects: 'white', news: 'gray', join: 'blue' }),
+  about: layout('about', { names: 'auto', principles: 'auto', stats: 'auto', directions: 'auto', contact: 'auto' }),
+  research: layout('research', main('white')), projects: layout('projects', main('gray')), publications: layout('publications', main('gray')), news: layout('news', main('white')),
+  professor: layout('professor', main('white')), members: layout('members', main('white')), alumni: layout('alumni', main('white')),
+};

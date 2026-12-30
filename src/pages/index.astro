@@ -2,36 +2,43 @@
 import Base from '../layouts/Base.astro';
 import HomeHero from '../components/HomeHero.astro';
 import { u } from '../lib/url';
-import { research, news, stats, professor, members, programLabel, lab } from '../lib/data';
+import FreeBlock from '../components/FreeBlock.astro';
+import { research, news, stats, professor, members, programLabel, lab, layouts, FREE } from '../lib/data';
 import NewsCard from '../components/NewsCard.astro';
 const ongoing = research.featured.filter((f) => f.status === 'ongoing');
-const latest = news.slice(0, 4);
 const contacts = [
   { name: professor.name_ko, role: '지도교수', email: professor.email },
   ...members.filter((m) => m.contact && m.email).map((m) => ({ name: m.name, role: programLabel(m.program).ko, email: m.email! })),
 ];
-const statement = [['우리는', 8], ['연결의', 12], ['한계를', 16], ['', 0], ['지능으로', 20], ['다시', 24], ['설계합니다.', 28]] as const;
+// 큰 문구: 줄마다 낱말로 나눠, 스크롤할 때 낱말이 차례로 진해집니다.
+const words = (t = '') => { let k = 0; return t.split('\n').map((l) => l.trim().split(/\s+/).filter(Boolean).map((w) => [w, 8 + 4 * k++] as const)); };
+const lines = (t = '') => t.split('\n');
+const EDIT = '위치·숨기기=layout/home';
+// 섹션 순서와 숨기기, 글·사진 추가는 src/data/layout/home.yaml (관리자 페이지 → 페이지 꾸미기 → 홈)
 const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
 ---
 <Base overlay>
   <HomeHero />
 
-  <section class="section" id="about">
+  {layouts.home.blocks.map((b) => {
+    if (FREE.includes(b.type)) return <FreeBlock b={b} ed="이 블록 고치기=layout/home" />;
+    if (b.type === 'intro') return (
+  <section class="section" id="about" data-ed={`글 고치기=pages/lab;${EDIT}`}>
     <div class="wrap about">
-      <p class="label">What we do</p>
+      <p class="label">{b.label}</p>
       <div>
         <h2 class="h-ko statement">
-          {statement.map(([w, s]) => (w ? <><span class="ink" style={`animation-range:cover ${s}% cover ${s + 14}%`}>{w}</span>{' '}</> : <br />))}
+          {words(b.title).map((l, i) => <>{i > 0 && <br />}{l.map(([w, s]) => <><span class="ink" style={`animation-range:cover ${s}% cover ${s + 14}%`}>{w}</span>{' '}</>)}</>)}
         </h2>
         <p class="lead" style="margin-top:36px;max-width:760px;white-space:pre-line">{lab.home_intro}</p>
-        <div class="stats rv">
+        {b.show_stats && <div class="stats rv">
           <div><b>{stats.since}</b><span>Since</span></div>
           <div><b>{stats.intlJournals}</b><span>International Journals</span></div>
           <div><b>{stats.projects}</b><span>Funded Projects</span></div>
           <div><b>{stats.patents}</b><span>Patents</span></div>
-        </div>
-        <div class="info">
-          <h3 class="info-h">Lab Information</h3>
+        </div>}
+        {b.show_principles && <div class="info">
+          {b.principles_title && <h3 class="info-h">{b.principles_title}</h3>}
           <div class="pillars">
             {lab.principles.map((x, i) => (
               <article class="pillar rv">
@@ -41,15 +48,16 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
               </article>
             ))}
           </div>
-        </div>
+        </div>}
       </div>
     </div>
   </section>
-
-  <section class="section dark">
+    );
+    if (b.type === 'areas') return (
+  <section class="section dark" data-ed={`연구 분야 고치기=pages/research;${EDIT}`}>
     <div class="wrap">
       <div class="head-row">
-        <div><p class="label">Research areas</p><h2 class="h-en">Research Areas</h2></div>
+        <div><p class="label">{b.label}</p><h2 class="h-en">{b.title}</h2></div>
         <a class="more" href={u('/research')}>All research <Fragment set:html={arrow} /></a>
       </div>
       <div class="areas">
@@ -63,11 +71,12 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
       </div>
     </div>
   </section>
-
-  <section class="section">
+    );
+    if (b.type === 'projects') return (
+  <section class="section" data-ed={`연구 과제 고치기=pages/research;${EDIT}`}>
     <div class="wrap">
       <div class="head-row">
-        <div><p class="label">Now in progress</p><h2 class="h-ko">진행 중인 연구과제</h2></div>
+        <div><p class="label">{b.label}</p><h2 class="h-ko">{b.title}</h2></div>
         <a class="more" href={u('/projects')}>All {stats.projects} projects <Fragment set:html={arrow} /></a>
       </div>
       {ongoing.map((p, i) => (
@@ -79,25 +88,27 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
       ))}
     </div>
   </section>
-
-  <section class="section alt news">
+    );
+    if (b.type === 'news') return (
+  <section class="section alt news" data-ed={`소식 고치기=content/news;${EDIT}`}>
     <div class="wrap">
       <div class="head-row">
-        <div><p class="label">News</p><h2 class="h-en">Latest News</h2></div>
+        <div><p class="label">{b.label}</p><h2 class="h-en">{b.title}</h2></div>
         <a class="more" href={u('/news')}>All news <Fragment set:html={arrow} /></a>
       </div>
       <div class="ngrid">
-        {latest.map((n, i) => <NewsCard n={n} i={i} />)}
+        {news.slice(0, b.count).map((n, i) => <NewsCard n={n} i={i} />)}
       </div>
     </div>
   </section>
-
-  <section class="join" id="join">
+    );
+    if (b.type === 'join') return (
+  <section class="join" id="join" data-ed={`연락처 고치기=content/members;${EDIT}`}>
     <div class="wrap jin">
       <div class="rv" style="flex:1 1 560px;min-width:0">
-        <p class="jl">JOIN US</p>
-        <h2>We are recruiting<br />students at all levels.</h2>
-        <p class="jp">학부연구생 · 석사과정 · 박사과정 연구원을 모집합니다. 6G, AI/ML, 위성통신, XR 미디어에 관심이 있다면 언제든 연락 주세요.</p>
+        <p class="jl">{b.label}</p>
+        <h2>{lines(b.title).map((l, i) => <>{i > 0 && <br />}{l}</>)}</h2>
+        {b.body && <p class="jp">{b.body}</p>}
       </div>
       <ul class="contacts">
         {contacts.map((c) => (
@@ -106,6 +117,8 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
       </ul>
     </div>
   </section>
+    );
+  })}
 </Base>
 
 <style>
@@ -153,7 +166,7 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
   .jin { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 40px; }
   .jl { margin: 0 0 24px; font: 600 13px/1 var(--en); letter-spacing: .16em; color: #14263A; }
   .join h2 { margin: 0; font: 600 clamp(40px, 5vw, 72px)/1.04 var(--en); letter-spacing: -.04em; }
-  .jp { margin: 28px 0 0; max-width: 620px; font-size: 18px; line-height: 1.75; color: #14263A; }
+  .jp { margin: 28px 0 0; white-space: pre-line; max-width: 620px; font-size: 18px; line-height: 1.75; color: #14263A; }
   .contacts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; flex: 0 1 420px; min-width: 0; }
   .contacts a { display: flex; flex-direction: column; gap: 12px; padding: 22px 26px; background: #fff; color: var(--ink); transition: background .2s, color .2s; }
   .contacts a:hover, .contacts a:focus-visible { background: var(--ink); color: #fff; }
