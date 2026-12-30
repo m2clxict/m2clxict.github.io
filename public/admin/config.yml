@@ -265,6 +265,8 @@ collections:
         file: src/data/site.yaml
         icon: search
         fields:
+          - { name: name, label: 사이트 이름, widget: string, hint: "구글 검색 결과의 맨 윗줄(주소 위)에 나오는 이름입니다. 자주 바꾸지 마세요. 바꾼 뒤 구글에 반영되기까지 며칠~몇 주 걸립니다." }
+          - { name: home_title, label: 검색 결과 제목 (홈), widget: string, hint: "구글 검색 결과의 파란 제목과 브라우저 탭에 나옵니다" }
           - { name: searchable, label: 검색에 나오게 하기, widget: boolean, default: true, required: false, hint: "끄면 구글·네이버에 '검색하지 말라'고 알립니다. 이미 나온 결과가 사라지기까지는 며칠 걸립니다." }
           - { name: search_members, label: 학생·졸업생 페이지도 검색에 나오게 하기, widget: boolean, default: false, required: false, hint: "이름·사진·이메일이 검색에 나옵니다. 본인 동의를 받은 뒤 켜세요." }
           - { name: google_verification, label: 구글 소유 확인 코드, widget: string, required: false, hint: "Search Console 의 'HTML 태그'에 나온 <meta ...> 를 그대로 붙여 넣으세요." }

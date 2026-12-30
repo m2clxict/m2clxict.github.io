@@ -13,20 +13,23 @@ const {
   overlay = false,
   current = '',
 } = Astro.props;
-const full = title ? `${title} | xICT Lab 명지대학교` : 'xICT Lab (M2CL) | 명지대학교 유철우 교수 연구실 (Myongji University)';
+const full = title ? `${title} | ${site.name} 명지대학교` : site.home_title;
 // 검색 노출은 src/data/site.yaml(관리자 페이지 → 검색엔진 설정)에서 켜고 끕니다. 미리보기 빌드는 항상 막습니다.
 const path = Astro.url.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/');
 const show = indexable(path);
 const canonical = new URL(path, Astro.site).href;
 const image = new URL(u('/og.jpg'), Astro.site).href;
-const ld = path === u('/') && {
-  '@context': 'https://schema.org', '@type': 'ResearchOrganization',
-  name: 'xICT Lab', alternateName: ['명지대학교 xICT 연구실', '이동통신 및 확장지능 초연결 연구실', 'eXtended Intelligence HyperConnecTivity Laboratory', 'M2CL', 'Myongji Mobile Communications Laboratory'],
+// 검색 결과 맨 윗줄의 사이트 이름은 구글이 홈의 WebSite 정보에서 가져옵니다. 없으면 상위 주소(mju.ac.kr)의 '명지대학교'가 나옵니다.
+const web = { '@type': 'WebSite', name: site.name, alternateName: ['xICT Lab', 'M2CL', new URL(canonical).hostname], url: canonical, inLanguage: 'ko' };
+const org = {
+  '@type': 'ResearchOrganization',
+  name: site.name, alternateName: ['xICT Lab', '명지대학교 xICT 연구실', '이동통신 및 확장지능 초연결 연구실', 'eXtended Intelligence HyperConnecTivity Laboratory', 'M2CL', 'Myongji Mobile Communications Laboratory'],
   url: canonical, image, logo: new URL(u('/icon-512.png'), Astro.site).href, description, email: professor.email,
   parentOrganization: { '@type': 'CollegeOrUniversity', name: '명지대학교', alternateName: 'Myongji University', url: 'https://www.mju.ac.kr' },
   employee: { '@type': 'Person', name: professor.name_ko, alternateName: professor.name, jobTitle: professor.title },
   address: { '@type': 'PostalAddress', streetAddress: '116 Myeongji-ro, Cheoin-gu', addressLocality: 'Yongin-si', addressRegion: 'Gyeonggi-do', postalCode: '17058', addressCountry: 'KR' },
 };
+const ld = path === u('/') && { '@context': 'https://schema.org', '@graph': [web, org] };
 ---
 <!doctype html>
 <html lang="ko">
@@ -43,7 +46,7 @@ const ld = path === u('/') && {
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={image} />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="xICT Lab" />
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content="ko_KR" />
     <meta name="twitter:card" content="summary_large_image" />
     {ld && <script type="application/ld+json" is:inline set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />}

@@ -1,6 +1,6 @@
 ---
 import { u } from '../lib/url';
-import { professor, lab } from '../lib/data';
+import { professor, lab, site } from '../lib/data';
 import Logo from './Logo.astro';
 import M2cl from './M2cl.astro';
 const year = new Date().getFullYear();
@@ -20,6 +20,6 @@ const year = new Date().getFullYear();
         <a href={u('/about')}>About</a><a href={u('/research')}>Research</a><a href={u('/projects')}>Projects</a><a href={u('/publications')}>Publications</a><a href={u('/people')}>People</a><a href={u('/news')}>News</a>
       </nav>
     </div>
-    <small>© {year} xICT Lab, Myongji University · <a class="adm" href={u('/admin/')} rel="nofollow">관리자</a></small>
+    <small>© {year} {site.name.replace(/\.$/, '')}, Myongji University · <a class="adm" href={u('/admin/')} rel="nofollow">관리자</a></small>
   </div>
 </footer>
