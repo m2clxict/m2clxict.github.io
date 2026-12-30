@@ -3,7 +3,8 @@
   const REPO = 'm2clxict/m2clxict.github.io';
   const css = `
     .ez-t, .ez-t button { font-family: 'Noto Sans KR', system-ui, sans-serif; word-break: keep-all; }
-    .ez-t { position: fixed; z-index: 95; left: 50%; top: 66px; translate: -50% 0; width: max-content; max-width: calc(100vw - 32px); padding: 14px 20px; background: #0B0D12; color: #fff; font-size: 15px; line-height: 1.6; box-shadow: 0 8px 30px rgba(11, 13, 18, .3); } .ez-t.ok { background: #17603A; } .ez-t.bad { background: #A3121D; }
+    .ez-t { position: fixed; z-index: 130; left: 50%; top: 66px; translate: -50% 0; width: max-content; max-width: calc(100vw - 32px); padding: 14px 20px; background: #0B0D12; color: #fff; font-size: 15px; line-height: 1.6; box-shadow: 0 8px 30px rgba(11, 13, 18, .3); } .ez-t.ok { background: #17603A; } .ez-t.bad { background: #A3121D; }
+    @media (max-width: 900px) { .ez-t { top: auto; bottom: 76px; } }
     .ez-t a { margin-left: 12px; color: #fff; text-decoration: underline; } .ez-t button { margin-left: 12px; border: 0; background: none; color: inherit; font-size: 16px; cursor: pointer; }`;
   const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(Boolean)); return e; };
   document.head.append(el('style', { textContent: css }));
@@ -37,5 +38,7 @@
     }
     say(LATE);
   };
-  window.CMS?.registerEventListener?.({ name: 'postSave', handler: () => { watch(); } });
+  if (window.xictPanel) return; // 편집 화면 오른쪽 칸에서는 바깥 화면이 알려 줍니다
+  window.xictWatch = watch;
+  window.CMS?.registerEventListener?.({ name: 'postSave', handler: () => { if (!window.xictSaving) watch(); } });
 })();

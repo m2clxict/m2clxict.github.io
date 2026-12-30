@@ -40,7 +40,7 @@ open(A + '/demo.js', 'w', encoding='utf-8').write('''// 관리자 체험판: 파
   class F {
     kind = 'file'; constructor(name, data, up) { this.name = name; this.data = data; this.up = up; this.at = T; }
     async getFile() { if (typeof this.data === 'function') this.data = await this.data(); return new File([this.data], this.name, { type: this.data.type || '', lastModified: this.at }); }
-    async createWritable() { const p = []; return { write: async (d) => { p.push(d && d.data !== undefined ? d.data : d); }, close: async () => { const b = p[0]; this.data = new Blob(p, { type: (b && b.type) || '' }); this.at = Date.now(); } }; }
+    async createWritable() { const p = []; return { write: async (d) => { p.push(d && d.data !== undefined ? d.data : d); }, close: async () => { const b = p[0]; this.data = new Blob(p, { type: (b && b.type) || '' }); this.at = Date.now(); share(this); } }; }
     async move(a, b) { const to = typeof a === 'string' ? this.up : a, n = typeof a === 'string' ? a : b || this.name; this.up.m.delete(this.name); this.name = n; this.up = to; to.m.set(n, this); }
     async isSameEntry(o) { return o === this; } async queryPermission() { return 'granted'; }
   }
@@ -52,24 +52,31 @@ open(A + '/demo.js', 'w', encoding='utf-8').write('''// 관리자 체험판: 파
     async *entries() { yield* [...this.m]; } async *keys() { yield* [...this.m.keys()]; } async *values() { yield* [...this.m.values()]; } [Symbol.asyncIterator]() { return this.entries(); }
     async isSameEntry(o) { return o === this; } async queryPermission() { return 'granted'; }
   }
+  // 편집 화면의 오른쪽 칸은 따로 도는 창이라, 저장한 파일을 바깥 창과 서로 맞춰 둡니다
+  const path = (f) => { const find = (d, at) => { for (const [n, x] of d.m) { if (x === f) return at + n; if (x instanceof D) { const r = find(x, at + n + '/'); if (r) return r; } } }; return find(repo, ''); };
+  const up = window.xictPanel ? parent : null, share = (f) => { const p = path(f); if (!p) return; if (up) up.xictFS.set(p, f.data); };
   const root = new D(''), repo = root.get('sveltia-cms-test', D, { create: true });
   const put = (path, data) => { const p = path.split('/'), n = p.pop(); let d = repo; for (const x of p) d = d.get(x, D, { create: true }); d.m.set(n, new F(n, data, d)); };
+  window.xictFS = { set: put, all: (d = repo, at = '') => [...d.m].flatMap(([n, x]) => (x instanceof D ? window.xictFS.all(x, at + n + '/') : [[at + n, x.data]])) };
   globalThis.FileSystemFileHandle = F; globalThis.FileSystemDirectoryHandle = D;
   const st = { getDirectory: async () => root, estimate: async () => ({ usage: 0, quota: 1e9 }), persist: async () => false, persisted: async () => false };
   try { Object.defineProperty(navigator, 'storage', { configurable: true, value: st }); } catch { navigator.storage.getDirectory = st.getDirectory; }
   // 지난번 연습에서 남은 임시 저장본은 지우고 시작합니다
-  try { indexedDB.deleteDatabase('test-repo:sveltia-cms-test'); } catch {}
+  if (!up) try { indexedDB.deleteDatabase('test-repo:sveltia-cms-test'); } catch {}
   // 바깥 서버 대신 같이 넣어 둔 한국어 번역을 씁니다. 새 버전 확인은 하지 않습니다.
   const real = window.fetch.bind(window);
   window.fetch = (u, o) => { const s = String(u?.url || u); return /unpkg\\.com.*\\/locales\\//.test(s) ? real('cms/ko.json', o) : /^https:\\/\\/(unpkg|api\\.github)\\.com/.test(s) ? Promise.resolve(new Response('{}', { status: 404 })) : real(u, o); };
   window.xictDemo = true; window.CMS_MANUAL_INIT = true;
   const load = (s) => new Promise((ok, no) => document.body.append(Object.assign(document.createElement('script'), { src: s, onload: ok, onerror: no })));
-  const wait = document.getElementById('wait');
+  const wait = document.getElementById('wait'); if (window.xictPanel) { document.querySelector('.demo').remove(); wait.textContent = '여는 중입니다…'; }
   (async () => {
     const d = await (await fetch('demo.json')).json();
-    for (const [p, t] of Object.entries(d.files)) put(p, new Blob([t]));
-    for (const p of Object.keys(d.pics)) put(p, async () => (await fetch('../' + p.replace('public/', ''))).blob());
-    await load('cms/sveltia-cms.js'); await load('editor.js'); await load('preview.js'); await load('start.js');
+    if (up) { for (const [p, x] of up.xictFS.all()) put(p, x); for (const c of d.config.collections) delete c.hide; }
+    else {
+      for (const [p, t] of Object.entries(d.files)) put(p, new Blob([t]));
+      for (const p of Object.keys(d.pics)) put(p, async () => (await fetch('../' + p.replace('public/', ''))).blob());
+    }
+    await load('cms/sveltia-cms.js'); await load('editor.js'); await load('panel.js'); await load('start.js');
     try { localStorage.setItem('sveltia-cms.locale', '"ko"'); } catch {}
     CMS.init({ config: d.config });
     // 로그인 화면은 건너뜁니다
@@ -84,7 +91,7 @@ open(A + '/index.html', 'w', encoding='utf-8').write('''<!doctype html>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>xICT Lab 관리자 체험판</title>
-    <meta name="claude:search" content="xICT Lab 웹사이트의 관리자 페이지 체험판입니다. 소식 쓰기, 재학생 추가, 실제 화면 위에서 페이지 꾸미기를 연습할 수 있고, 저장해도 실제 사이트는 바뀌지 않습니다." />
+    <meta name="claude:search" content="xICT Lab 웹사이트의 관리자 페이지 체험판입니다. 실제 화면 위에서 글·사진·순서를 고치고 소식·구성원·논문을 추가하는 연습을 할 수 있고, 저장해도 실제 사이트는 바뀌지 않습니다." />
     <style>
       #wait { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 24px; background: #fff; color: #0B0D12; font: 600 17px/1.6 'Noto Sans KR', system-ui, sans-serif; text-align: center; }
       .demo { position: fixed; z-index: 80; right: 12px; bottom: 12px; padding: 9px 13px; background: #FFE27A; color: #0B0D12; font: 600 13px/1.4 'Noto Sans KR', system-ui, sans-serif; pointer-events: none; }
@@ -94,6 +101,7 @@ open(A + '/index.html', 'w', encoding='utf-8').write('''<!doctype html>
   <body>
     <div id="wait">관리자 체험판을 여는 중입니다…</div>
     <div class="demo">체험판 · 실제 사이트는 바뀌지 않습니다</div>
+    <script src="boot.js"></script>
     <script src="demo.js"></script>
   </body>
 </html>

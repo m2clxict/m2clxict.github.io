@@ -6,8 +6,7 @@ import FreeBlock from '../FreeBlock.astro';
 import { research, stats, professor, lab, FREE, type Block } from '../../lib/data';
 // 이름 풀이 한 줄 칸 수: 글자 수만큼(5개까지 한 줄, 그보다 많으면 두 줄로 나눔)
 const cols = (n: number) => (n <= 5 ? Math.max(n, 1) : Math.min(5, Math.ceil(n / 2)));
-// 섹션 순서와 숨기기, 글·사진 추가는 src/data/layout/about.yaml (관리자 페이지 → 페이지 꾸미기 → About)
-const EDIT = '위치·숨기기=layout/about';
+// 섹션 순서와 숨기기, 글·사진 추가는 src/data/layout/about.yaml (관리자 페이지 → About)
 const cls = (t?: string) => ['section', { alt: t === 'gray' }];
 const C = lab.contact, L = lab.stat_labels;
 const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C.map_query);
@@ -18,7 +17,7 @@ const { blocks } = Astro.props;
   {blocks.map((b) => {
     if (FREE.includes(b.type)) return <FreeBlock b={b} ed="이 블록 고치기=layout/about" />;
     if (b.type === 'names') return (
-  <section data-b="names" class:list={cls(b.tone)} data-ed={`글 고치기=pages/lab;${EDIT}`}>
+  <section data-b="names" class:list={cls(b.tone)} data-ed="글 고치기=pages/lab">
     <div class="wrap two">
       <p class="label" data-t="label">{b.label}</p>
       <div>
@@ -36,7 +35,7 @@ const { blocks } = Astro.props;
   </section>
     );
     if (b.type === 'principles') return (
-  <section data-b="principles" class:list={cls(b.tone)} data-ed={`글 고치기=pages/lab;${EDIT}`}>
+  <section data-b="principles" class:list={cls(b.tone)} data-ed="글 고치기=pages/lab">
     <div class="wrap two">
       <p class="label" data-t="label">{b.label}</p>
       <div>
@@ -49,7 +48,7 @@ const { blocks } = Astro.props;
   </section>
     );
     if (b.type === 'stats') return (
-  <section data-b="stats" class:list={cls(b.tone)} data-ed={`글 고치기=pages/lab;${EDIT}`}>
+  <section data-b="stats" class:list={cls(b.tone)} data-ed="글 고치기=pages/lab">
     <div class="wrap two">
       <p class="label" data-t="label">{b.label}</p>
       <div class="stats">
@@ -62,7 +61,7 @@ const { blocks } = Astro.props;
   </section>
     );
     if (b.type === 'directions') return (
-  <section data-b="directions" class:list={cls(b.tone)} data-ed={`연구 분야 고치기=pages/research;${EDIT}`}>
+  <section data-b="directions" class:list={cls(b.tone)} data-ed="연구 분야 고치기=pages/research">
     <div class="wrap two">
       <p class="label" data-t="label">{b.label}</p>
       <div>
@@ -75,7 +74,7 @@ const { blocks } = Astro.props;
   </section>
     );
     if (b.type === 'contact') return (
-  <section data-b="contact" class:list={cls(b.tone)} data-ed={`글 고치기=pages/lab;${EDIT}`} id="contact">
+  <section data-b="contact" class:list={cls(b.tone)} data-ed="글 고치기=pages/lab" id="contact">
     <div class="wrap two">
       <p class="label" data-t="label">{b.label}</p>
       <div class="contact">

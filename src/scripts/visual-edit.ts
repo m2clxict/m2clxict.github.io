@@ -1,14 +1,15 @@
-// 관리자 → 페이지 꾸미기: 실제 사이트 화면 위에서 바로 고치기
+// 관리자 페이지: 실제 사이트 화면 위에서 바로 고치기
 // 값은 { top?, blocks[] } 하나이고, 바뀔 때마다 host.onChange 로 관리자 프로그램에 넘깁니다. 저장·업로드는 관리자 프로그램이 합니다.
 import { FREE, freeHTML, youtubeId, type Free } from '../lib/free-block';
+import { createLive, flash } from './live';
 
 type B = Free & { type: string; count?: number; [k: string]: any };
 type Item = { k: number; b: B; el?: HTMLElement };
 type Host = {
   value?: any; onChange?: (v: any) => void; addFile?: (f: File) => Promise<string>; pickFile?: (o: any) => Promise<any>;
-  asset?: (p: string) => string | undefined; go?: (to: string) => void; mode?: 'pc' | 'phone'; width?: (m: 'pc' | 'phone') => void; ready?: (api: any) => void;
+  asset?: (p: string) => string | undefined; go?: (to: string, opt?: { add?: boolean; hint?: string }) => void; from?: { at?: string }; mode?: 'pc' | 'phone'; width?: (m: 'pc' | 'phone') => void; ready?: (api: any) => void;
 };
-const D = JSON.parse(document.getElementById('ve-data')!.textContent!) as { page: string; base: string; fixed: Record<string, string>; info: Record<string, string[]>; value: any };
+const D = JSON.parse(document.getElementById('ve-data')!.textContent!) as { page: string; base: string; fixed: Record<string, string>; info: Record<string, string[]>; value: any; names: string[]; live: { name: string; root?: string; kind?: string; value: any }[] };
 let host: Host = {};
 try { if (parent !== window && (parent as any).veHost) host = (parent as any).veHost; } catch { /* 다른 사이트 안에 들어 있으면 연습 화면으로 */ }
 const demo = !host.onChange;
@@ -180,11 +181,22 @@ document.addEventListener('paste', (e) => {
 // 화면 안의 링크·버튼은 편집 중에 눌리지 않게 합니다
 document.addEventListener('click', (e) => {
   const t = e.target as HTMLElement, go = t.closest<HTMLElement>('[data-go]');
-  if (go) { e.preventDefault(); return leave(go.dataset.go!); }
+  if (go) { e.preventDefault(); return leave(go.dataset.go!, { add: go.dataset.add !== undefined }); }
   if (t.closest('#ve-ui') || t.closest('.ve-url')) return;
   if (t.closest('a, summary, .fb-z, button, input, form')) { e.preventDefault(); e.stopPropagation(); }
+  const g = t.closest('[data-t], [data-r]') ? null : goal(t); if (g) leave(...g);
 }, true);
-const leave = (to: string) => { if (host.go) host.go(to); else tip('연습 화면이라 다른 메뉴로는 가지 않습니다'); };
+// 목록·소개처럼 오른쪽 칸에서 고치는 내용: 누른 항목을 찾아 바로 펼칩니다
+const CAT: Record<string, string> = { 'international-journals': 'intl-journals', 'international-conferences': 'intl-conferences', 'domestic-journals': 'dom-journals', 'domestic-conferences': 'dom-conferences', 'international-patents': 'intl-patents', 'domestic-patents': 'dom-patents' };
+const ONE = '.nc, .mem, .row, .proj, .area, .prow, .pillar, .contacts li, .alum li, .dirs li, .cat li, .cvb li, .nm, .stats > div, .contact > div, .ngh, .prof .photo, .prof h2, .prof .lead, .lead';
+const area = (t: HTMLElement) => { const it = itemOf(t); if (!it || !(it.b.type in D.fixed) || it.b.show === false) return; const c = t.closest('section.cat'); return c ? 'research/' + CAT[c.id] : D.info[it.b.type]?.[2]; };
+const goal = (t: HTMLElement): [string, { hint?: string }] | null => {
+  const one = t.closest<HTMLElement>(ONE), to = one && root.contains(one) ? area(t) : undefined; if (!to || !one) return null;
+  const mail = one.querySelector('a[href^="mailto"]'); if (mail && (one.matches('.contact > div') || one.matches('.contacts li:first-child'))) return ['pages/professor', { hint: mail.getAttribute('href')!.slice(7) }];
+  const k = one.querySelector(one.matches('.contact > div') ? '.pre' : one.matches('.stats > div') ? 'span' : 'h2, h3, h4, .t, .en, b, .k + span') ?? one, c = k.cloneNode(true) as HTMLElement; if (k.matches('.mem h3')) c.querySelector('.mono')?.remove(); c.querySelector('small')?.remove();
+  return [to, { hint: (c.textContent ?? '').trim() }];
+};
+const leave = (to: string, opt: { add?: boolean; hint?: string } = {}) => { if (host.go) host.go(to, opt); else tip('연습 화면이라 다른 메뉴로는 가지 않습니다'); };
 
 // ── 블록 도구 ──────────────────────────────────────────
 const ui = el('div'); ui.id = 've-ui'; document.body.append(ui);
@@ -227,7 +239,7 @@ function build(it: Item) {
     if (x.type === 'news') { sep(); for (const c of [4, 8]) tools.append(b(`${c}개`, `소식 ${c}개 보이기`, () => set(it, { count: c }), `ve-w ${(x.count ?? 4) === c ? 'on' : ''}`)); }
   }
   const info = D.info[x.type];
-  if (info?.[1]) { sep(); tools.append(b(I.pen + info[1], info[1], () => leave(info[2]), 've-w')); }
+  if (info?.[1] && x.show !== false) { sep(); if (info[3]) tools.append(b(I.plus + info[3], info[3], () => leave(info[2], { add: true }), 've-w on')); tools.append(b(I.pen + info[1], info[1], () => leave(info[2]), 've-w')); }
   sep();
   if (x.type !== 'main') tools.append(b(x.show === false ? I.eye : I.off, x.show === false ? '다시 보이기' : '숨기기 (지우지 않음)', () => set(it, { show: x.show === false })));
   if (free) tools.append(b(I.copy, '똑같이 하나 더', () => { const c: Item = { k: ++n, b: clone(x) }; items.splice(items.indexOf(it) + 1, 0, c); drawOne(c); order(); commit(); pick(c, true); }));
@@ -253,6 +265,11 @@ function place() {
 adders.forEach((a, i) => { a.type = 'button'; a.innerHTML = I.plus; a.title = a.ariaLabel = '여기에 넣기'; a.addEventListener('click', () => openAdd(cur ? items.indexOf(cur) + i : items.length, a)); });
 document.addEventListener('pointerover', (e) => { if (dragging || busy || !pop.hidden || e.pointerType === 'touch') return; const a = document.activeElement as HTMLElement; if (a?.isContentEditable && cur?.el?.contains(a)) return; const it = itemOf(e.target); if (it && it !== cur) pick(it); });
 document.addEventListener('pointerdown', (e) => { const t = e.target as HTMLElement; if (t.closest('#ve-ui')) return; closePop(); const it = itemOf(t); if (it) pick(it); else if (!t.closest('.page-top')) pick(null); }, true);
+// 오른쪽 칸을 열고 닫아 화면 폭이 바뀌어도 보던 자리를 그대로 둡니다
+let hold: { e: Element; y: number } | null = null, wide = innerWidth, high = innerHeight;
+const keep = () => { if (innerWidth !== wide || innerHeight !== high) return; const e = document.elementsFromPoint(innerWidth / 2, Math.min(260, innerHeight / 3)).find((x) => root.contains(x) && x !== root && !x.matches('[data-k]')); hold = e ? { e, y: e.getBoundingClientRect().top } : null; };
+addEventListener('scroll', keep, { passive: true }); document.addEventListener('pointerdown', keep, true);
+addEventListener('resize', () => { const w = innerWidth !== wide; wide = innerWidth; high = innerHeight; if (w && hold?.e.isConnected && !document.documentElement.classList.contains('ve-mini')) scrollBy({ top: hold.e.getBoundingClientRect().top - hold.y, behavior: 'instant' }); });
 addEventListener('scroll', () => { place(); if (!pop.hidden && pop.dataset.stay !== '1') closePop(); }, { passive: true });
 addEventListener('resize', () => { place(); bar(); });
 new ResizeObserver(place).observe(root);
@@ -436,5 +453,23 @@ addEventListener('keydown', (e) => {
 // ── 시작 ────────────────────────────────────────────────
 document.documentElement.classList.add('ve');
 load(host.value ?? D.value); draw(); now = JSON.stringify(dump()); mine.push(canon(dump())); bar();
-host.ready?.({ set: (v: any) => { if (mine.includes(canon(v ?? {}))) return; pick(null); load(v); draw(); past.length = future.length = 0; now = JSON.stringify(dump()); mine.push(canon(dump())); bar(); } });
+// 논문·특허: 종류마다 추가 버튼
+root.querySelectorAll<HTMLElement>('section.cat').forEach((c) => { const x = el('button', 've-go', '+ 추가'); x.type = 'button'; x.dataset.go = 'research/' + CAT[c.id]; x.dataset.add = ''; c.querySelector('.catt')?.append(x); });
+root.querySelectorAll<HTMLElement>(ONE).forEach((x) => { if (x.closest('[data-b]')) x.classList.add('ve-one'); });
+const lives: Record<string, ReturnType<typeof createLive>> = {};
+const live = (nm: string, v: any, asset?: any) => {
+  const d = D.live.find((x) => x.name === nm); if (!d || !v) return;
+  const fn = (lives[nm] ??= createLive({ name: nm, page: D.page, base: D.base, value: d.value, names: D.names, kind: d.kind }, (d.root && $(d.root)) || document));
+  let e: HTMLElement | null = null; try { e = fn(v, asset); } catch (x) { console.error(x); }
+  const nw = items.find((i) => i.b.type === 'news' && D.page === 'home'); if (nw) drawFixed(nw);
+  root.querySelectorAll<HTMLElement>(ONE).forEach((x) => x.classList.add('ve-one')); flash(e); place();
+};
+// 사이트의 고치기 버튼에서 왔으면 그 부분으로 이동합니다
+const start = () => {
+  const at = host.from?.at; if (!at) { if (D.page !== 'home' && D.page !== 'about') { const m = items.find((i) => i.b.type === 'main'); if (m) pick(m); } return; }
+  const nth = at.match(/^fb(\d+)$/), it = nth ? items.filter((i) => FREE.includes(i.b.type) && i.b.show !== false)[+nth[1]] : items.find((i) => i.b.type === at), sec = document.getElementById(at);
+  if (it) { pick(it); it.el!.scrollIntoView({ block: 'start', behavior: 'instant' }); scrollBy({ top: -80, behavior: 'instant' }); } else if (sec) { pick(items.find((i) => i.b.type === 'main') ?? null); sec.scrollIntoView({ block: 'start', behavior: 'instant' }); }
+};
+start();
+host.ready?.({ live, set: (v: any) => { if (mine.includes(canon(v ?? {}))) return; pick(null); load(v); draw(); past.length = future.length = 0; now = JSON.stringify(dump()); mine.push(canon(dump())); bar(); } });
 (window as any).ve = { get value() { return dump(); }, undo, redo, toMarkdown };

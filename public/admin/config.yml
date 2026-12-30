@@ -81,8 +81,40 @@ fieldsets:
     - { name: inventors, label: 발명자, widget: string, required: false }
 
 collections:
+  - name: layout
+    label: 페이지
+    icon: dashboard_customize
+    editor: { preview: false }
+    files:
+      - { name: home, label: "홈", icon: home, file: src/data/layout/home.yaml, fields: [{ name: page, label: "글은 눌러서 고치고, 사진과 블록은 끌어서 옮깁니다", widget: xict-page, page: home }] }
+      - { name: about, label: "About (연구실 소개)", icon: info, file: src/data/layout/about.yaml, fields: [{ name: page, label: "글은 눌러서 고치고, 사진과 블록은 끌어서 옮깁니다", widget: xict-page, page: about }] }
+      - { name: research, label: "Research", icon: biotech, file: src/data/layout/research.yaml, fields: [{ name: page, label: "글은 눌러서 고치고, 사진과 블록은 끌어서 옮깁니다", widget: xict-page, page: research }] }
+      - { name: projects, label: "Projects", icon: folder, file: src/data/layout/projects.yaml, fields: [{ name: page, label: "글은 눌러서 고치고, 사진과 블록은 끌어서 옮깁니다", widget: xict-page, page: projects }] }
+      - { name: publications, label: "Publications", icon: menu_book, file: src/data/layout/publications.yaml, fields: [{ name: page, label: "글은 눌러서 고치고, 사진과 블록은 끌어서 옮깁니다", widget: xict-page, page: publications }] }
+      - { name: professor, label: "Professor (교수님)", icon: person, file: src/data/layout/professor.yaml, fields: [{ name: page, label: "글은 눌러서 고치고, 사진과 블록은 끌어서 옮깁니다", widget: xict-page, page: professor }] }
+      - { name: members, label: "Members (재학생)", icon: group, file: src/data/layout/members.yaml, fields: [{ name: page, label: "글은 눌러서 고치고, 사진과 블록은 끌어서 옮깁니다", widget: xict-page, page: members }] }
+      - { name: alumni, label: "Alumni (졸업생)", icon: school, file: src/data/layout/alumni.yaml, fields: [{ name: page, label: "글은 눌러서 고치고, 사진과 블록은 끌어서 옮깁니다", widget: xict-page, page: alumni }] }
+      - { name: news, label: "News", icon: campaign, file: src/data/layout/news.yaml, fields: [{ name: page, label: "글은 눌러서 고치고, 사진과 블록은 끌어서 옮깁니다", widget: xict-page, page: news }] }
+
+  - name: settings
+    label: 검색엔진 설정
+    icon: search
+    files:
+      - name: site
+        label: 검색엔진 설정 (구글·네이버)
+        file: src/data/site.yaml
+        icon: search
+        fields:
+          - { name: name, label: 사이트 이름, widget: string, hint: "구글 검색 결과의 맨 윗줄(주소 위)에 나오는 이름입니다. 자주 바꾸지 마세요. 바꾼 뒤 구글에 반영되기까지 며칠~몇 주 걸립니다." }
+          - { name: home_title, label: 검색 결과 제목 (홈), widget: string, hint: "구글 검색 결과의 파란 제목과 브라우저 탭에 나옵니다" }
+          - { name: searchable, label: 검색에 나오게 하기, widget: boolean, default: true, required: false, hint: "끄면 구글·네이버에 '검색하지 말라'고 알립니다. 이미 나온 결과가 사라지기까지는 며칠 걸립니다." }
+          - { name: search_members, label: 학생·졸업생 페이지도 검색에 나오게 하기, widget: boolean, default: false, required: false, hint: "이름·사진·이메일이 검색에 나옵니다. 본인 동의를 받은 뒤 켜세요." }
+          - { name: google_verification, label: 구글 소유 확인 코드, widget: string, required: false, hint: "Search Console 의 'HTML 태그'에 나온 <meta ...> 를 그대로 붙여 넣으세요." }
+          - { name: naver_verification, label: 네이버 소유 확인 코드, widget: string, required: false, hint: "서치어드바이저의 'HTML 태그'에 나온 <meta ...> 를 그대로 붙여 넣으세요." }
+
   - name: content
     label: 소식 · 구성원
+    hide: true # 페이지 편집 화면의 오른쪽 칸에서 열립니다(editor.js)
     icon: newspaper
     files:
       - name: news
@@ -99,7 +131,7 @@ collections:
             collapsed: true
             summary: "{{fields.date}} · {{fields.title}}"
             fields:
-              - { name: date, label: 날짜, widget: datetime, type: date, format: YYYY-MM-DD }
+              - { name: date, label: 날짜, widget: datetime, type: date, format: YYYY-MM-DD, default: "{{now}}" }
               - name: category
                 label: 분류
                 widget: select
@@ -175,24 +207,9 @@ collections:
               - { name: year, label: 졸업연도, widget: string, required: false }
               - { name: affiliation, label: 현 소속, widget: string, required: false }
 
-  # 실제 사이트 화면 위에서 고치는 편집기(public/admin/editor.js). 데이터 형식은 src/lib/data.ts 의 block
-  - name: layout
-    label: 페이지 꾸미기
-    icon: dashboard_customize
-    editor: { preview: false }
-    files:
-      - { name: home, label: "홈", icon: home, file: src/data/layout/home.yaml, fields: [{ name: page, label: "글은 눌러서 고치고, 사진과 블록은 끌어서 옮깁니다", widget: xict-page, page: home }] }
-      - { name: about, label: "About (연구실 소개)", icon: info, file: src/data/layout/about.yaml, fields: [{ name: page, label: "글은 눌러서 고치고, 사진과 블록은 끌어서 옮깁니다", widget: xict-page, page: about }] }
-      - { name: research, label: "Research", icon: biotech, file: src/data/layout/research.yaml, fields: [{ name: page, label: "글은 눌러서 고치고, 사진과 블록은 끌어서 옮깁니다", widget: xict-page, page: research }] }
-      - { name: projects, label: "Projects", icon: folder, file: src/data/layout/projects.yaml, fields: [{ name: page, label: "글은 눌러서 고치고, 사진과 블록은 끌어서 옮깁니다", widget: xict-page, page: projects }] }
-      - { name: publications, label: "Publications", icon: menu_book, file: src/data/layout/publications.yaml, fields: [{ name: page, label: "글은 눌러서 고치고, 사진과 블록은 끌어서 옮깁니다", widget: xict-page, page: publications }] }
-      - { name: professor, label: "Professor (교수님)", icon: person, file: src/data/layout/professor.yaml, fields: [{ name: page, label: "글은 눌러서 고치고, 사진과 블록은 끌어서 옮깁니다", widget: xict-page, page: professor }] }
-      - { name: members, label: "Members (재학생)", icon: group, file: src/data/layout/members.yaml, fields: [{ name: page, label: "글은 눌러서 고치고, 사진과 블록은 끌어서 옮깁니다", widget: xict-page, page: members }] }
-      - { name: alumni, label: "Alumni (졸업생)", icon: school, file: src/data/layout/alumni.yaml, fields: [{ name: page, label: "글은 눌러서 고치고, 사진과 블록은 끌어서 옮깁니다", widget: xict-page, page: alumni }] }
-      - { name: news, label: "News", icon: campaign, file: src/data/layout/news.yaml, fields: [{ name: page, label: "글은 눌러서 고치고, 사진과 블록은 끌어서 옮깁니다", widget: xict-page, page: news }] }
-
   - name: research
     label: 논문 · 특허 · 과제
+    hide: true # 페이지 편집 화면의 오른쪽 칸에서 열립니다(editor.js)
     icon: science
     files:
       - name: intl-journals
@@ -249,6 +266,7 @@ collections:
 
   - name: pages
     label: 페이지 문구
+    hide: true # 페이지 편집 화면의 오른쪽 칸에서 열립니다(editor.js)
     icon: web
     files:
       - name: home
@@ -267,12 +285,13 @@ collections:
               - { name: highlight, label: 노란 글씨, widget: string }
               - { name: sub, label: 설명, widget: text }
           - name: chapters
-            label: 스크롤 장면 4개
+            label: 스크롤 장면
             label_singular: 장면
             widget: list
             allow_add: false
             allow_remove: false
             allow_reorder: false
+            collapsed: true
             summary: "{{fields.num}} · {{fields.label}}"
             hint: "장면 순서와 개수는 화면에 맞춰져 있어 글만 고칠 수 있습니다. 줄을 바꿀 자리에 <br> 을 넣으세요."
             fields:
@@ -283,17 +302,6 @@ collections:
               - { name: body, label: 설명, widget: text }
               - { name: tag, label: 과제 표시 (파란 글씨), widget: string, required: false }
 
-      - name: site
-        label: 검색엔진 설정 (구글·네이버)
-        file: src/data/site.yaml
-        icon: search
-        fields:
-          - { name: name, label: 사이트 이름, widget: string, hint: "구글 검색 결과의 맨 윗줄(주소 위)에 나오는 이름입니다. 자주 바꾸지 마세요. 바꾼 뒤 구글에 반영되기까지 며칠~몇 주 걸립니다." }
-          - { name: home_title, label: 검색 결과 제목 (홈), widget: string, hint: "구글 검색 결과의 파란 제목과 브라우저 탭에 나옵니다" }
-          - { name: searchable, label: 검색에 나오게 하기, widget: boolean, default: true, required: false, hint: "끄면 구글·네이버에 '검색하지 말라'고 알립니다. 이미 나온 결과가 사라지기까지는 며칠 걸립니다." }
-          - { name: search_members, label: 학생·졸업생 페이지도 검색에 나오게 하기, widget: boolean, default: false, required: false, hint: "이름·사진·이메일이 검색에 나옵니다. 본인 동의를 받은 뒤 켜세요." }
-          - { name: google_verification, label: 구글 소유 확인 코드, widget: string, required: false, hint: "Search Console 의 'HTML 태그'에 나온 <meta ...> 를 그대로 붙여 넣으세요." }
-          - { name: naver_verification, label: 네이버 소유 확인 코드, widget: string, required: false, hint: "서치어드바이저의 'HTML 태그'에 나온 <meta ...> 를 그대로 붙여 넣으세요." }
 
       - name: lab
         label: 연구실 소개 (About 페이지)

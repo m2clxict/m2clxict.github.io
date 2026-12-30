@@ -1,5 +1,5 @@
 ---
-// 관리자 → 페이지 꾸미기의 편집 화면. 실제 사이트와 같은 부품으로 그리고, 그 위에서 바로 고칩니다(src/scripts/visual-edit.ts).
+// 관리자 페이지의 편집 화면. 실제 사이트와 같은 부품으로 그리고, 그 위에서 바로 고칩니다(src/scripts/visual-edit.ts).
 // 관리자 화면(public/admin/editor.js)이 이 페이지를 띄웁니다. 주소를 직접 열면 저장되지 않는 연습 화면입니다.
 import Base from '../../../layouts/Base.astro';
 import PageTop from '../../../components/PageTop.astro';
@@ -13,32 +13,38 @@ import PubList from '../../../components/PubList.astro';
 import Professor from '../../../components/people/Professor.astro';
 import Members from '../../../components/people/Members.astro';
 import Alumni from '../../../components/people/Alumni.astro';
-import { layouts, lab, home } from '../../../lib/data';
-import { peopleSubs } from '../../../lib/nav';
+import { layouts, lab, home, news, members, alumni, professor, projects, research, publications, labNames } from '../../../lib/data';
+import { peopleSubs, pubCats } from '../../../lib/nav';
 import { u } from '../../../lib/url';
 import '../../../styles/blocks.css';
 import '../../../styles/visual-edit.css';
 export const getStaticPaths = () => Object.keys(layouts).map((page) => ({ params: { page } }));
 const page = Astro.params.page as keyof typeof layouts;
 const L = layouts[page];
-// 고정 블록: [이름, 내용을 고치는 곳(버튼 이름, 관리자 경로)]
-const INFO: Record<string, [string, string?, string?]> = {
-  intro: ['연구실 소개', '소개 글·원칙 내용 고치기', 'pages/lab'], areas: ['연구 분야', '연구 분야 목록 고치기', 'pages/research'], projects: ['진행 중인 과제', '과제 내용 고치기', 'pages/research'],
-  news: ['최근 소식', '소식 쓰기', 'content/news'], join: ['학생 모집', '연락처 고치기', 'content/members'],
-  names: ['이름 풀이', '내용 고치기', 'pages/lab'], principles: ['연구 원칙', '내용 고치기', 'pages/lab'], stats: ['숫자로 보기', '설명 고치기', 'pages/lab'], directions: ['연구 방향', '목록 고치기', 'pages/research'], contact: ['주소·연락처', '내용 고치기', 'pages/lab'],
+// 고정 블록: [이름, 내용 고치기 버튼 이름, 관리자 경로, 새로 쓰기 버튼 이름]. 오른쪽 칸에서 열립니다.
+const INFO: Record<string, [string, string?, string?, string?]> = {
+  intro: ['연구실 소개', '글 고치기', 'pages/lab'], areas: ['연구 분야', '연구 분야 고치기', 'pages/research'], projects: ['진행 중인 과제', '과제 고치기', 'pages/research'],
+  news: ['최근 소식', '소식 목록', 'content/news', '소식 쓰기'], join: ['학생 모집', '연락처 고치기', 'content/members'],
+  names: ['이름 풀이', '글 고치기', 'pages/lab'], principles: ['연구 원칙', '글 고치기', 'pages/lab'], stats: ['숫자로 보기', '글 고치기', 'pages/lab'], directions: ['연구 방향', '연구 분야 고치기', 'pages/research'], contact: ['주소·연락처', '글 고치기', 'pages/lab'],
 };
-const MAIN: Record<string, [string, string, string]> = {
-  research: ['연구 과제 목록', '과제 내용 고치기', 'pages/research'], projects: ['과제 목록', '과제 추가·고치기', 'research/projects'], publications: ['논문·특허 목록', '논문 추가·고치기', 'research/intl-journals'], news: ['소식 목록', '소식 쓰기', 'content/news'],
-  professor: ['교수님 소개', '교수님 정보 고치기', 'pages/professor'], members: ['재학생 목록', '재학생 추가·고치기', 'content/members'], alumni: ['졸업생 목록', '졸업생 추가·고치기', 'content/alumni'],
+const MAIN: Record<string, [string, string?, string?, string?]> = {
+  research: ['연구 과제', '과제 고치기', 'pages/research'], projects: ['과제 목록', '과제 목록', 'research/projects', '과제 추가'], publications: ['논문·특허'], news: ['소식', '소식 목록', 'content/news', '소식 쓰기'],
+  professor: ['교수님 소개', '정보 고치기', 'pages/professor'], members: ['재학생', '재학생 목록', 'content/members', '재학생 추가'], alumni: ['졸업생', '졸업생 목록', 'content/alumni', '졸업생 추가'],
 };
 if (MAIN[page]) INFO.main = MAIN[page];
+// 오른쪽 칸에서 고친 값을 이 화면에 바로 반영할 자료
+const PUBS = { 'international-journals': 'intl-journals', 'international-conferences': 'intl-conferences', 'domestic-journals': 'dom-journals', 'domestic-conferences': 'dom-conferences', 'international-patents': 'intl-patents', 'domestic-patents': 'dom-patents' } as const;
+const VAL: Record<string, any> = { home, lab, professor, research, members: { items: members }, alumni: { items: alumni }, news: { items: news }, projects: { items: projects } };
+const live = page === 'publications'
+  ? pubCats.map((c) => ({ name: PUBS[c.slug as keyof typeof PUBS], root: '#' + c.slug, kind: c.kind, value: { items: publications[c.key] } }))
+  : (({ home: ['home', 'lab', 'research', 'news', 'members'], about: ['lab', 'research'] } as Record<string, string[]>)[page] ?? [page]).map((name) => ({ name, value: VAL[name] }));
 const people = peopleSubs.some((p) => p.slug === page);
-const data = { page, base: u('/'), fixed: L.fixed, info: INFO, value: L.raw };
+const data = { page, base: u('/'), fixed: L.fixed, info: INFO, value: L.raw, names: labNames, live };
 ---
 <Base title="편집 화면" current={people ? 'people' : page} edit>
   {page === 'home' && (
     <section class="ve-hero" style={`background-image:url(${u(home.real_video ? '/photo/poster.webp' : '/hero_poster.jpg')})`}>
-      <div class="wrap"><p>{home.intro.eyebrow}</p><h1>{home.intro.line1}<br />{home.intro.line2} <em>{home.intro.highlight}</em></h1><button type="button" data-go="pages/home">도시·지구 장면의 글 고치기</button></div>
+      <div class="wrap"><p>{home.intro.eyebrow}</p><h1>{home.intro.line1}<br />{home.intro.line2} <em>{home.intro.highlight}</em></h1><button type="button" data-go="pages/home">첫 화면 글 고치기</button></div>
     </section>
   )}
   {page === 'about' ? <PageTop label="About" title={lab.title} lead={lab.lead} go="pages/lab" />

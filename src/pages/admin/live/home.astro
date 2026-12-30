@@ -1,0 +1,19 @@
+---
+// 관리자 → 홈 편집 화면에서 '첫 화면 글'을 고칠 때 왼쪽에 뜨는 실제 첫 화면(src/scripts/live-preview.ts 가 입력한 값을 바로 반영)
+import Base from '../../../layouts/Base.astro';
+import HomeHero from '../../../components/HomeHero.astro';
+import { home, labNames } from '../../../lib/data';
+import { toS } from '../../../scripts/warp.js';
+import { u } from '../../../lib/url';
+const data = { name: 'home', base: u('/'), value: home, names: labNames, at: [0, 0.2, 0.42, 0.58, 0.9].map((q) => +toS(q).toFixed(4)) };
+---
+<Base title="미리보기" overlay current="home" edit>
+  <HomeHero />
+  <script type="application/json" id="lv-data" is:inline set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+</Base>
+<script>
+  import '../../../scripts/live-preview';
+</script>
+<style is:global>
+  .lv .rv, .lv .ink { animation: none !important; }
+</style>

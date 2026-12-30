@@ -12,8 +12,7 @@ const contacts = [
 // 큰 문구: 줄마다 낱말로 나눠, 스크롤할 때 낱말이 차례로 진해집니다.
 const words = (t = '') => { let k = 0; return t.split('\n').map((l) => l.trim().split(/\s+/).filter(Boolean).map((w) => [w, 8 + 4 * k++] as const)); };
 const lines = (t = '') => t.split('\n');
-const EDIT = '위치·숨기기=layout/home';
-// 섹션 순서와 숨기기, 글·사진 추가는 src/data/layout/home.yaml (관리자 페이지 → 페이지 꾸미기 → 홈)
+// 섹션 순서와 숨기기, 글·사진 추가는 src/data/layout/home.yaml (관리자 페이지 → 홈)
 const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
 interface Props { blocks: Block[] }
 const { blocks } = Astro.props;
@@ -21,7 +20,7 @@ const { blocks } = Astro.props;
   {blocks.map((b) => {
     if (FREE.includes(b.type)) return <FreeBlock b={b} ed="이 블록 고치기=layout/home" />;
     if (b.type === 'intro') return (
-  <section data-b="intro" class="section" id="about" data-ed={`글 고치기=pages/lab;${EDIT}`}>
+  <section data-b="intro" class="section" id="about" data-ed="글 고치기=pages/lab">
     <div class="wrap about">
       <p class="label" data-t="label">{b.label}</p>
       <div>
@@ -52,7 +51,7 @@ const { blocks } = Astro.props;
   </section>
     );
     if (b.type === 'areas') return (
-  <section data-b="areas" class="section dark" data-ed={`연구 분야 고치기=pages/research;${EDIT}`}>
+  <section data-b="areas" class="section dark" data-ed="연구 분야 고치기=pages/research">
     <div class="wrap">
       <div class="head-row">
         <div><p class="label" data-t="label">{b.label}</p><h2 class="h-en" data-t="title">{b.title}</h2></div>
@@ -71,7 +70,7 @@ const { blocks } = Astro.props;
   </section>
     );
     if (b.type === 'projects') return (
-  <section data-b="projects" class="section" data-ed={`연구 과제 고치기=pages/research;${EDIT}`}>
+  <section data-b="projects" class="section" data-ed="연구 과제 고치기=pages/research">
     <div class="wrap">
       <div class="head-row">
         <div><p class="label" data-t="label">{b.label}</p><h2 class="h-ko" data-t="title">{b.title}</h2></div>
@@ -88,7 +87,7 @@ const { blocks } = Astro.props;
   </section>
     );
     if (b.type === 'news') return (
-  <section data-b="news" class="section alt news" data-ed={`소식 고치기=content/news;${EDIT}`}>
+  <section data-b="news" class="section alt news" data-ed="소식 고치기=content/news">
     <div class="wrap">
       <div class="head-row">
         <div><p class="label" data-t="label">{b.label}</p><h2 class="h-en" data-t="title">{b.title}</h2></div>
@@ -101,7 +100,7 @@ const { blocks } = Astro.props;
   </section>
     );
     if (b.type === 'join') return (
-  <section data-b="join" class="join" id="join" data-ed={`연락처 고치기=content/members;${EDIT}`}>
+  <section data-b="join" class="join" id="join" data-ed="연락처 고치기=content/members">
     <div class="wrap jin">
       <div class="rv" style="flex:1 1 560px;min-width:0">
         <p class="jl" data-t="label">{b.label}</p>

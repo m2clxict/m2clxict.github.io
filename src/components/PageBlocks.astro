@@ -7,5 +7,5 @@ interface Props { page: Exclude<keyof typeof layouts, 'home' | 'about'>; ed: str
 const { page, ed } = Astro.props;
 ---
 {layouts[page].blocks.map((b) => b.type === 'main'
-  ? <div data-ed={`${ed};사진·글 넣기=layout/${page}`}><slot /></div>
+  ? <div data-ed={ed}><slot /></div>
   : <FreeBlock b={b} ed={`이 블록 고치기=layout/${page}`} />)}
