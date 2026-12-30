@@ -8,7 +8,7 @@
 .ppl .contact div { display: flex; gap: 16px; }
 .ppl .contact dt { width: 110px; flex: none; font: 600 12px/1.8 var(--en); letter-spacing: .12em; color: var(--mute); text-transform: uppercase; }
 .ppl .contact dd { margin: 0; }
-.ppl .cv { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 64px 64px; margin-top: 72px; }
+.ppl .cv { display: grid; grid-template-columns: minmax(0, 1fr); gap: 64px; margin-top: 72px; }
 /* 교수 페이지 제목은 두 단계: 큰 제목(h2: Career·Education·Activity·Awards & Membership) / 작은 소제목(h3: Present·Past·Awards·Membership) */
 .ppl .cv h2, .ppl .honors h2 { font-size: clamp(28px, 3vw, 40px); }
 .ppl .cvb h2 { margin: 0 0 22px; }
@@ -17,10 +17,7 @@
 .ppl .cvb li { display: flex; gap: 18px; padding: 12px 0; border-top: 1px solid var(--line2); line-height: 1.6; }
 .ppl .k { flex: 0 0 150px; font-size: 14px; color: var(--mute); }
 .ppl .cvb small { display: block; color: var(--mute); }
-.ppl .act { grid-column: 1 / -1; }
 .ppl .ag + .ag { margin-top: 32px; }
-.ppl .two { columns: 2; column-gap: 64px; }
-.ppl .two li { break-inside: avoid; }
 .ppl .cvb, .ppl .honors { scroll-margin-top: 84px; }
 /* 'Principal Investigator' 는 글자와 앞 선을 같은 파랑으로 */
 .ppl .pi { color: var(--blue-t); }
@@ -63,6 +60,5 @@
 .ppl .alum b { font-size: 16px; }
 .ppl .alum span { color: var(--mute); font-size: 14px; }
 .ppl .alum small { width: 100%; color: var(--mute); }
-@media (max-width: 900px) { .ppl .two { columns: 1; } }
 @media (max-width: 760px) { .ppl .honors { margin-top: 72px; } .ppl .tabs { margin-top: 48px; } .ppl .tabs a { padding: 15px 11px; font-size: 15px; } .ppl .tabs a:first-child { margin-left: -11px; } .ppl .tabs a::after { left: 11px; right: 11px; } .ppl .prof { grid-template-columns: 1fr; } .ppl .photo { max-width: var(--pw); } .ppl .k { flex-basis: 110px; } }
 @media (max-width: 560px) { .ppl { --pw: 120px; } .ppl .mem { gap: 18px; padding: 24px 0; } .ppl .photo { max-width: 160px; } }
