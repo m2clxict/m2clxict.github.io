@@ -41,7 +41,7 @@ open(A + '/demo.js', 'w', encoding='utf-8').write('''// 관리자 체험판: 파
     kind = 'file'; constructor(name, data, up) { this.name = name; this.data = data; this.up = up; this.at = T; }
     async getFile() { if (typeof this.data === 'function') this.data = await this.data(); return new File([this.data], this.name, { type: this.data.type || '', lastModified: this.at }); }
     async createWritable() { const p = []; return { write: async (d) => { p.push(d && d.data !== undefined ? d.data : d); }, close: async () => { const b = p[0]; this.data = new Blob(p, { type: (b && b.type) || '' }); this.at = Date.now(); share(this); } }; }
-    async move(a, b) { const to = typeof a === 'string' ? this.up : a, n = typeof a === 'string' ? a : b || this.name; this.up.m.delete(this.name); this.name = n; this.up = to; to.m.set(n, this); }
+    async move(a, b) { const was = path(this), to = typeof a === 'string' ? this.up : a, n = typeof a === 'string' ? a : b || this.name; this.up.m.delete(this.name); this.name = n; this.up = to; to.m.set(n, this); if (was && up) up.xictFS.del(was); share(this); }
     async isSameEntry(o) { return o === this; } async queryPermission() { return 'granted'; }
   }
   class D {
@@ -57,7 +57,7 @@ open(A + '/demo.js', 'w', encoding='utf-8').write('''// 관리자 체험판: 파
   const up = window.xictPanel ? parent : null, share = (f) => { const p = path(f); if (!p) return; if (up) up.xictFS.set(p, f.data); };
   const root = new D(''), repo = root.get('sveltia-cms-test', D, { create: true });
   const put = (path, data) => { const p = path.split('/'), n = p.pop(); let d = repo; for (const x of p) d = d.get(x, D, { create: true }); d.m.set(n, new F(n, data, d)); };
-  window.xictFS = { set: put, all: (d = repo, at = '') => [...d.m].flatMap(([n, x]) => (x instanceof D ? window.xictFS.all(x, at + n + '/') : [[at + n, x.data]])) };
+  window.xictFS = { set: put, del: (p) => { if (window.xictPanel) return; const a = p.split('/'), n = a.pop(); let d = repo; for (const x of a) d = d?.m.get(x); d?.m.delete(n); }, all: (d = repo, at = '') => [...d.m].flatMap(([n, x]) => (x instanceof D ? window.xictFS.all(x, at + n + '/') : [[at + n, x.data]])) };
   globalThis.FileSystemFileHandle = F; globalThis.FileSystemDirectoryHandle = D;
   const st = { getDirectory: async () => root, estimate: async () => ({ usage: 0, quota: 1e9 }), persist: async () => false, persisted: async () => false };
   try { Object.defineProperty(navigator, 'storage', { configurable: true, value: st }); } catch { navigator.storage.getDirectory = st.getDirectory; }
