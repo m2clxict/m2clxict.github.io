@@ -9,15 +9,28 @@
 .ppl .contact dt { width: 110px; flex: none; font: 600 12px/1.8 var(--en); letter-spacing: .12em; color: var(--mute); text-transform: uppercase; }
 .ppl .contact dd { margin: 0; }
 .ppl .cv { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 48px 64px; margin-top: 72px; }
-.ppl .cvb h3 { margin: 0 0 14px; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--blue-t); }
+.ppl .cvb h3 { margin: 0 0 14px; font: 600 20px/1.3 var(--en); color: var(--blue-t); }
 .ppl .cvb ul { list-style: none; margin: 0; padding: 0; }
 .ppl .cvb li { display: flex; gap: 18px; padding: 12px 0; border-top: 1px solid var(--line2); line-height: 1.6; }
 .ppl .k { flex: 0 0 150px; font-size: 14px; color: var(--mute); }
 .ppl .cvb small { display: block; color: var(--mute); }
 .ppl .act { grid-column: 1 / -1; }
-.ppl .act summary { display: flex; justify-content: space-between; align-items: center; cursor: pointer; list-style: none; padding: 14px 0; border-top: 1px solid var(--line); }
-.ppl .act summary h3 { margin: 0; }
-.ppl .act summary span { font-size: 13px; color: var(--mute); }
+.ppl .ag + .ag { margin-top: 32px; }
+.ppl .ag h4 { margin: 0 0 10px; font: 600 14px/1.4 var(--en); color: var(--mute); }
+.ppl .two { columns: 2; column-gap: 64px; }
+.ppl .two li { break-inside: avoid; }
+.ppl .cvb, .ppl .honors { scroll-margin-top: 104px; }
+/* 바로가기: Awards 앞의 세로줄이 두 묶음을 나눕니다 */
+.ppl .jump { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 56px; font: 600 15px/1.6 var(--en); }
+.ppl .jump a { color: var(--ink2); text-decoration: none; border-bottom: 2px solid transparent; }
+.ppl .jump a:hover, .ppl .jump a:focus-visible { color: var(--ink); border-color: var(--blue); }
+.ppl .jump a[href="#awards"] { position: relative; margin-left: 29px; }
+.ppl .jump a[href="#awards"]::before { content: ""; position: absolute; left: -29px; top: 5px; bottom: 3px; width: 1px; background: var(--line); }
+.ppl .jump + .cv { margin-top: 40px; }
+/* Awards · Membership 묶음 */
+.ppl .honors { margin-top: 96px; }
+.ppl .honors h2 { padding-top: 40px; border-top: 2px solid var(--ink); font-size: clamp(28px, 3vw, 40px); }
+.ppl .honors .cv { margin-top: 40px; }
 .ppl .mlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 500px), 1fr)); gap: 0 56px; border-bottom: 1px solid var(--line2); }
 .ppl .mem { display: grid; grid-template-columns: var(--pw) minmax(0, 1fr); gap: 28px; align-items: start; padding: 32px 0; border-top: 1px solid var(--line2); }
 .ppl .mem .info { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -35,5 +48,6 @@
 .ppl .alum b { font-size: 16px; }
 .ppl .alum span { color: var(--mute); font-size: 14px; }
 .ppl .alum small { width: 100%; color: var(--mute); }
-@media (max-width: 760px) { .ppl .prof { grid-template-columns: 1fr; } .ppl .photo { max-width: var(--pw); } .ppl .k { flex-basis: 110px; } }
+@media (max-width: 900px) { .ppl .two { columns: 1; } }
+@media (max-width: 760px) { .ppl .honors { margin-top: 72px; } .ppl .jump { gap: 8px 20px; } .ppl .jump a[href="#awards"] { margin-left: 0; } .ppl .jump a[href="#awards"]::before { display: none; } .ppl .prof { grid-template-columns: 1fr; } .ppl .photo { max-width: var(--pw); } .ppl .k { flex-basis: 110px; } }
 @media (max-width: 560px) { .ppl { --pw: 120px; } .ppl .mem { gap: 18px; padding: 24px 0; } .ppl .photo { max-width: 160px; } }

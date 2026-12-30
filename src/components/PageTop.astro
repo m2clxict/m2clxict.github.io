@@ -1,19 +1,21 @@
 ---
-// 제목 안의 'M2CL' 은 옛 로고 모양으로 바꿔 보여 줍니다.
+// 제목 안의 'xICT' 와 'M2CL' 은 로고 모양으로 바꿔 보여 줍니다(글자는 검색·화면 낭독기용으로 남김).
+import Logo from './Logo.astro';
 import M2cl from './M2cl.astro';
 interface Props { label: string; title: string; lead?: string }
 const { label, title, lead } = Astro.props;
-const parts = title.split('M2CL');
+const parts = title.split(/(xICT|M2CL)/);
 ---
 <section class="page-top">
   <div class="wrap">
     <p class="label">{label}</p>
-    <h1 class="h-en">{parts.map((t, i) => <>{i > 0 && <span class="m2t"><M2cl /></span>}{t}</>)}</h1>
+    <h1 class="h-en">{parts.map((t) => t === 'M2CL' ? <span class="m2t"><M2cl /></span> : t === 'xICT' ? <span class="xt"><Logo /><span class="srt">xICT</span></span> : t)}</h1>
     {lead && <p class="lead" style="white-space:pre-line">{lead}</p>}
     <slot />
   </div>
 </section>
 <style>
-  .m2t { --dk: 1; position: relative; }
+  .m2t, .xt { --dk: 1; position: relative; }
   .m2t :global(.m2cl) { height: .8em; margin-left: .06em; vertical-align: -.02em; }
+  .xt :global(.logo) { display: inline-block; width: auto; height: 1.27em; vertical-align: -.012em; }
 </style>

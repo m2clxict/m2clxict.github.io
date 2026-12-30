@@ -109,7 +109,7 @@ img { max-width: 100%; display: block; }
 /* 하위 페이지 제목 띠: 첫 화면과 같은 짙은 남색. 본문(흰 바탕)과 한눈에 구분됩니다. */
 .page-top { padding: 150px 0 60px; color: #fff; background: radial-gradient(ellipse 60% 120% at 88% 0%, rgba(100, 164, 222, .22), transparent 70%), #0B0D12; }
 .page-top p { margin: 16px 0 0; max-width: 720px; }
-.page-top .label { color: #9CC8EE; }
+.page-top .label { margin: 0 0 20px; color: #9CC8EE; }
 .page-top .lead { color: #C3CBD8; }
 .page-top .subnav a { border-color: rgba(255, 255, 255, .28); color: #E4E9F1; }
 .page-top .subnav a:hover { border-color: #fff; color: #fff; }

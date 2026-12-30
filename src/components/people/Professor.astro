@@ -3,9 +3,18 @@ import { u } from '../../lib/url';
 import '../../styles/people.css';
 import { professor as P } from '../../lib/data';
 import { initials } from '../../lib/text';
-const cv: [string, { k: string; v: string; s?: string }[]][] = [
+type Row = { k: string; v: string; s?: string };
+// 윗부분: Career → Education → Activity(현재 / 이전), 아랫부분: Awards · Membership
+const top: [string, Row[]][] = [
   ['Career', P.career.map((c) => ({ k: c.period, v: c.org }))],
   ['Education', P.education.map((e) => ({ k: e.year, v: e.degree, s: e.school }))],
+];
+const now = (p: string) => /present|현재/i.test(p);
+const act: [string, Row[]][] = [
+  ['Present', P.activity.filter((a) => now(a.period)).map((a) => ({ k: a.period, v: a.role }))],
+  ['Past', P.activity.filter((a) => !now(a.period)).map((a) => ({ k: a.period, v: a.role }))],
+];
+const honors: [string, Row[]][] = [
   ['Awards', P.awards.map((a) => ({ k: a.date, v: a.title, s: a.by }))],
   ['Membership', P.membership.map((m) => ({ k: `${m.since} –`, v: m.org }))],
 ];
@@ -26,16 +35,35 @@ const cv: [string, { k: string; v: string; s?: string }[]][] = [
         </dl>
       </div>
     </div>
+    <nav class="wrap jump" aria-label="교수 소개 바로가기">
+      <a href="#career">Career</a><a href="#education">Education</a><a href="#activity">Activity</a><a href="#awards">Awards</a><a href="#membership">Membership</a>
+    </nav>
     <div class="wrap cv">
-      {cv.map(([h, rows]) => (
-        <div class="cvb rv">
-          <h3 class="mono">{h}</h3>
+      {top.map(([h, rows]) => (
+        <div class="cvb rv" id={h.toLowerCase()}>
+          <h3>{h}</h3>
           <ul>{rows.map((r) => <li><span class="mono k">{r.k}</span><span>{r.v}{r.s && <small>{r.s}</small>}</span></li>)}</ul>
         </div>
       ))}
-      <details class="cvb act">
-        <summary><h3 class="mono">Activity</h3><span class="mono">{P.activity.length} items</span></summary>
-        <ul>{P.activity.map((a) => <li><span class="mono k">{a.period}</span><span>{a.role}</span></li>)}</ul>
-      </details>
+      <div class="cvb act" id="activity">
+        <h3>Activity</h3>
+        {act.map(([h, rows]) => rows.length > 0 && (
+          <div class="ag">
+            <h4>{h}</h4>
+            <ul class="two">{rows.map((r) => <li><span class="mono k">{r.k}</span><span>{r.v}</span></li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="wrap honors">
+      <h2 class="h-en">Awards &amp; Membership</h2>
+      <div class="cv">
+        {honors.map(([h, rows]) => (
+          <div class="cvb rv" id={h.toLowerCase()}>
+            <h3>{h}</h3>
+            <ul>{rows.map((r) => <li><span class="mono k">{r.k}</span><span>{r.v}{r.s && <small>{r.s}</small>}</span></li>)}</ul>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
