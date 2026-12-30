@@ -21,14 +21,27 @@
 .ppl .ag + .ag { margin-top: 32px; }
 .ppl .two { columns: 2; column-gap: 64px; }
 .ppl .two li { break-inside: avoid; }
-.ppl .cvb, .ppl .honors { scroll-margin-top: 104px; }
-/* 바로가기: Awards 앞의 세로줄이 두 묶음을 나눕니다 */
-.ppl .jump { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 56px; font: 600 15px/1.6 var(--en); }
-.ppl .jump a { color: var(--ink2); text-decoration: none; border-bottom: 2px solid transparent; }
-.ppl .jump a:hover, .ppl .jump a:focus-visible { color: var(--ink); border-color: var(--blue); }
-.ppl .jump a[href="#awards"] { position: relative; margin-left: 29px; }
-.ppl .jump a[href="#awards"]::before { content: ""; position: absolute; left: -29px; top: 5px; bottom: 3px; width: 1px; background: var(--line); }
-.ppl .jump + .cv { margin-top: 40px; }
+.ppl .cvb, .ppl .honors { scroll-margin-top: 84px; }
+/* 'Principal Investigator' 는 글자와 앞 선을 같은 파랑으로 */
+.ppl .pi { color: var(--blue-t); }
+.ppl .pi::before { background: currentColor; }
+/* 항목 탭: 스크롤하면 상단바 아래에 붙어 있고, 보고 있는 항목에 밑줄. Awards 앞의 세로줄이 두 묶음을 나눕니다 */
+.ppl .tabs { position: sticky; z-index: 20; top: 76px; margin-top: 64px; background: #fff; box-shadow: inset 0 -1px var(--line); }
+.ppl .tabs .wrap { display: flex; overflow-x: auto; scrollbar-width: none; }
+.ppl .tabs .wrap::-webkit-scrollbar { display: none; }
+.ppl .tabs a { position: relative; flex: none; padding: 18px 26px; font: 600 17px/1.2 var(--en); color: var(--mute); text-decoration: none; }
+.ppl .tabs a:first-child { margin-left: -26px; }
+.ppl .tabs a::after { content: ""; position: absolute; left: 26px; right: 26px; bottom: 0; height: 3px; background: transparent; }
+.ppl .tabs a:hover { color: var(--ink); }
+.ppl .tabs a:hover::after { background: var(--line); }
+.ppl .tabs a[aria-current] { color: var(--ink); }
+.ppl .tabs a[aria-current]::after { background: var(--blue-t); }
+.ppl .tabs a:focus-visible { outline-offset: -4px; }
+.ppl .tabs a[href="#awards"]::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 1px; background: var(--line); }
+.ppl .tabs + .cv { margin-top: 48px; }
+/* Awards 로 내려갈 때 위의 큰 제목(Awards & Membership)까지 보이게 */
+.ppl #awards { scroll-margin-top: 172px; }
+@media (min-width: 1200px) { .ppl #membership { scroll-margin-top: 172px; } }
 /* Awards · Membership 묶음 */
 .ppl .honors { margin-top: 96px; }
 .ppl .honors h2 { padding-top: 40px; border-top: 2px solid var(--ink); }
@@ -51,5 +64,5 @@
 .ppl .alum span { color: var(--mute); font-size: 14px; }
 .ppl .alum small { width: 100%; color: var(--mute); }
 @media (max-width: 900px) { .ppl .two { columns: 1; } }
-@media (max-width: 760px) { .ppl .honors { margin-top: 72px; } .ppl .jump { gap: 8px 20px; } .ppl .jump a[href="#awards"] { margin-left: 0; } .ppl .jump a[href="#awards"]::before { display: none; } .ppl .prof { grid-template-columns: 1fr; } .ppl .photo { max-width: var(--pw); } .ppl .k { flex-basis: 110px; } }
+@media (max-width: 760px) { .ppl .honors { margin-top: 72px; } .ppl .tabs { margin-top: 48px; } .ppl .tabs a { padding: 15px 11px; font-size: 15px; } .ppl .tabs a:first-child { margin-left: -11px; } .ppl .tabs a::after { left: 11px; right: 11px; } .ppl .prof { grid-template-columns: 1fr; } .ppl .photo { max-width: var(--pw); } .ppl .k { flex-basis: 110px; } }
 @media (max-width: 560px) { .ppl { --pw: 120px; } .ppl .mem { gap: 18px; padding: 24px 0; } .ppl .photo { max-width: 160px; } }

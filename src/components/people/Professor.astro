@@ -25,7 +25,7 @@ const honors: [string, Row[]][] = [
         {P.photo ? <img src={u(P.photo)} alt={`${P.name_ko} 교수`} /> : <div class="ph" aria-hidden="true">{initials(P.name)}</div>}
       </div>
       <div>
-        <p class="label" style="color:var(--red)">Principal Investigator</p>
+        <p class="label pi">Principal Investigator</p>
         <h2 class="h-en" style="font-size:clamp(32px,3.6vw,48px)">{P.name}, {P.degree}</h2>
         <p class="lead" style="margin-top:12px">{P.name_ko} 교수 · {P.title}</p>
         <dl class="contact">
@@ -35,8 +35,10 @@ const honors: [string, Row[]][] = [
         </dl>
       </div>
     </div>
-    <nav class="wrap jump" aria-label="교수 소개 바로가기">
-      <a href="#career">Career</a><a href="#education">Education</a><a href="#activity">Activity</a><a href="#awards">Awards</a><a href="#membership">Membership</a>
+    <nav class="tabs" aria-label="교수 소개 항목">
+      <div class="wrap">
+        {['Career', 'Education', 'Activity', 'Awards', 'Membership'].map((t) => <a href={`#${t.toLowerCase()}`} aria-current={t === 'Career' ? 'true' : undefined}>{t}</a>)}
+      </div>
     </nav>
     <div class="wrap cv">
       {top.map(([h, rows]) => (
@@ -67,3 +69,31 @@ const honors: [string, Row[]][] = [
       </div>
     </div>
   </section>
+<script>
+  // 탭: 지금 보고 있는 항목에 밑줄. 나란히 놓인 항목(Career·Education, Awards·Membership)은 누른 쪽을 표시합니다.
+  const nav = document.querySelector<HTMLElement>('.tabs');
+  if (nav) {
+    const tabs = [...nav.querySelectorAll('a')];
+    const secs = tabs.map((a) => document.getElementById(a.hash.slice(1))!);
+    let picked = -1, lock = 0;
+    const mark = (n: number) => tabs.forEach((a, i) => {
+      if (i === n) { if (!a.hasAttribute('aria-current')) { a.setAttribute('aria-current', 'true'); const w = a.parentElement!; w.scrollTo({ left: a.offsetLeft - (w.clientWidth - a.offsetWidth) / 2 }); } } else a.removeAttribute('aria-current');
+    });
+    const spy = () => {
+      if (performance.now() < lock) return; // 눌러서 이동하는 동안에는 누른 탭을 그대로 둡니다
+      const line = nav.getBoundingClientRect().bottom + 140, tops = secs.map((s) => s.getBoundingClientRect().top);
+      let n = 0;
+      tops.forEach((t, i) => { if (t <= line && t > tops[n] + 4) n = i; });
+      if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2 && tops[3] < innerHeight / 2) n = Math.max(n, 3);
+      if (picked >= 0 && Math.abs(tops[picked] - tops[n]) < 5) n = picked; // 누른 항목과 같은 줄이면 누른 쪽을 유지
+      mark(n);
+    };
+    tabs.forEach((a, i) => a.addEventListener('click', () => { picked = i; mark(i); lock = performance.now() + 1200; }));
+    addEventListener('scrollend', () => { lock = 0; spy(); });
+    for (const e of ['wheel', 'touchmove']) addEventListener(e, () => { lock = 0; }, { passive: true });
+    let tick = 0;
+    addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; spy(); }); }, { passive: true });
+    addEventListener('resize', spy);
+    spy();
+  }
+</script>
