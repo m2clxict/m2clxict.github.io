@@ -69,7 +69,7 @@ export function initStage({ track, stage, canvas, base }) {
   };
 
   // 스크롤 위치(p)를 바로 쓰지 않고 부드럽게 따라가게(ps) 해서 휠 한 칸마다 화면이 툭툭 끊기지 않게 합니다.
-  let ps = -1, prev = 0, moved = 0, asked = false;
+  let ps = -1, prev = 0, moved = 0, asked = false, over = null;
   // 아직 준비되지 않은 장면까지 스크롤했으면 '불러오는 중' 표시를 띄웁니다.
   const waitUI = () => {
     const q = toQ(Math.max(0, lp)), p = toScene(q);
@@ -84,7 +84,9 @@ export function initStage({ track, stage, canvas, base }) {
     const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - sh)));
     if (ps < 0 || mq.matches || Math.abs(p - ps) > 0.25) ps = p;
     else { ps += (p - ps) * (1 - Math.exp(-dt / 0.1)); if (Math.abs(p - ps) < 2e-5) ps = p; }
-    if (Math.abs(ps - lp) > 1e-5 || lp < 0) { lp = ps; vars(toQ(ps), r); }
+    // 장면은 끝에서 멈춰 있어도(ps 가 그대로) 상단바는 흰 본문으로 넘어가는 순간 색이 바뀌어야 하므로, 경계(over)를 넘을 때도 다시 계산합니다.
+    const o2 = r.bottom < 90;
+    if (Math.abs(ps - lp) > 1e-5 || lp < 0 || o2 !== over) { lp = ps; over = o2; vars(toQ(ps), r); }
     waitUI();
     if (Math.abs(p - ps) > 1e-4) moved = now;
     if (!asked && (!isReal() || real.calm() || ps > 0.42 || now - t0 > 15000) && (now - moved > 300 || ps > 0.42 || !isReal())) load3D();
