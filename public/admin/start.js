@@ -11,7 +11,7 @@
       ['연구 과제 추가', '과제명, 기간, 지원 기관', 'research/entries/projects'],
       ['교수님 정보', '경력, 활동, 수상', 'pages/entries/professor'],
     ]],
-    ['페이지 꾸미기', '사진·글·영상을 넣고, 순서를 바꾸고, 숨깁니다', [
+    ['페이지 꾸미기', '실제 사이트 화면 위에서 글을 눌러 고치고, 사진과 블록을 끌어 옮깁니다', [
       ['홈', '', 'layout/entries/home'], ['About', '', 'layout/entries/about'], ['Research', '', 'layout/entries/research'],
       ['Projects', '', 'layout/entries/projects'], ['Publications', '', 'layout/entries/publications'], ['Professor', '', 'layout/entries/professor'],
       ['Members', '', 'layout/entries/members'], ['Alumni', '', 'layout/entries/alumni'], ['News', '', 'layout/entries/news'],

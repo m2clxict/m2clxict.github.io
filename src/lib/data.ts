@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
 import { z } from 'astro/zod';
+import { FREE, youtubeId } from './free-block';
 
 const DATA = path.resolve('src/data');
 
@@ -192,6 +193,7 @@ export const home = load(
 );
 
 // ---------- 페이지 구성 (관리자 페이지 → 페이지 꾸미기) ----------
+export { FREE };
 // src/data/layout/*.yaml 의 blocks 목록 순서대로 화면에 나옵니다. 고정 블록(소식 목록 등)과 자유 블록(글·사진·영상)을 섞어 씁니다.
 // 여기서는 값이 이상해도 빌드를 멈추지 않습니다: 사진 파일이 없거나 모르는 블록이면 그 블록만 건너뜁니다.
 const pick = <T extends [string, ...string[]]>(v: T) => z.enum(v).catch(v[0]);
@@ -202,29 +204,32 @@ const block = z.object({
   // 자유 블록
   bg: pick(['auto', 'white', 'gray', 'dark']),
   align: pick(['left', 'center', 'right']),
-  image: opt, alt: opt, caption: opt, size: z.enum(['small', 'normal', 'full']).catch('normal'),
-  side: pick(['right', 'left']), share: z.enum(['40', '50', '60']).catch('50'),
+  image: opt, alt: opt, caption: opt, tsize: z.enum(['s', 'm', 'l']).catch('m'),
+  w: z.coerce.number().min(20).max(100).catch(70), // 사진·영상 폭(%)
+  side: pick(['right', 'left']), share: z.coerce.number().min(25).max(75).catch(50), // 글+사진에서 사진이 차지하는 폭(%)
   images: list, cols: z.coerce.number().int().min(2).max(4).catch(3), crop: z.boolean().catch(true),
   video: opt, button_text: opt, button_link: opt,
   // 고정 블록
   show_stats: z.boolean().catch(true), show_principles: z.boolean().catch(true), principles_title: opt,
   count: z.coerce.number().int().min(1).max(12).catch(4),
 });
-export type Block = z.infer<typeof block> & { tone?: string; first?: boolean };
-export const FREE = ['text', 'photo', 'split', 'gallery', 'video'];
+export type Block = z.infer<typeof block> & { tone?: string };
+
 const exists = (src?: string) => { if (!src || /^https?:/.test(src)) return true; try { return fs.existsSync(path.join('public', src)) || fs.existsSync(path.join('public', decodeURI(src))); } catch { return false; } };
-export const youtubeId = (v?: string) => v?.match(/(?:youtu\.be\/|[?&]v=|\/(?:embed|shorts|live)\/)([\w-]{11})/)?.[1];
 
 /** 페이지 구성을 읽어 화면에 그릴 블록만 순서대로 돌려줍니다. fixed: 이 페이지의 고정 블록과 배경색('auto' 는 앞 블록과 번갈아). */
 function layout(name: string, fixed: Record<string, string>) {
   const rel = `layout/${name}.yaml`;
-  const raw = load(rel, z.object({
-    top: z.object({ label: opt, title: str.min(1), lead: opt }).optional(),
+  const { page: raw } = load(rel, z.object({ page: z.object({
+    top: z.object({ label: opt, title: str.catch(name), lead: opt }).optional(),
     blocks: z.array(block).nullish().transform((v) => v ?? []),
-  }));
+  }) }));
+  // 관리자 편집 화면용: 고정 블록을 숨긴 것·지운 것까지 모두 한 번씩
+  const edit = Object.keys(fixed).map((type) => ({ ...(raw.blocks.find((b) => b.type === type) ?? block.parse({ type })), show: true, count: 8, show_stats: true, show_principles: true, tone: fixed[type] === 'auto' ? 'white' : fixed[type] })) as Block[];
+  for (const b of edit) { b.title ??= ' '; b.label ??= ' '; b.body ??= ' '; b.principles_title ??= ' '; }
   const seen = new Set<string>();
   const skip = (b: Block, why: string) => { console.warn(`[페이지 구성] src/data/${rel}: '${b.title ?? b.type}' 블록을 건너뜁니다 (${why})`); return false; };
-  const blocks = (raw.blocks as Block[]).filter((b) => {
+  const blocks = (raw.blocks.map((b) => ({ ...b })) as Block[]).filter((b) => {
     if (b.type in fixed) { if (seen.has(b.type)) return skip(b, '같은 고정 블록이 두 번'); seen.add(b.type); return b.show; }
     if (!FREE.includes(b.type)) return skip(b, '모르는 종류');
     if (!b.show) return false;
@@ -244,7 +249,7 @@ function layout(name: string, fixed: Record<string, string>) {
     b.tone = want === 'auto' ? (prev === 'white' ? 'gray' : 'white') : want;
     prev = b.tone;
   }
-  return { top: raw.top!, blocks };
+  return { top: raw.top!, blocks, edit, fixed, raw: raw as { top?: typeof raw.top; blocks: Block[] } };
 }
 // 값은 그 블록의 배경(본문은 '끝나는 쪽' 배경): 자유 블록의 '자동' 배경이 바로 앞과 겹치지 않게 하는 데 씁니다.
 const main = (tone: string) => ({ main: tone });

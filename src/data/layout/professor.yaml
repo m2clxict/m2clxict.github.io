@@ -1,5 +1,6 @@
-top:
-  label: People
-  title: Professor
-blocks:
-- type: main
+page:
+  top:
+    label: People
+    title: Professor
+  blocks:
+  - type: main

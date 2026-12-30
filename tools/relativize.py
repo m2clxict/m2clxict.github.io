@@ -23,6 +23,7 @@ for dp, _, fs in os.walk(root):
         s = s.replace('data-base=""', f'data-base="{pre}"')
         s = re.sub(r'data-base(?=[\s>])(?!=)', f'data-base="{pre}"', s)
         s = re.sub(r'url\((/(?!/)[^)]*)\)', lambda m: f'url({pre}{m.group(1)})', s)
+        s = s.replace('"base":"/"', f'"base":"{pre}/"')  # 편집 화면(ve-data)
         if p == os.path.join(root, 'index.html') and 'claude:search' not in s:
             s = s.replace('</title>', '</title>\n' + SEARCH, 1)
         open(p, 'w', encoding='utf-8').write(s)

@@ -1,5 +1,6 @@
-top:
-  label: Projects
-  title: Funded Projects
-blocks:
-- type: main
+page:
+  top:
+    label: Projects
+    title: Funded Projects
+  blocks:
+  - type: main

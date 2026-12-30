@@ -2,32 +2,10 @@
 import Base from '../layouts/Base.astro';
 import PageTop from '../components/PageTop.astro';
 import PageBlocks from '../components/PageBlocks.astro';
-import NewsCard from '../components/NewsCard.astro';
-import { news, layouts } from '../lib/data';
-const years = [...new Set(news.map((n) => n.date.slice(0, 4)))];
+import News from '../components/body/News.astro';
+import { layouts } from '../lib/data';
 ---
 <Base title="News" description="xICT Lab 소식: 수상, 연구비 선정, 학회 발표." current="news">
   <PageTop {...layouts.news.top} ed="제목 고치기=layout/news" />
-<PageBlocks page="news" ed="소식 쓰기=content/news">
-  <section class="section">
-    <div class="wrap">
-      {years.map((y) => (
-        <div class="yr">
-          <h2 class="mono">{y}</h2>
-          <div class="ngrid">
-            {news.filter((n) => n.date.startsWith(y)).map((n) => <NewsCard n={n} i={news.indexOf(n)} detail />)}
-          </div>
-        </div>
-      ))}
-    </div>
-  </section>
-</PageBlocks>
+  <PageBlocks page="news" ed="소식 쓰기=content/news"><News /></PageBlocks>
 </Base>
-
-<style>
-  .yr + .yr { margin-top: clamp(56px, 7vw, 96px); }
-  .yr h2 { margin: 0 0 28px; font-size: 26px; font-weight: 600; }
-  .ngrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 24px; }
-  @media (max-width: 1080px) { .ngrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 560px) { .ngrid { grid-template-columns: 1fr; } }
-</style>

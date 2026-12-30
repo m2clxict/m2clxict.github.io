@@ -1,0 +1,52 @@
+/* 관리자 편집 화면(실제 사이트 위에 얹는 도구) */
+.ve { --v: #1F6FEB; scroll-behavior: auto; } .ve .rv, .ve .ink { animation: none !important; } .ve body { padding-bottom: 90px; }
+.ve .hdr { position: absolute; } .ve .ppl .tabs { position: static; }
+.ve a, .ve .hdr, .ve .ftr { cursor: default; }
+.ve [data-t], .ve [data-r] { cursor: text; outline: 0; min-width: 2em; min-height: 1em; border-radius: 1px; }
+.ve [data-t]:hover, .ve [data-r]:hover { box-shadow: 0 0 0 4px rgba(31, 111, 235, .0), 0 0 0 5px rgba(31, 111, 235, .35); }
+.ve [data-t]:focus, .ve [data-r]:focus { box-shadow: 0 0 0 4px transparent, 0 0 0 6px var(--v); }
+.ve [data-t]:empty::before { content: attr(data-ph); opacity: .38; } .ve .label[data-t]:empty::before { width: auto; height: auto; background: none; }
+.ve .ve-blank::before { content: attr(data-ph); opacity: .45; position: absolute; pointer-events: none; } .ve .fb-body { position: relative; min-height: 1.85em; }
+.ve [data-k]:not(.ve-cur) .fb-fig figcaption:empty, .ve [data-k]:not(.ve-cur) .fb-tx h2:empty:not(:only-child) { display: none; }
+.ve figcaption:empty { margin-top: 12px; }
+.ve .fb-fig { position: relative; } .ve .fb-fig > img, .ve .fb-z { cursor: grab; touch-action: pan-y; } .ve .fb-z { position: relative; }
+.ve .fb-z img { pointer-events: none; }
+.ve-hole { display: grid; place-items: center; width: 100%; min-height: 220px; padding: 24px; border: 2px dashed #9AA6B8; background: rgba(120, 140, 170, .08); color: inherit; font: 600 16px/1.5 var(--ko); cursor: pointer; } .ve-hole:hover, .ve-hot .ve-hole { border-color: var(--v); color: var(--v); background: rgba(31, 111, 235, .08); }
+.fb-grid .ve-hole { min-height: 0; aspect-ratio: 4 / 3; } .fb-grid .ve-hole:only-child { grid-column: 1 / -1; aspect-ratio: auto; min-height: 220px; } [data-k]:not(.ve-cur) .fb-grid .ve-hole:not(:only-child) { visibility: hidden; }
+.ve-hot { outline: 4px solid #1F6FEB; outline-offset: -2px; }
+.ve-fly { position: relative; z-index: 5; opacity: .8; box-shadow: 0 16px 40px rgba(11, 13, 18, .35); } .ve-over { outline: 4px solid #1F6FEB; outline-offset: 2px; }
+.ve-size { position: absolute; z-index: 3; top: 0; bottom: 0; right: -9px; width: 18px; cursor: ew-resize; touch-action: none; opacity: 0; } .ve-cur .ve-size { opacity: 1; }
+.ve-size::before { content: ""; position: absolute; top: 50%; left: 5px; width: 8px; height: 56px; translate: 0 -50%; background: #1F6FEB; border: 2px solid #fff; box-shadow: 0 1px 5px rgba(0, 0, 0, .35); }
+.fb-two[data-side="right"] .ve-size, .al-right .ve-size { right: auto; left: -9px; } .ve-size b { position: absolute; top: calc(50% - 58px); left: 50%; translate: -50% 0; padding: 5px 9px; background: #1F6FEB; color: #fff; font: 700 14px/1 var(--en); } .ve-size:not(.on) b { display: none; }
+.ve-ew, .ve-ew * { cursor: ew-resize !important; user-select: none; }
+.ve-x { position: absolute; top: 6px; right: 6px; display: none; width: 30px; height: 30px; background: #0B0D12; color: #fff; font: 400 20px/28px var(--en); text-align: center; cursor: pointer; } .fb-z:hover .ve-x { display: block; }
+.ve .fb-vid { display: grid; place-items: center; cursor: pointer; } .ve .fb-vid img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .ve-play { position: relative; padding: 12px 20px; background: rgba(0, 0, 0, .75); color: #fff; }
+.ve-url { display: grid; gap: 12px; width: min(420px, 86%); color: #fff; font: 600 15px/1.5 var(--ko); text-align: center; } .ve-url input { width: 100%; height: 46px; padding: 0 14px; border: 2px solid #fff; font: 500 16px/1 var(--ko); } .ve-url.bad input { border-color: #FF6B6B; }
+/* 숨긴 블록은 얇은 띠로 */
+.ve-off { height: 64px !important; min-height: 0 !important; padding: 0 !important; overflow: hidden; background: repeating-linear-gradient(135deg, #fff 0 10px, #ECEFF5 10px 20px) !important; } .ve-off > * { display: none !important; } .ve-off::after { content: "숨김 · " attr(data-name); display: block; padding: 0 var(--pad); font: 600 15px/64px var(--ko); color: #4A5160; }
+/* 끌어 옮기는 동안 */
+.ve-mini body { user-select: none; cursor: grabbing; } .ve-mini [data-k] { pointer-events: none; } .ve-mini [data-k]::before { content: ""; position: absolute; inset: 0; z-index: 20; border: 6px solid #9AA6B8; } .ve-mini [data-k] { position: relative; } .ve-held { opacity: .35; }
+#ve-blocks { background: #fff; transform-origin: 50% 0; }
+/* 도구 */
+#ve-ui { font-family: var(--ko); word-break: keep-all; } #ve-ui > * { position: fixed; z-index: 100; } #ve-ui button { font-family: inherit; cursor: pointer; }
+#ve-ui .ve-frame { left: 0; right: 0; z-index: 40; border: 3px solid var(--v); pointer-events: none; }
+#ve-ui .ve-line { left: 0; right: 0; height: 6px; translate: 0 -50%; background: var(--v); pointer-events: none; }
+.ve-ghost { display: flex; align-items: center; gap: 8px; translate: 14px 14px; padding: 12px 16px; background: #0B0D12; color: #fff; font-size: 15px; pointer-events: none; }
+.ve-tools, .ve-rich, .ve-dock { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 4px; background: #0B0D12; color: #fff; box-shadow: 0 6px 24px rgba(11, 13, 18, .3); }
+.ve-tools { right: 12px; max-width: calc(100vw - 24px); justify-content: flex-end; } .ve-tools > b, .ve-dock > b { padding: 0 8px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+:is(.ve-tools, .ve-rich, .ve-dock) button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 36px; height: 36px; padding: 0 7px; border: 0; background: none; color: #fff; font-size: 14px; font-weight: 600; line-height: 1; }
+:is(.ve-tools, .ve-rich, .ve-dock) button:hover { background: #2A3140; } :is(.ve-tools, .ve-rich, .ve-dock) button.on { background: var(--v); } :is(.ve-tools, .ve-dock) button:disabled { opacity: .3; pointer-events: none; }
+:is(.ve-tools, .ve-rich, .ve-dock) i { width: 1px; height: 22px; margin: 0 4px; background: #3A4252; }
+#ve-ui svg { width: 19px; height: 19px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ve-tools .ve-grip { cursor: grab; touch-action: none; } .ve-tools .ve-w, .ve-dock .ve-w { padding: 0 10px; }
+.ve-tools .ve-bg { min-width: 26px; width: 26px; height: 26px; margin: 0 2px; padding: 0; border: 2px solid #5A6478; } .ve-tools .ve-bg.auto { width: auto; padding: 0 6px; font-size: 12px; } .ve-tools .ve-bg.white, .ve-tools .ve-bg.white:hover { background: #fff; } .ve-tools .ve-bg.gray, .ve-tools .ve-bg.gray:hover { background: #D5DBE6; } .ve-tools .ve-bg.dark, .ve-tools .ve-bg.dark:hover { background: #0B0D12; } .ve-tools .ve-bg.on { border-color: #5AA0FF; box-shadow: 0 0 0 2px #5AA0FF; }
+#ve-ui .ve-add { left: 50%; display: grid; place-items: center; width: 40px; height: 40px; translate: -50% -50%; border: 3px solid #fff; border-radius: 50%; background: var(--v); color: #fff; box-shadow: 0 2px 10px rgba(11, 13, 18, .35); } #ve-ui .ve-add:hover { scale: 1.12; }
+#ve-ui .ve-dock { left: 50%; bottom: 14px; translate: -50% 0; width: max-content; max-width: calc(100vw - 16px); justify-content: center; }
+#ve-ui .ve-pop { z-index: 110; background: #fff; color: #0B0D12; box-shadow: 0 10px 40px rgba(11, 13, 18, .32); } .ve-pop p { margin: 0 0 10px; font-size: 14px; color: #4A5160; }
+.ve-new { width: min(420px, calc(100vw - 16px)); padding: 16px; } .ve-new .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .ve-new button { padding: 10px; border: 1px solid #C3C9D4; background: #fff; color: inherit; font-size: 14px; font-weight: 600; } .ve-new button:hover { border-color: var(--v); background: #EDF4FF; }
+#ve-ui .ve-new svg { display: block; width: 100%; height: auto; margin-bottom: 6px; stroke: none; } .ve-new .p { fill: #A9C6E8; } .ve-new .t { stroke: #7B8699; stroke-width: 3.4; fill: none; } .ve-new .w { fill: #fff; } .ve-new .r { display: flex; flex-wrap: wrap; gap: 8px; } .ve-new .g + p { margin-top: 16px; }
+.ve-menu { display: grid; padding: 6px; } .ve-menu[hidden] { display: none; } .ve-menu button { padding: 12px 16px; border: 0; background: none; color: inherit; font-size: 15px; text-align: left; } .ve-menu button:hover { background: #EDF4FF; }
+.ve-ask { width: min(400px, calc(100vw - 16px)); padding: 16px; } .ve-ask form { display: flex; gap: 8px; align-items: end; } .ve-ask label { flex: 1; font-size: 14px; font-weight: 600; } .ve-ask input { width: 100%; height: 42px; margin-top: 6px; padding: 0 12px; border: 1.5px solid #9AA6B8; font: 500 16px/1 var(--ko); } .ve-ask button { height: 42px; padding: 0 16px; border: 0; background: #0B0D12; color: #fff; font-size: 15px; } .ve-ask p { margin: 10px 0 0; font-size: 13px; }
+#ve-ui .ve-tip { left: 50%; bottom: 74px; translate: -50% 0; width: max-content; max-width: calc(100vw - 24px); padding: 13px 18px; background: #0B0D12; color: #fff; font-size: 15px; } .ve-tip button { margin-left: 12px; border: 0; background: none; color: #8FC0FF; font-size: 15px; font-weight: 700; }
+.ve-hero { padding: 170px 0 90px; background: #0B0D12 center/cover; color: #fff; } .ve-hero p { margin: 0 0 12px; font: 600 14px/1.4 var(--en); } .ve-hero h1 { margin: 0 0 28px; font-size: clamp(30px, 4vw, 54px); line-height: 1.25; letter-spacing: -.03em; text-shadow: 0 2px 20px rgba(0, 0, 0, .5); } .ve-hero em { color: #FFD84D; font-style: normal; } .ve-hero button, .ve-go { padding: 13px 18px; border: 0; background: #fff; color: #0B0D12; font: 600 15px/1 var(--ko); cursor: pointer; } .ve-go { margin-top: 28px; }
+@media (max-width: 760px) { .ve-size { display: none; } .ve-tools { left: 8px; right: 8px; justify-content: center; } .ve-tools > b { display: none; } }

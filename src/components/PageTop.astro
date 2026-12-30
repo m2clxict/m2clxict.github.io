@@ -2,15 +2,17 @@
 // 제목 안의 'xICT' 와 'M2CL' 은 로고 모양으로 바꿔 보여 줍니다(글자는 검색·화면 낭독기용으로 남김).
 import Logo from './Logo.astro';
 import M2cl from './M2cl.astro';
-interface Props { label?: string; title: string; lead?: string; ed?: string }
-const { label, title, lead, ed } = Astro.props;
+interface Props { label?: string; title: string; lead?: string; ed?: string; edit?: boolean; go?: string }
+// edit: 관리자 편집 화면에서 바로 고칠 수 있는 제목, go: 제목을 고치는 다른 관리자 화면
+const { label, title, lead, ed, edit = false, go } = Astro.props;
 const parts = title.split(/(xICT|M2CL)/);
 ---
 <section class="page-top" data-ed={ed}>
   <div class="wrap">
-    {label && <p class="label">{label}</p>}
-    <h1 class="h-en">{parts.map((t) => t === 'M2CL' ? <span class="m2t"><M2cl /></span> : t === 'xICT' ? <span class="xt"><Logo /><span class="srt">xICT</span></span> : t)}</h1>
-    {lead && <p class="lead" style="white-space:pre-line">{lead}</p>}
+    {(label || edit) && <p class="label" data-t={edit ? 'label' : undefined} data-ph={edit ? '작은 글씨' : undefined}>{label}</p>}
+    <h1 class="h-en" data-t={edit ? 'title' : undefined} data-ph={edit ? '페이지 제목' : undefined}>{parts.map((t) => t === 'M2CL' ? <span class="m2t"><M2cl /></span> : t === 'xICT' ? <span class="xt"><Logo /><span class="srt">xICT</span></span> : t)}</h1>
+    {(lead || edit) && <p class="lead" style="white-space:pre-line" data-t={edit ? 'lead' : undefined} data-ph={edit ? '제목 아래 설명 (없어도 됩니다)' : undefined}>{lead}</p>}
+    {go && <button type="button" class="ve-go" data-go={go}>제목·설명 고치기</button>}
     <slot />
   </div>
 </section>

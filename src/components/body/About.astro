@@ -1,0 +1,132 @@
+---
+import M2cl from '../M2cl.astro';
+import Logo from '../Logo.astro';
+import { u } from '../../lib/url';
+import FreeBlock from '../FreeBlock.astro';
+import { research, stats, professor, lab, FREE, type Block } from '../../lib/data';
+// 이름 풀이 한 줄 칸 수: 글자 수만큼(5개까지 한 줄, 그보다 많으면 두 줄로 나눔)
+const cols = (n: number) => (n <= 5 ? Math.max(n, 1) : Math.min(5, Math.ceil(n / 2)));
+// 섹션 순서와 숨기기, 글·사진 추가는 src/data/layout/about.yaml (관리자 페이지 → 페이지 꾸미기 → About)
+const EDIT = '위치·숨기기=layout/about';
+const cls = (t?: string) => ['section', { alt: t === 'gray' }];
+const C = lab.contact, L = lab.stat_labels;
+const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C.map_query);
+const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
+interface Props { blocks: Block[] }
+const { blocks } = Astro.props;
+---
+  {blocks.map((b) => {
+    if (FREE.includes(b.type)) return <FreeBlock b={b} ed="이 블록 고치기=layout/about" />;
+    if (b.type === 'names') return (
+  <section data-b="names" class:list={cls(b.tone)} data-ed={`글 고치기=pages/lab;${EDIT}`}>
+    <div class="wrap two">
+      <p class="label" data-t="label">{b.label}</p>
+      <div>
+        {lab.names.map((g) => (
+          <div class="ng">
+            <p class="ngh"><b>{g.heading === 'M2CL' ? <M2cl /> : g.heading === 'xICT' ? <><Logo /><span class="srt">xICT</span></> : g.heading}</b>{g.note && <span>{g.note}</span>}</p>
+            <div class="name" data-n={cols(g.letters.length)} style={`--n:${cols(g.letters.length)}`}>
+              {g.letters.map((c) => <div class="nm rv"><b>{g.heading === 'M2CL' && ['M2', 'M', 'C', 'L'].includes(c.letter) ? <M2cl part={c.letter as 'M2' | 'M' | 'C' | 'L'} /> : g.heading === 'xICT' && ['x', 'I', 'C', 'T', 'CT'].includes(c.letter) ? <><Logo part={c.letter as 'x' | 'I' | 'C' | 'T' | 'CT'} /><span class="srt">{c.letter}</span></> : c.letter}</b><span class="en">{c.en}</span>{c.ko && <span class="ko">{c.ko}</span>}</div>)}
+            </div>
+          </div>
+        ))}
+        <p class="lead pre" style="margin-top:40px;max-width:760px">{lab.intro}</p>
+      </div>
+    </div>
+  </section>
+    );
+    if (b.type === 'principles') return (
+  <section data-b="principles" class:list={cls(b.tone)} data-ed={`글 고치기=pages/lab;${EDIT}`}>
+    <div class="wrap two">
+      <p class="label" data-t="label">{b.label}</p>
+      <div>
+        {lab.principles_title && <p class="labname">{lab.principles_title}</p>}
+        <ol class="dirs principles">
+          {lab.principles.map((x, i) => <li class="rv"><span class="mono">{String(i + 1).padStart(2, '0')}</span><div><b>{x.title}</b><p>{x.body}</p></div></li>)}
+        </ol>
+      </div>
+    </div>
+  </section>
+    );
+    if (b.type === 'stats') return (
+  <section data-b="stats" class:list={cls(b.tone)} data-ed={`글 고치기=pages/lab;${EDIT}`}>
+    <div class="wrap two">
+      <p class="label" data-t="label">{b.label}</p>
+      <div class="stats">
+        <div><b>{stats.since}</b><span>{L.since}</span></div>
+        <div><b>{stats.intlJournals}</b><span>{L.journals}</span></div>
+        <div><b>{stats.projects}</b><span>{L.projects}</span></div>
+        <div><b>{stats.patents}</b><span>{L.patents}</span></div>
+      </div>
+    </div>
+  </section>
+    );
+    if (b.type === 'directions') return (
+  <section data-b="directions" class:list={cls(b.tone)} data-ed={`연구 분야 고치기=pages/research;${EDIT}`}>
+    <div class="wrap two">
+      <p class="label" data-t="label">{b.label}</p>
+      <div>
+        <ol class="dirs">
+          {research.areas.map((a, i) => <li class="rv"><span class="mono">{String(i + 1).padStart(2, '0')}</span><b>{a.title}</b></li>)}
+        </ol>
+        <a class="more" href={u('/research')} style="margin-top:28px">Research 자세히 보기 <Fragment set:html={arrow} /></a>
+      </div>
+    </div>
+  </section>
+    );
+    if (b.type === 'contact') return (
+  <section data-b="contact" class:list={cls(b.tone)} data-ed={`글 고치기=pages/lab;${EDIT}`} id="contact">
+    <div class="wrap two">
+      <p class="label" data-t="label">{b.label}</p>
+      <div class="contact">
+        <div><h3 class="mono">ADDRESS</h3><p class="pre">{C.address}</p>{C.address_en && <p class="en">{C.address_en}</p>}</div>
+        <div><h3 class="mono">ROOMS</h3><p class="pre">{C.rooms}</p></div>
+        <div><h3 class="mono">EMAIL</h3><p><a href={`mailto:${professor.email}`}>{professor.email}</a></p><p class="en">{professor.name_ko} 교수 ({professor.name})</p></div>
+        <a class="btn btn-dark" href={map} target="_blank" rel="noopener">지도에서 보기 <Fragment set:html={arrow} /></a>
+      </div>
+    </div>
+  </section>
+    );
+  })}
+
+<style>
+  .two { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 32px 72px; }
+  .two > .label { align-self: start; }
+  .pre { white-space: pre-line; }
+  .ng + .ng { margin-top: 36px; }
+  .ngh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 14px; }
+  .ngh b { font: 700 22px/1.2 var(--en); letter-spacing: -.01em; }
+  .ngh span { color: var(--ink2); }
+  .name { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 1360px) { .name[data-n="5"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 1160px) { .name[data-n="4"], .name[data-n="5"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .nm { display: flex; flex-direction: column; gap: 6px; padding: 28px clamp(14px, 1.6vw, 24px); border: 1px solid var(--line2); border-radius: 0; background: #fff; }
+  .nm b { font: 700 clamp(44px, 5vw, 72px)/1 var(--en); letter-spacing: -.03em; color: var(--blue); }
+  .nm:first-child b { color: var(--red); }
+  .ngh :global(.m2cl) { height: 24px; vertical-align: -1px; }
+  .ngh :global(.logo) { display: inline-block; width: auto; height: 39px; vertical-align: -1px; }
+  .nm b :global(.logo) { display: block; width: auto; height: .74em; margin: .2em 0 .06em; }
+  .nm b :global(.m2cl) { display: block; height: .82em; margin: .12em 0 .06em; color: var(--ink); }
+  .nm .en { margin-top: 10px; font: 600 clamp(15px, 1.3vw, 18px)/1.3 var(--en); }
+  .nm .ko { color: var(--mute); }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .stats div { display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 2px solid var(--ink); }
+  .stats b { font: 600 clamp(36px, 4vw, 56px)/1 var(--en); letter-spacing: -.03em; }
+  .stats span { color: var(--ink2); }
+  .dirs { list-style: none; margin: 0; padding: 0; }
+  .labname { margin: 0 0 32px; font: 700 clamp(24px, 2.6vw, 34px)/1.35 var(--ko); letter-spacing: -.03em; }
+  .principles li { align-items: flex-start; }
+  .principles b { display: block; font-size: clamp(18px, 1.8vw, 22px); }
+  .principles p { margin: 8px 0 0; color: var(--ink2); line-height: 1.75; }
+  .dirs li { display: flex; gap: 24px; align-items: baseline; padding: 20px 0; border-top: 1px solid var(--line2); }
+  .dirs li:last-child { border-bottom: 1px solid var(--line2); }
+  .dirs span { color: var(--blue-t); font-size: 14px; }
+  .dirs b { font: 600 clamp(18px, 1.8vw, 22px)/1.4 var(--en); }
+  .contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 32px 40px; align-items: start; }
+  .contact h3 { margin: 0 0 10px; font-size: 12px; letter-spacing: .16em; color: var(--mute); }
+  .contact p { margin: 0; line-height: 1.8; }
+  .contact .en { margin-top: 6px; color: var(--mute); font-size: 14px; }
+  .contact .btn { justify-self: start; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .name[data-n] { grid-template-columns: 1fr; gap: 8px; } .nm { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 2px 12px; align-items: center; padding: 14px 18px; } .nm b { grid-row: 1 / 3; font-size: 40px; } .nm .en { margin-top: 0; align-self: end; font-size: 18px; } .nm .ko { align-self: start; } }
+</style>

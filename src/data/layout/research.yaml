@@ -1,6 +1,7 @@
-top:
-  label: Research
-  title: Research
-  lead: 진행 중인 과제와 최근 완료한 과제입니다.
-blocks:
-- type: main
+page:
+  top:
+    label: Research
+    title: Research
+    lead: 진행 중인 과제와 최근 완료한 과제입니다.
+  blocks:
+  - type: main

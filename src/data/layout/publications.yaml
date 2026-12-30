@@ -1,6 +1,7 @@
-top:
-  label: Publications
-  title: Publications
-  lead: 국제·국내 저널과 학회 논문, 국제·국내 특허 목록입니다. 분류를 고르거나 검색하세요.
-blocks:
-- type: main
+page:
+  top:
+    label: Publications
+    title: Publications
+    lead: 국제·국내 저널과 학회 논문, 국제·국내 특허 목록입니다. 분류를 고르거나 검색하세요.
+  blocks:
+  - type: main

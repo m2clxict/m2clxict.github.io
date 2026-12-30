@@ -1,0 +1,26 @@
+---
+import NewsCard from '../NewsCard.astro';
+import { news } from '../../lib/data';
+const years = [...new Set(news.map((n) => n.date.slice(0, 4)))];
+---
+  <section class="section">
+    <div class="wrap">
+      {years.map((y) => (
+        <div class="yr">
+          <h2 class="mono">{y}</h2>
+          <div class="ngrid">
+            {news.filter((n) => n.date.startsWith(y)).map((n) => <NewsCard n={n} i={news.indexOf(n)} detail />)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+
+<style>
+  .yr + .yr { margin-top: clamp(56px, 7vw, 96px); }
+  .yr h2 { margin: 0 0 28px; font-size: 26px; font-weight: 600; }
+  .ngrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 24px; }
+  @media (max-width: 1080px) { .ngrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .ngrid { grid-template-columns: 1fr; } }
+</style>

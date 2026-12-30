@@ -1,5 +1,6 @@
-top:
-  label: People
-  title: Members
-blocks:
-- type: main
+page:
+  top:
+    label: People
+    title: Members
+  blocks:
+  - type: main

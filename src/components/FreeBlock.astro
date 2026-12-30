@@ -1,45 +1,15 @@
 ---
 // 자유 블록: 관리자 페이지 → 페이지 꾸미기에서 추가하는 글 · 사진 · 글+사진 · 여러 사진 · 유튜브
-// 모양(CSS)은 src/styles/blocks.css 에 있고, 관리자 화면의 미리보기도 같은 파일을 씁니다. 구조를 바꾸면 public/admin/preview.js 도 같이 바꾸세요.
-import { marked } from 'marked';
+// 안쪽 HTML 은 src/lib/free-block.ts, 모양은 src/styles/blocks.css
 import { u } from '../lib/url';
-import { youtubeId, type Block } from '../lib/data';
+import type { Block } from '../lib/data';
+import { freeHTML } from '../lib/free-block';
 import '../styles/blocks.css';
 interface Props { b: Block; ed: string }
 const { b, ed } = Astro.props;
-const html = b.body ? (marked.parse(b.body, { breaks: true, async: false }) as string) : '';
-const href = b.button_link && (/^(https?:|mailto:|tel:|#)/.test(b.button_link) ? b.button_link : u(b.button_link));
-const out = !!href && /^https?:/.test(href);
-const alt = b.alt || b.caption || b.title || '';
 ---
 <section class:list={['section', 'fb', { alt: b.tone === 'gray', dark: b.tone === 'dark' }]} data-ed={ed}>
-  <div class:list={['wrap', `fb-${b.type}`, `al-${b.align}`]}>
-    {b.type === 'split' ? (
-      <div class="fb-two" data-side={b.side} data-share={b.share}>
-        <div class="fb-tx">
-          {b.label && <p class="label">{b.label}</p>}
-          {b.title && <h2 class="h-ko fb-pre">{b.title}</h2>}
-          {html && <div class="fb-body" set:html={html} />}
-          {href && b.button_text && <a class="btn btn-dark fb-btn" href={href} target={out ? '_blank' : undefined} rel={out ? 'noopener' : undefined}>{b.button_text}</a>}
-        </div>
-        {b.image && <figure class="fb-fig"><img src={u(b.image)} alt={alt} loading="lazy" decoding="async" />{b.caption && <figcaption>{b.caption}</figcaption>}</figure>}
-      </div>
-    ) : (
-      <>
-        {(b.label || b.title || html) && <div class="fb-tx">
-          {b.label && <p class="label">{b.label}</p>}
-          {b.title && <h2 class="h-ko fb-pre">{b.title}</h2>}
-          {html && <div class="fb-body" set:html={html} />}
-          {href && b.button_text && <a class="btn btn-dark fb-btn" href={href} target={out ? '_blank' : undefined} rel={out ? 'noopener' : undefined}>{b.button_text}</a>}
-        </div>}
-        {b.type === 'photo' && <figure class="fb-fig" data-size={b.size}><img src={u(b.image!)} alt={alt} loading="lazy" decoding="async" />{b.caption && <figcaption>{b.caption}</figcaption>}</figure>}
-        {b.type === 'gallery' && <div class="fb-grid" data-cols={b.cols} data-crop={b.crop ? '1' : '0'}>
-          {b.images.map((s, i) => <button type="button" class="fb-z" data-src={u(s)} aria-label={`사진 ${i + 1} 크게 보기`}><img src={u(s)} alt={b.title ? `${b.title} 사진 ${i + 1}` : `사진 ${i + 1}`} loading="lazy" decoding="async" /></button>)}
-        </div>}
-        {b.type === 'video' && <figure class="fb-fig" data-size={b.size}><div class="fb-vid"><iframe src={`https://www.youtube-nocookie.com/embed/${youtubeId(b.video)}`} title={b.title || '유튜브 영상'} loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>{b.caption && <figcaption>{b.caption}</figcaption>}</figure>}
-      </>
-    )}
-  </div>
+  <div class:list={['wrap', `al-${b.align}`]} set:html={freeHTML(b, { src: u, link: u })} />
 </section>
 <script>
   // 여러 사진 블록: 누르면 크게 보기

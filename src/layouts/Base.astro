@@ -6,12 +6,13 @@ import EditFab from '../components/EditFab.astro';
 import { u } from '../lib/url';
 import { site, professor } from '../lib/data';
 import { indexable } from '../lib/seo';
-interface Props { title?: string; description?: string; overlay?: boolean; current?: string }
+interface Props { title?: string; description?: string; overlay?: boolean; current?: string; edit?: boolean }
 const {
   title,
   description = '명지대학교 정보통신공학과 유철우 교수 연구실 xICT Lab(이동통신 및 확장지능 초연결 연구실, 구 M2CL). 6G/B6G, Physical AI, TN-NTN 위성, V2X, XR 미디어 전송을 연구합니다.',
   overlay = false,
   current = '',
+  edit = false, // 관리자 편집 화면
 } = Astro.props;
 const full = title ? `${title} | ${site.name} 명지대학교` : site.home_title;
 // 검색 노출은 src/data/site.yaml(관리자 페이지 → 검색엔진 설정)에서 켜고 끕니다. 미리보기 빌드는 항상 막습니다.
@@ -38,7 +39,7 @@ const ld = path === u('/') && { '@context': 'https://schema.org', '@graph': [web
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{full}</title>
     <meta name="description" content={description} />
-    {show ? <link rel="canonical" href={canonical} /> : <meta name="robots" content={site.searchable ? 'noindex' : 'noindex, nofollow'} />}
+    {show ? <link rel="canonical" href={canonical} /> : <meta name="robots" content={site.searchable && !edit ? 'noindex' : 'noindex, nofollow'} />}
     {site.google_verification && <meta name="google-site-verification" content={site.google_verification} />}
     {site.naver_verification && <meta name="naver-site-verification" content={site.naver_verification} />}
     <meta property="og:title" content={full} />
@@ -65,6 +66,7 @@ const ld = path === u('/') && { '@context': 'https://schema.org', '@graph': [web
       <slot />
     </main>
     <Footer />
-    <EditFab />
+    {!edit && <EditFab />}
+    {!edit && process.env.PREVIEW && <a href={u('/admin/edit/home/')} style="position:fixed;z-index:60;left:16px;bottom:16px;padding:15px 20px;background:#1F6FEB;color:#fff;font:700 15px/1 var(--ko);box-shadow:0 6px 20px rgba(11,13,18,.3)">편집기 체험해 보기</a>}
   </body>
 </html>
