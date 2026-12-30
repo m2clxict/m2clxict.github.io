@@ -41,15 +41,15 @@ const honors: [string, Row[]][] = [
     <div class="wrap cv">
       {top.map(([h, rows]) => (
         <div class="cvb rv" id={h.toLowerCase()}>
-          <h3>{h}</h3>
+          <h2 class="h-en">{h}</h2>
           <ul>{rows.map((r) => <li><span class="mono k">{r.k}</span><span>{r.v}{r.s && <small>{r.s}</small>}</span></li>)}</ul>
         </div>
       ))}
       <div class="cvb act" id="activity">
-        <h3>Activity</h3>
+        <h2 class="h-en">Activity</h2>
         {act.map(([h, rows]) => rows.length > 0 && (
           <div class="ag">
-            <h4>{h}</h4>
+            <h3>{h}</h3>
             <ul class="two">{rows.map((r) => <li><span class="mono k">{r.k}</span><span>{r.v}</span></li>)}</ul>
           </div>
         ))}

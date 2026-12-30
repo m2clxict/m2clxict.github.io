@@ -8,15 +8,17 @@
 .ppl .contact div { display: flex; gap: 16px; }
 .ppl .contact dt { width: 110px; flex: none; font: 600 12px/1.8 var(--en); letter-spacing: .12em; color: var(--mute); text-transform: uppercase; }
 .ppl .contact dd { margin: 0; }
-.ppl .cv { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 48px 64px; margin-top: 72px; }
-.ppl .cvb h3 { margin: 0 0 14px; font: 600 20px/1.3 var(--en); color: var(--blue-t); }
+.ppl .cv { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 64px 64px; margin-top: 72px; }
+/* 교수 페이지 제목은 두 단계: 큰 제목(h2: Career·Education·Activity·Awards & Membership) / 작은 소제목(h3: Present·Past·Awards·Membership) */
+.ppl .cv h2, .ppl .honors h2 { font-size: clamp(28px, 3vw, 40px); }
+.ppl .cvb h2 { margin: 0 0 22px; }
+.ppl .cvb h3 { margin: 0 0 12px; font: 600 17px/1.4 var(--en); color: var(--ink2); }
 .ppl .cvb ul { list-style: none; margin: 0; padding: 0; }
 .ppl .cvb li { display: flex; gap: 18px; padding: 12px 0; border-top: 1px solid var(--line2); line-height: 1.6; }
 .ppl .k { flex: 0 0 150px; font-size: 14px; color: var(--mute); }
 .ppl .cvb small { display: block; color: var(--mute); }
 .ppl .act { grid-column: 1 / -1; }
 .ppl .ag + .ag { margin-top: 32px; }
-.ppl .ag h4 { margin: 0 0 10px; font: 600 14px/1.4 var(--en); color: var(--mute); }
 .ppl .two { columns: 2; column-gap: 64px; }
 .ppl .two li { break-inside: avoid; }
 .ppl .cvb, .ppl .honors { scroll-margin-top: 104px; }
@@ -29,8 +31,8 @@
 .ppl .jump + .cv { margin-top: 40px; }
 /* Awards · Membership 묶음 */
 .ppl .honors { margin-top: 96px; }
-.ppl .honors h2 { padding-top: 40px; border-top: 2px solid var(--ink); font-size: clamp(28px, 3vw, 40px); }
-.ppl .honors .cv { margin-top: 40px; }
+.ppl .honors h2 { padding-top: 40px; border-top: 2px solid var(--ink); }
+.ppl .honors .cv { margin-top: 28px; }
 .ppl .mlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 500px), 1fr)); gap: 0 56px; border-bottom: 1px solid var(--line2); }
 .ppl .mem { display: grid; grid-template-columns: var(--pw) minmax(0, 1fr); gap: 28px; align-items: start; padding: 32px 0; border-top: 1px solid var(--line2); }
 .ppl .mem .info { display: flex; flex-direction: column; gap: 6px; min-width: 0; }

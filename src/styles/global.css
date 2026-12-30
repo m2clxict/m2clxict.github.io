@@ -55,6 +55,7 @@ img { max-width: 100%; display: block; }
 .brand { display: flex; align-items: flex-end; gap: 8px; font-family: var(--en); color: inherit; }
 .brand .logo { display: block; height: 46px; width: auto; margin-bottom: -1px; }
 .logo .lx { fill: var(--red); }
+.logo .lk { fill: var(--ink); }
 .logo .li { fill: rgb(calc(100 + 56 * var(--dk)), calc(164 + 36 * var(--dk)), calc(222 + 16 * var(--dk))); }
 .brand b { font-weight: 700; font-size: 25px; line-height: 1; letter-spacing: -.02em; padding-bottom: 1px; }
 .brand small { align-self: flex-end; margin-left: 4px; padding-bottom: 3px; font-weight: 500; font-size: 12px; letter-spacing: .06em; opacity: .72; }
