@@ -6,7 +6,7 @@ import { boldNames } from '../lib/names';
 const D = JSON.parse(document.getElementById('lv-data')!.textContent!);
 type R = Record<string, any>;
 let host: R = {};
-for (const w of [() => (parent as any).xictLive, () => (top as any).xictLive]) { try { if (!host.data && w()) host = w(); } catch { /* 다른 사이트 안 */ } }
+for (let w: Window = window, i = 0; i < 4 && !host.ready; i++) { try { host = (w as any).xictLive ?? {}; if (w === w.parent) break; w = w.parent; } catch { break; /* 다른 사이트 안 */ } }
 
 const $ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
 const $$ = (s: string, r: ParentNode = document) => [...r.querySelectorAll<HTMLElement>(s)];

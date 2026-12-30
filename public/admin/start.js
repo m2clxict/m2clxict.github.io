@@ -71,6 +71,7 @@
   };
   const LATE = '저장했습니다. 1~2분 뒤 사이트를 새로고침해 보세요.';
   const watch = async () => {
+    if (window.xictDemo) return say('연습 저장을 마쳤습니다. 실제 관리자 페이지에서는 1~2분 뒤 사이트에 반영됩니다.', 'ok');
     const me = ++run, since = Date.now() - 20000;
     say('저장했습니다. 사이트에 반영하는 중입니다. 보통 1~2분 걸립니다.');
     for (let i = 0; i < 16; i++) {
