@@ -73,7 +73,7 @@ open(A + '/demo.js', 'w', encoding='utf-8').write('''// 관리자 체험판: 파
     try { localStorage.setItem('sveltia-cms.locale', '"ko"'); } catch {}
     CMS.init({ config: d.config });
     // 로그인 화면은 건너뜁니다
-    const t = setInterval(() => { if (document.querySelector('.ez-b:not([hidden])')) { clearInterval(t); wait.remove(); return; } const b = [...document.querySelectorAll('button')].find((x) => /테스트 저장소|Test Repository/i.test(x.textContent)); if (b) b.click(); }, 250);
+    const t = setInterval(() => { if (/^#\\/collections/.test(location.hash) && !document.querySelector('[role=progressbar]')) { clearInterval(t); wait.remove(); return; } const b = [...document.querySelectorAll('button')].find((x) => /테스트 저장소|Test Repository/i.test(x.textContent)); if (b) b.click(); }, 250);
     setTimeout(() => { clearInterval(t); wait.remove(); }, 25000);
   })().catch((e) => { wait.textContent = '체험판을 열지 못했습니다. ' + (e?.message || ''); });
 })();
