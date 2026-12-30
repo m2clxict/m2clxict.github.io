@@ -8,20 +8,18 @@
   const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(Boolean)); return e; };
   const here = () => location.href.split('#')[0].split('?')[0];
   const PAGES = [['home', '홈'], ['about', 'About'], ['research', 'Research'], ['projects', 'Projects'], ['publications', 'Publications'], ['professor', 'Professor'], ['members', 'Members'], ['alumni', 'Alumni'], ['news', 'News']];
-  // 페이지마다 가장 자주 고치는 내용: 화면이 열리면 미리 준비해 두어 누르자마자 뜨게 합니다
-  const FIRST = { home: 'content/news', about: 'pages/lab', research: 'pages/research', projects: 'research/projects', publications: 'research/intl-journals', professor: 'pages/professor', members: 'content/members', alumni: 'content/alumni', news: 'content/news' };
   const TITLE = { 'content/news': '소식', 'content/members': '재학생', 'content/alumni': '졸업생', 'pages/home': '첫 화면 장면의 글', 'pages/lab': '연구실 소개 글', 'pages/professor': '교수님 정보', 'pages/research': '연구 분야와 연구 과제', 'research/projects': '과제 목록', 'research/intl-journals': '국제 저널', 'research/intl-conferences': '국제 학회', 'research/dom-journals': '국내 저널', 'research/dom-conferences': '국내 학회', 'research/intl-patents': '국제 특허', 'research/dom-patents': '국내 특허' };
   // 사이트의 고치기 버튼에서 왔으면 그 부분을 바로 엽니다: ?at=<부분>&open=<내용>
   let from = Object.fromEntries(new URLSearchParams(location.search));
   if (from.at || from.open) history.replaceState(history.state, '', location.pathname + location.hash);
 
   // ── 저장 버튼: 원래 화면(글·사진·순서)과 오른쪽 칸들의 저장을 차례로 눌러 줍니다 ──
-  const find = (d) => { try { return [...d.querySelectorAll('.content-editor > [role=toolbar] button')].find((b) => /^저장/.test(b.textContent.trim())); } catch { return null; } };
+  const find = (d) => { try { return [...d.querySelectorAll('.content-editor > [role=toolbar] button')].find((b) => /^(저장|Sav)/.test(b.textContent.trim())); } catch { return null; } };
   const dirty = (d) => { const b = find(d); return !!b && !b.disabled; };
-  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const HINT = '화면에서 고칠 곳을 누르세요', wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const press = async (d) => {
     find(d).click(); await wait(300);
-    for (let i = 0; i < 400; i++) { const b = find(d); if (b && /^저장$/.test(b.textContent.trim())) { if (b.disabled) return true; if (i > 3) return false; } await wait(200); }
+    for (let i = 0; i < 400; i++) { const b = find(d); if (b && /^(저장|Save)$/.test(b.textContent.trim())) { if (b.disabled) return true; if (i > 3) return false; } await wait(200); }
     return false;
   };
 
@@ -40,7 +38,7 @@
     let x = frames.find((y) => y.to === to); if (x) return x;
     x = frames.find((y) => y !== shown && !dirty(doc(y)) && P(y)?.ready);
     if (x) { x.to = to; x.live = null; P(x).go(to); return x; }
-    x = { to, f: el('iframe', { title: TITLE[to] ?? '내용 고치기', src: `${here()}?panel=1#/collections/${to.replace('/', '/entries/')}` }) }; frames.push(x); panel.append(x.f); return x;
+    x = { to, f: el('iframe', { title: TITLE[to] ?? '내용 고치기', src: `${here()}?panel=1#/collections/${to ? to.replace('/', '/entries/') : 'settings'}` }) }; frames.push(x); panel.append(x.f); return x;
   };
   const open = async (to, opt = {}) => {
     const x = frame(to); shown = x; head.textContent = TITLE[to] ?? '내용 고치기';
@@ -48,7 +46,9 @@
     for (let i = 0; i < 150 && !P(x)?.ready; i++) await wait(100);
     if (shown === x) P(x)?.show(to, opt);
   };
-  const close = () => { shown = null; document.documentElement.classList.remove('xp-on'); ed?.scene(false); ed?.fit(); };
+  // 닫을 때는 연 글을 놓아 줍니다. 글을 열고 있으면 다른 사람이 그 글을 고치지 못합니다(로그인 서버의 동시 편집 잠금)
+  const free = (x) => { if (x && P(x)?.ready && !dirty(doc(x))) { x.to = ''; x.live = null; P(x).go(''); } };
+  const close = () => { free(shown); shown = null; document.documentElement.classList.remove('xp-on'); ed?.scene(false); ed?.fit(); };
   window.xictHost = {
     // 오른쪽 칸에서 입력하는 값을 왼쪽 실제 화면에 바로 반영
     live: (to, value, asset) => { const x = frames.find((y) => y.to === to); if (x) x.live = { value, asset }; ed?.live(to, value, asset); },
@@ -96,7 +96,7 @@
         width: (mode) => this.setState({ mode }, this.fit),
         ready: (api) => {
           this.api = api; for (const x of frames) if (x.live) this.live(x.to, x.live.value, x.live.asset);
-          const f = from; from = {}; if (f.open) open(f.open, { add: !!f.add }); else setTimeout(() => { if (ed === this) frame(FIRST[this.page]); }, 600);
+          const f = from; from = {}; if (f.open) open(f.open, { add: !!f.add }); else setTimeout(() => { if (ed === this && !frames.length) frame(''); }, 600); // 누르자마자 뜨도록 미리 준비만 해 둡니다
         },
       };
       window.veHost = this.host;
@@ -113,7 +113,14 @@
     }
     componentDidMount() {
       ed = this; document.documentElement.classList.add('xe'); this.ro = new ResizeObserver(this.fit); this.ro.observe(this.box);
-      this.tick = setInterval(() => { const d = anyDirty(); if (this.btn && !saving) this.btn.disabled = !d; }, 300);
+      this.tick = setInterval(() => { const d = anyDirty(); if (this.btn && !saving) this.btn.disabled = !d;
+        // 다른 사람이 이 페이지를 고치고 있으면 위쪽 막대에 알립니다. 내가 다른 탭에서 열어 둔 것이면 이 탭으로 가져옵니다
+        const n = [...document.querySelectorAll('.content-editor .infobar')].find((x) => x.querySelector('button')), bs = [...(n?.querySelectorAll('button') ?? [])].filter((x) => x.textContent.trim());
+        const t = n ? bs.reduce((a, x) => a.replace(x.textContent, ''), n.textContent).trim().replace(/엔트리/g, '페이지') : '';
+        if (/다른 탭에서/.test(t)) { if (!bs[0].disabled) bs[0].click(); } else if (this.note && this.note.dataset.t !== t) {
+          this.note.dataset.t = t; this.note.className = t ? 'hint lock' : 'hint'; this.note.title = t; this.note.replaceChildren(el('span', { textContent: t || HINT }), ...bs.map((x) => el('button', { type: 'button', textContent: /넘겨받기/.test(x.textContent) ? '내가 고치기' : x.textContent.trim(), onclick: () => x.click() })));
+        }
+      }, 300);
       this.key = (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); e.stopPropagation(); if (anyDirty()) saveAll(this.btn); } };
       addEventListener('keydown', this.key, true); this.warn = (e) => { if (anyDirty()) e.preventDefault(); }; addEventListener('beforeunload', this.warn);
     }
@@ -128,7 +135,7 @@
         h('div', { className: 'xb' },
           h('button', { type: 'button', className: 'b', 'aria-label': '페이지 목록으로', onClick: () => leave(() => { location.hash = '#/collections/layout'; }) }, '← 목록'),
           h('select', { 'aria-label': '고칠 페이지', value: this.page, onChange: (e) => { const to = e.target.value; e.target.value = this.page; leave(() => { location.hash = '#/collections/layout/entries/' + to; }); } }, PAGES.map(([v, t]) => h('option', { key: v, value: v }, t))),
-          h('span', { className: 'hint' }, '화면에서 고칠 곳을 누르세요'),
+          h('span', { className: 'hint', ref: (x) => { if (x && !x.childNodes.length) x.append(HINT); this.note = x; } }),
           h('button', { type: 'button', className: 's', ref: (x) => { this.btn = x; }, onClick: () => saveAll(this.btn) }, '저장')),
         h('div', { className: 'xs', ref: (x) => { this.box = x; } },
           h('iframe', { id: this.props.forID, src: src(`edit/${this.page}/index.html`), title: '페이지 편집 화면' }),
@@ -151,6 +158,7 @@
     .xq { width: min(420px, calc(100vw - 32px)); padding: 24px; border: 0; background: #fff; color: #0B0D12; font: 500 17px/1.6 'Noto Sans KR', system-ui, sans-serif; box-shadow: 0 10px 40px rgba(11, 13, 18, .32); } .xq::backdrop { background: rgba(11, 13, 18, .45); } .xq p { margin: 0 0 20px; } .xq div { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
     .sui.alert.success { display: none !important; }
     .xp-wide .xp { width: min(100vw, 980px); }
+    .xb .lock { color: #A3121D; font-weight: 600; visibility: visible !important; } .xb .lock button { margin-left: 10px; }
     @media (max-width: 900px) { :root { --xp: 100vw; } .xp-on .xs { margin-right: 0; } .xb .hint { visibility: hidden; } .xb { gap: 8px; padding: 0 10px; } .xp { border-left: 0; } }
   ` }));
 })();

@@ -1,6 +1,6 @@
 // 관리자 프로그램보다 먼저 실행되는 설정
-// 저장한 뒤에도 고치던 화면에 그대로 있게 합니다
-try { const k = 'sveltia-cms.prefs', v = JSON.parse(localStorage.getItem(k) || '{}') || {}; if (v.closeOnSave !== false) localStorage.setItem(k, JSON.stringify({ ...v, closeOnSave: false })); } catch (e) {}
+// 저장한 뒤에도 고치던 화면에 그대로 있게 하고, 브라우저 언어와 상관없이 한국어로 띄웁니다
+try { const k = 'sveltia-cms.prefs', v = JSON.parse(localStorage.getItem(k) || '{}') || {}; if (v.closeOnSave !== false || !v.locale || v.locale === 'auto') localStorage.setItem(k, JSON.stringify({ ...v, closeOnSave: false, locale: v.locale && v.locale !== 'auto' ? v.locale : 'ko' })); } catch (e) {}
 // 편집 화면 오른쪽 칸(?panel=1): 좁은 칸에서도 PC 배치로 뜨게 합니다
 if (new URLSearchParams(location.search).has('panel') && parent !== window) {
   window.xictPanel = {}; const real = window.matchMedia.bind(window);

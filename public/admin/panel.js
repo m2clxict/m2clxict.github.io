@@ -16,14 +16,17 @@
   const X = window.xictPanel, wait = (ms) => new Promise((r) => setTimeout(r, ms)), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const pane = () => document.querySelector('.content-editor .pane[data-mode=edit]'), norm = (t) => String(t ?? '').replace(/\s+/g, ' ').trim();
   const route = () => (location.hash.match(/^#\/collections\/([\w-]+)\/entries\/([\w-]+)/) ?? []).slice(1).join('/');
+  const until = async (fn, ms = 2500) => { for (let i = 0; i < ms / 50; i++) { const x = fn(); if (x) return x; await wait(50); } return null; };
   X.to = route();
-  X.go = (to) => { if (X.to !== to) X.data = null; X.to = to; if (route() !== to) location.replace(location.href.split('#')[0] + '#/collections/' + to.replace('/', '/entries/')); };
+  // 준비 상태: 자료를 다 읽어 목록이나 글이 보이면 됨
+  const up = () => until(() => !!document.querySelector('.content-editor .pane, .list-container, .entry-list, [role=grid], [role=listbox] [role=option], .collection-info, main [role=table]'), 60000);
+  X.go = (to) => { if (X.to !== to) X.data = null; X.to = to; if (route() !== to) location.replace(location.href.split('#')[0] + '#/collections/' + (to ? to.replace('/', '/entries/') : 'settings')); };
   const fields = async () => { for (let i = 0; i < 150; i++) { if (X.data && route() === X.to && pane()?.querySelector('section.field, [data-key-path]')) return true; await wait(100); } return false; };
   let busy = 0;
   X.show = async (to, { add, hint, keep } = {}) => {
     X.go(to); if (!(await fields()) || keep) return; const me = ++busy;
     if (add) {
-      const b = $$('button', pane()).find((x) => /추가$/.test(norm(x.textContent)) && !x.disabled); if (!b) return; b.click(); await wait(350);
+      const b = $$('button', pane()).find((x) => /(추가$|\bAdd )/.test(norm(x.textContent)) && !x.disabled); if (!b) return; b.click(); await wait(350);
       const t = $$('[role=textbox], input, textarea', pane()).find((x) => x.offsetParent); const it = $$('.item-list .item', pane()).find((x) => x.querySelector('button[aria-expanded=true]')); (it ?? t)?.scrollIntoView({ block: 'start' }); const f = $$('input[type=text], textarea, [role=textbox]', it ?? pane()).find((x) => x.offsetParent && !x.value); f?.focus({ preventScroll: true }); return;
     }
     if (hint) reach(hint, me);
@@ -36,7 +39,6 @@
     return best;
   };
   const key = (k) => pane()?.querySelector(`[data-key-path="${CSS.escape(k)}"]`);
-  const until = async (fn, ms = 2500) => { for (let i = 0; i < ms / 50; i++) { const x = fn(); if (x) return x; await wait(50); } return null; };
   const reach = async (hint, me) => {
     await until(() => X.data, 8000); if (me !== busy) return;
     const at = seek(X.data, norm(String(hint).replace(/<br\s*\/?>/g, ' ')))?.at; if (!at) return;
@@ -52,8 +54,8 @@
     for (const seg of at) {
       if (me !== busy) return;
       if (/^\d+$/.test(seg)) {
-        f ??= await bring(k); const w = f && await until(() => f.querySelectorAll('.item-list > .item-wrapper')[+seg]); if (!w) break;
-        w.scrollIntoView({ block: 'start' }); await expand(w); item ??= w; k += '.' + seg; f = w;
+        f ??= await bring(k); const w = f && await until(() => [...(f.querySelector('.item-list')?.children ?? [])].filter((x) => x.classList.contains('item-wrapper'))[+seg]); if (!w) break;
+        for (let i = 0, y = -1; i < 20 && (y !== w.getBoundingClientRect().top || !w.querySelector('button[aria-expanded]')); i++) { w.scrollIntoView({ block: 'start' }); await wait(60); y = w.getBoundingClientRect().top; w.scrollIntoView({ block: 'start' }); } await expand(w); w.scrollIntoView({ block: 'start' }); item ??= w; k += '.' + seg; f = w;
       } else {
         if (f && k && !/\.\d+$/.test(k)) await expand(f); // 묶음 칸(주소·연락처 등)
         k = k ? `${k}.${seg}` : seg; f = await bring(k); if (!f) break;
@@ -71,18 +73,20 @@
     const f = [...pick.files]; pick.value = ''; if (f.length) into?.querySelector('.drop-target')?.dispatchEvent(new CustomEvent('Select', { detail: { files: f } }));
   });
   addEventListener('click', (e) => {
-    const b = e.target.closest?.('button'), f = b?.closest('.field[data-field-type=image], [data-key-path]'); if (pass || !f || !/^(찾아보기|교체)$/.test(norm(b.textContent).replace(/^\w+ /, ''))) return;
+    const b = e.target.closest?.('button'), f = b?.closest('.field[data-field-type=image], [data-key-path]'); if (pass || !f || !/^(찾아보기|교체|Browse…?|Replace)$/.test(norm(b.textContent).replace(/^\w+ /, ''))) return;
     e.preventDefault(); e.stopImmediatePropagation(); into = f; pick.click();
   }, true);
-  const library = () => $$('button', pane() ?? pick).filter((b) => /^(찾아보기|교체)$/.test(norm(b.textContent).replace(/^\w+ /, '')) && !b.parentElement.querySelector('.xp-lib')).forEach((b) => {
+  const library = () => $$('button', pane() ?? pick).filter((b) => /^(찾아보기|교체|Browse…?|Replace)$/.test(norm(b.textContent).replace(/^\w+ /, '')) && !b.parentElement.querySelector('.xp-lib')).forEach((b) => {
     const x = b.cloneNode(true); x.classList.add('xp-lib'); x.removeAttribute('aria-label'); x.textContent = '올려 둔 사진'; x.addEventListener('click', (e) => { e.stopPropagation(); pass = true; b.click(); pass = false; }); b.after(x);
   });
   // 큰 창(사진 고르기 등)이 뜨면 오른쪽 칸을 넓힙니다
   setInterval(() => { library(); host?.wide?.(!!document.querySelector('dialog[open], [role=dialog]')); }, 200);
   // 목록 위에는 '추가' 버튼만 남깁니다(붙여넣기·모두 펼치기·모두 접기 숨김)
-  const tidy = () => $$('button', pane() ?? document.createElement('i')).forEach((b) => { if (/^모두 (펼치기|접기)$/.test(norm(b.textContent)) || /붙여/.test((b.getAttribute('aria-label') ?? '') + (b.dataset.label ?? '') + (b.title ?? '')) && !norm(b.textContent).includes('이미지')) b.classList.add('xp-hide'); });
+  const tidy = () => $$('button', pane() ?? document.createElement('i')).forEach((b) => { if (/^(모두 (펼치기|접기)|(Expand|Collapse) All)$/.test(norm(b.textContent)) || /붙여|Paste/.test((b.getAttribute('aria-label') ?? '') + (b.dataset.label ?? '') + (b.title ?? '')) && !norm(b.textContent).match(/이미지|Image/)) b.classList.add('xp-hide'); });
   setInterval(tidy, 400);
-  (async () => { await fields(); X.ready = true; })();
+  (async () => { if (X.to) await fields(); else await up(); X.ready = true; })();
+  // 내가 다른 탭에서 열어 둔 글이면 이 칸으로 가져옵니다(동시 편집 잠금)
+  setInterval(() => { const n = $$('.content-editor .infobar').find((x) => /다른 탭에서/.test(x.textContent)); const b = n?.querySelector('button'); if (b && !b.disabled) b.click(); }, 500);
   document.head.append(Object.assign(document.createElement('style'), { textContent: `
     .content-editor > [role=toolbar], #first-pane-header, #second-pane-header, .content-editor .swap-button, .content-editor .resizable-handle { display: none !important; }
     .content-editor .pane { min-width: 0; } .content-editor .content-area .sui.resizable-pane:has([data-mode=edit]) { flex: 1 1 100% !important; width: 100% !important; max-width: none !important; } .content-editor .content-area .sui.resizable-pane:has([data-mode=preview]) { position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none; }
