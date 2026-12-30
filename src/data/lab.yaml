@@ -1,5 +1,3 @@
-# 연구실 소개 — About 페이지 전체, 맨 위 이름 옆 표시, 맨 아래 주소, 홈(What we do)에 쓰입니다.
-# 관리자 페이지 → 페이지 문구 → 연구실 소개 에서 고칠 수 있습니다.
 brand: M2CL
 title: xICT Lab – M2CL
 lead: |-
@@ -9,15 +7,27 @@ names:
   - heading: M2CL
     note: 이동통신 연구실
     letters:
-      - { letter: M2, en: Myongji Mobile, ko: 명지 · 이동 }
-      - { letter: C, en: Communications, ko: 통신 }
-      - { letter: L, en: Laboratory, ko: 연구실 }
+      - letter: M2
+        en: Myongji Mobile
+        ko: 명지 · 이동
+      - letter: C
+        en: Communications
+        ko: 통신
+      - letter: L
+        en: Laboratory
+        ko: 연구실
   - heading: xICT
     note: 확장지능 초연결 연구실
     letters:
-      - { letter: x, en: eXtended, ko: 확장 }
-      - { letter: I, en: Intelligence, ko: 지능 }
-      - { letter: CT, en: HyperConnecTivity, ko: 초연결 }
+      - letter: x
+        en: eXtended
+        ko: 확장
+      - letter: I
+        en: Intelligence
+        ko: 지능
+      - letter: CT
+        en: HyperConnecTivity
+        ko: 초연결
 intro: 이동통신 연구실 M2CL(Myongji Mobile Communications Laboratory)에서 출발했습니다. 이동통신 물리계층과 MAC 설계를 바탕으로, AI가 스스로 운용하는 무선 접속, 지상망과 저궤도 위성을 잇는 통합 네트워크, 사람과 사물이 쓰는 실감 미디어 전송까지 연구 영역을 넓혔습니다. xICT라는 이름은 그 방향, 곧 지능으로 확장된 초연결을 뜻합니다.
 home_intro: xICT Lab(eXtended Intelligence HyperConnecTivity Laboratory)은 이동통신 물리계층과 MAC 설계에서 출발해 AI/ML이 내재된 무선 인터페이스, 저궤도 위성 네트워크, 실감 미디어 전송까지 연구 영역을 넓혀 왔습니다.
 since: 2006
@@ -26,7 +36,7 @@ stat_labels:
   journals: 국제 저널 논문
   projects: 수행 연구과제
   patents: 국내외 특허
-principles_title: 이동통신 연구실 — 확장지능 초연결 연구실
+principles_title: 이동통신 및 확장지능 초연결 연구실
 principles:
   - title: 최신 기술에 대한 지식 습득 및 응용
     body: 6G 및 그 이상의 기술에 대한 지적 탐구를 통해 미래에 적용될 법한 유용한 기술들을 습득하고 응용하여 성능을 개선합니다.
