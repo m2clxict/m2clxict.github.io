@@ -33,7 +33,7 @@
     render() {
       const page = this.props.field.get('page');
       return h('div', { className: 'xict-ve', ref: (x) => { this.box = x; } },
-        h('iframe', { id: this.props.forID, src: new URL(`edit/${page}/`, location.href.split('#')[0]).href, title: '페이지 편집 화면' }));
+        h('iframe', { id: this.props.forID, src: new URL(`edit/${page}/index.html`, location.href.split('#')[0]).href, title: '페이지 편집 화면' }));
     }
   }
   CMS.registerWidget('xict-page', PageEditor);

@@ -12,7 +12,7 @@
     }
     componentDidMount() { this.fit(); this.props.window?.addEventListener('resize', this.fit); }
     componentDidUpdate() { cancelAnimationFrame(this.r); this.r = requestAnimationFrame(() => this.apply?.(this.data())); }
-    render() { return h('iframe', { ref: (x) => { this.f = x; }, src: new URL(`live/${name}/`, location.href.split('#')[0]).href, title: '실제 사이트 미리보기', style: { position: 'fixed', left: 0, top: 0, border: 0, transformOrigin: '0 0', background: '#fff' } }); }
+    render() { return h('iframe', { ref: (x) => { this.f = x; }, src: new URL(`live/${name}/index.html`, location.href.split('#')[0]).href, title: '실제 사이트 미리보기', style: { position: 'fixed', left: 0, top: 0, border: 0, transformOrigin: '0 0', background: '#fff' } }); }
   };
   for (const n of ['home', 'lab', 'professor', 'members', 'alumni', 'news', 'research', 'projects', 'intl-journals', 'intl-conferences', 'dom-journals', 'dom-conferences', 'intl-patents', 'dom-patents']) CMS.registerPreviewTemplate(n, live(n));
 })();

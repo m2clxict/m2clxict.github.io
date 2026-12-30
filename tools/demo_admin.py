@@ -1,6 +1,6 @@
 """미리보기(preview-dist)에 '관리자 체험판'을 넣습니다. 실제 관리자 프로그램을 그대로 쓰되, 저장은 브라우저 메모리에만 합니다.
 사용: python3 tools/demo_admin.py preview-dist <@sveltia/cms 패키지 폴더> <immutable.es.js>"""
-import sys, os, json, re, glob, shutil, yaml
+import base64, sys, os, json, re, glob, shutil, yaml
 out, pkg, imm = sys.argv[1:4]
 A = os.path.join(out, 'admin'); C = os.path.join(A, 'cms'); os.makedirs(C + '/chunks', exist_ok=True); os.makedirs(C + '/fonts', exist_ok=True)
 
@@ -17,10 +17,18 @@ sub(r'(\w+)=URL\.createObjectURL\(new Blob\(\[(\w+)\],\{type:`text/html`\}\)\);'
 sub(r'(z\(i\))\.src=a\}', r'\1.srcdoc=a}')
 sub(r'loader:\(\)=>\w+\(`immutable`,`dist/immutable\.es\.js`\)', 'loader:()=>import(new URL(`cms/immutable.es.js`,location.href.split(`#`)[0]).href)')
 open(C + '/sveltia-cms.js', 'w', encoding='utf-8').write(re.sub(r'\n//# sourceMappingURL=.*', '', js)); shutil.copy(imm, C + '/immutable.es.js'); shutil.copy(pkg + '/LICENSE.txt', C + '/LICENSE.txt')
-for n in ('fs', 'react-dom'): open(f'{C}/chunks/{n}.js', 'w', encoding='utf-8').write(re.sub(r'\n//# sourceMappingURL=.*', '', open(f'{pkg}/dist/chunks/{n}.js', encoding='utf-8').read()))
+# 필요한 부품 파일만 따라가며 복사
+todo, seen = ['chunks/fs.js', 'chunks/react-dom.js'], set()
+while todo:
+    n = todo.pop()
+    if n in seen: continue
+    seen.add(n); t = re.sub(r'\n//# sourceMappingURL=.*', '', open(f'{pkg}/dist/{n}', encoding='utf-8').read())
+    os.makedirs(os.path.dirname(f'{C}/{n}'), exist_ok=True); open(f'{C}/{n}', 'w', encoding='utf-8').write(t)
+    for m in re.findall(r'(?:from|import)\s*\(?\s*[`"\'](\.{1,2}/[^`"\']+\.js)[`"\']', t): todo.append(os.path.normpath(os.path.join(os.path.dirname(n), m)))
+print('부품', len(seen)); shutil.copy(pkg + '/locales/ko.json', C + '/ko.json')
 
 cfg = yaml.safe_load(open('public/admin/config.yml', encoding='utf-8'))
-cfg['backend'] = {'name': 'test-repo'}; cfg['load_config_file'] = False; cfg.pop('logo', None); cfg['app_title'] = 'xICT Lab 관리자 (체험판)'
+cfg['backend'] = {'name': 'test-repo'}; cfg['load_config_file'] = False; cfg['logo'] = {'src': 'data:image/svg+xml;base64,' + base64.b64encode(open('public/favicon.svg', 'rb').read()).decode()}; cfg['app_title'] = 'xICT Lab 관리자 (체험판)'
 for k in ('site_url', 'display_url'): cfg.pop(k, None)
 seed = {os.path.relpath(f): open(f, encoding='utf-8').read() for f in glob.glob('src/data/**/*.yaml', recursive=True)}
 pics = {f: os.path.getsize(f) for d in ('news', 'people', 'research') for f in glob.glob(f'public/images/{d}/*')}
@@ -51,6 +59,9 @@ open(A + '/demo.js', 'w', encoding='utf-8').write('''// 관리자 체험판: 파
   try { Object.defineProperty(navigator, 'storage', { configurable: true, value: st }); } catch { navigator.storage.getDirectory = st.getDirectory; }
   // 지난번 연습에서 남은 임시 저장본은 지우고 시작합니다
   try { indexedDB.deleteDatabase('test-repo:sveltia-cms-test'); } catch {}
+  // 바깥 서버 대신 같이 넣어 둔 한국어 번역을 씁니다. 새 버전 확인은 하지 않습니다.
+  const real = window.fetch.bind(window);
+  window.fetch = (u, o) => { const s = String(u?.url || u); return /unpkg\\.com.*\\/locales\\//.test(s) ? real('cms/ko.json', o) : /^https:\\/\\/(unpkg|api\\.github)\\.com/.test(s) ? Promise.resolve(new Response('{}', { status: 404 })) : real(u, o); };
   window.xictDemo = true; window.CMS_MANUAL_INIT = true;
   const load = (s) => new Promise((ok, no) => document.body.append(Object.assign(document.createElement('script'), { src: s, onload: ok, onerror: no })));
   const wait = document.getElementById('wait');
@@ -59,7 +70,7 @@ open(A + '/demo.js', 'w', encoding='utf-8').write('''// 관리자 체험판: 파
     for (const [p, t] of Object.entries(d.files)) put(p, new Blob([t]));
     for (const p of Object.keys(d.pics)) put(p, async () => (await fetch('../' + p.replace('public/', ''))).blob());
     await load('cms/sveltia-cms.js'); await load('editor.js'); await load('preview.js'); await load('start.js');
-    try { localStorage.setItem('sveltia-cms.locale', localStorage.getItem('sveltia-cms.locale') || '"ko"'); } catch {}
+    try { localStorage.setItem('sveltia-cms.locale', '"ko"'); } catch {}
     CMS.init({ config: d.config });
     // 로그인 화면은 건너뜁니다
     const t = setInterval(() => { if (document.querySelector('.ez-b:not([hidden])')) { clearInterval(t); wait.remove(); return; } const b = [...document.querySelectorAll('button')].find((x) => /테스트 저장소|Test Repository/i.test(x.textContent)); if (b) b.click(); }, 250);
@@ -77,6 +88,7 @@ open(A + '/index.html', 'w', encoding='utf-8').write('''<!doctype html>
     <style>
       #wait { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 24px; background: #fff; color: #0B0D12; font: 600 17px/1.6 'Noto Sans KR', system-ui, sans-serif; text-align: center; }
       .demo { position: fixed; z-index: 80; right: 12px; bottom: 12px; padding: 9px 13px; background: #FFE27A; color: #0B0D12; font: 600 13px/1.4 'Noto Sans KR', system-ui, sans-serif; pointer-events: none; }
+      @media (max-width: 767px) { .demo { bottom: auto; top: 12px; right: 50%; translate: 50% 0; padding: 7px 10px; font-size: 12px; } }
     </style>
   </head>
   <body>
